@@ -67,6 +67,8 @@ def kafka_send(name, pos, topic, key_expr, message_expr):
     return node(name, "n8n-nodes-base.kafka", 2, pos, {
         "topic": topic, "sendInputData": False, "message": message_expr,
         "useKey": True, "key": key_expr, "options": {"acks": True},
+        # n8n's Kafka Trigger does not expose message keys, so the key also travels as header fw-key.
+        "jsonParameters": False, "headersUi": {"headerValues": [{"key": "fw-key", "value": key_expr}]},
     }, {"kafka": CRED["kafka"]})
 
 
@@ -135,6 +137,7 @@ const result = normalize(message, {
   fx: fx.fx || {},
   schemas: { raw: SCHEMA_RAW, normalized: SCHEMA_NORMALIZED },
   workflow: 'normalizer',
+  kafkaKey: (($('fares.raw').first().json.headers) || {})['fw-key'] || null,
   runId: uuid4(),
   now: new Date().toISOString(),
 });
@@ -158,7 +161,7 @@ RETURNING run_id;"""
     nodes = [
         node("fares.raw", "n8n-nodes-base.kafkaTrigger", 2, [0, 300], {
             "topic": "fares.raw", "groupId": "farewatch-normalizer", "resolveOffset": "onSuccess",
-            "options": {"fromBeginning": True, "jsonParseMessage": False, "batchSize": 1}},
+            "options": {"fromBeginning": True, "jsonParseMessage": False, "batchSize": 1, "returnHeaders": True}},
             {"kafka": CRED["kafka"]}),
         pg("Load FX rates", [220, 300], sql("normalizer_load_fx.sql"),
            "={{ $env.BASE_CURRENCY || 'BRL' }}", alwaysOutputData=True),
@@ -384,7 +387,8 @@ return $input.all().map((item) => {
         "options": {"systemMessage": _advisor_system_prompt()}})
     model = node("Anthropic Chat Model", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, [880, 460], {
         "model": {"__rl": True, "mode": "id", "value": "={{ $env.LLM_MODEL }}"},
-        "options": {"temperature": 0, "maxTokensToSample": 1024}}, {"anthropicApi": CRED["anthropic"]})
+        # Opus 5.5 rejects sampling params and disabled thinking: adaptive thinking at low effort.
+        "options": {"maxTokensToSample": 4096, "thinkingMode": "adaptive", "effort": "low"}}, {"anthropicApi": CRED["anthropic"]})
     nodes = [
         sub_trigger("Signals in", [0, 200]),
         run_start("Start run", [220, 200], "advisor"),
@@ -401,10 +405,12 @@ return $input.all().map((item) => {
            "={{ [$json.model, $json.signal.watch_id, $json.signal.signal_id, $json.reason, $json.detail, $json.raw] }}"),
         pg("Finish run", [220, 520], FINISH_SQL,
            "={{ (() => { const v = $('Parse & validate').isExecuted ? $('Parse & validate').all().map(i => i.json) : [];"
-           " const bad = v.filter(x => !x.ok); const reasons = {}; bad.forEach(x => { reasons[x.reason] = (reasons[x.reason] || 0) + 1; });"
-           " return [$('Start run').first().json.run_id, v.length === 0 ? 'skipped' : (bad.length ? 'partial' : 'success'),"
-           " v.length, v.length - bad.length, bad.length,"
-           " JSON.stringify({ mode: String($env.ADVISOR_MODE || 'fixture'), model: v.length ? v[0].model : null, rejected_by_reason: reasons })]; })() }}"),
+           " const probe = v.filter(x => String(x.model).includes('guard probe')); const real = v.filter(x => !String(x.model).includes('guard probe'));"
+           " const bad = real.filter(x => !x.ok); const reasons = {}; bad.forEach(x => { reasons[x.reason] = (reasons[x.reason] || 0) + 1; });"
+           " return [$('Start run').first().json.run_id, probe.some(x => x.ok) ? 'failed' : (real.length === 0 ? 'skipped' : (bad.length ? 'partial' : 'success')),"
+           " real.length, real.length - bad.length, bad.length,"
+           " JSON.stringify({ mode: String($env.ADVISOR_MODE || 'fixture'), model: real.length ? real[0].model : null, rejected_by_reason: reasons,"
+           " guard_probe: probe.length ? (probe.every(x => !x.ok) ? 'rejected as expected' : 'NOT REJECTED') : null })]; })() }}"),
     ]
     connections = connect(
         ("Signals in", "Start run"),

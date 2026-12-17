@@ -427,6 +427,15 @@
         "key": "={{ $json.key }}",
         "options": {
           "acks": true
+        },
+        "jsonParameters": false,
+        "headersUi": {
+          "headerValues": [
+            {
+              "key": "fw-key",
+              "value": "={{ $json.key }}"
+            }
+          ]
         }
       },
       "id": "publish-fares-raw",

@@ -249,7 +249,9 @@ function normalize(messageText, ctx) {
         validation_errors: e.validationErrors.slice(0, 20), original_topic: 'fares.raw',
         original_partition: null, original_offset: null,
         original_message: ev !== null ? ev : messageText, workflow: ctx.workflow || 'normalizer', run_id: ctx.runId || uuid4() },
-      key: (ev && typeof ev.request_hash === 'string' && ev.request_hash) || null,
+      // fares.dlq keeps the original Kafka key (passed in as ctx.kafkaKey from the fw-key header,
+      // because n8n's Kafka Trigger does not expose keys); else the event_id; else the dlq_id.
+      key: (typeof ctx.kafkaKey === 'string' && ctx.kafkaKey) || (ev && typeof ev.event_id === 'string' && ev.event_id) || null,
     };
   }
 }

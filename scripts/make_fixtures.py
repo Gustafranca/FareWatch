@@ -105,9 +105,9 @@ def trend(shape: str, day: int) -> float:
     if shape == "drop":
         return 1.06 if day < 26 else 0.88   # sharp drop in the last days of the fixture period
     if shape == "falling":
-        return 1.04 - 0.008 * day
+        return min(1.30, 1.04 - 0.008 * day)
     if shape == "rising":
-        return 1.00 + 0.022 * day
+        return max(0.75, 1.00 + 0.022 * day)   # floor: history reaches 60 days back, a price stays positive
     return 1.0 + 0.01 * math.sin(day)
 
 

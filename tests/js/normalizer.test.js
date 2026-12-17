@@ -58,3 +58,13 @@ test('USD Duffel offer converts to BRL with the fx table', () => {
   assert.strictEqual(q.price_base, Math.round(812.4 * 5.4 * 100) / 100);
   assert.strictEqual(r.raw.is_test, true);
 });
+
+test('DLQ keeps the original Kafka key (fw-key header), else the event_id', () => {
+  const notJson = normalize('{not json', { ...ctx, kafkaKey: 'malformed/01_not_json.raw' });
+  assert.strictEqual(notJson.ok, false);
+  assert.strictEqual(notJson.key, 'malformed/01_not_json.raw');
+  const badEnvelope = normalize(JSON.stringify({ event_id: 'ev-1', request_hash: 'not-a-hash' }), ctx);
+  assert.strictEqual(badEnvelope.ok, false);
+  assert.strictEqual(badEnvelope.key, 'ev-1');
+  assert.strictEqual(normalize('{not json', ctx).key, null); // workflow then falls back to dlq_id
+});
