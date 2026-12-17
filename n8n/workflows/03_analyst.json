@@ -1,0 +1,430 @@
+{
+  "id": "FwAnalyst0000001",
+  "name": "FareWatch 03 · Analyst (dbt + signals)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 35
+            }
+          ]
+        }
+      },
+      "id": "every-hour",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "run-now",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO ops.pipeline_runs (run_id, agent, n8n_execution_id) VALUES (gen_random_uuid(), 'analyst', $1) RETURNING run_id;",
+        "options": {
+          "queryReplacement": "={{ $execution.id }}"
+        }
+      },
+      "id": "start-run",
+      "name": "Start run",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Queue a dbt build for the dbt container (at most one queued job; reuse it if one is waiting).\n-- $1 = Analyst run_id\nWITH ins AS (\n  INSERT INTO ops.dbt_job (requested_by, command) VALUES ($1::uuid, 'build')\n  ON CONFLICT DO NOTHING\n  RETURNING job_id\n)\nSELECT coalesce((SELECT job_id FROM ins),\n                (SELECT job_id FROM ops.dbt_job WHERE status = 'queued' ORDER BY requested_at LIMIT 1)) AS job_id;\n",
+        "options": {
+          "queryReplacement": "={{ $json.run_id }}"
+        }
+      },
+      "id": "queue-dbt-build",
+      "name": "Queue dbt build",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "id": "wait-10s",
+      "name": "Wait 10s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- $1 = job_id. done = finished (success or failed) or timed out after 15 minutes.\nSELECT job_id, status, exit_code,\n       status IN ('success', 'failed') OR requested_at < now() - interval '15 minutes' AS done,\n       summary->'counts' AS counts\nFROM ops.dbt_job WHERE job_id = $1::bigint;\n",
+        "options": {
+          "queryReplacement": "={{ $('Queue dbt build').first().json.job_id }}"
+        }
+      },
+      "id": "poll-dbt-job",
+      "name": "Poll dbt job",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        880,
+        200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "jsondone",
+              "leftValue": "={{ $json.done }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "dbt-finished-",
+      "name": "dbt finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "jsonstatus",
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "success"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "dbt-succeeded-",
+      "name": "dbt succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Deterministic buy/wait signals per watch and tracked departure day. All numbers come from SQL;\n-- the LLM only reads them. Idempotent: one row per (watch, departure day, as_of).\n-- Inputs: dbt models staging.int_watch_daily_min, staging.stg_price_insight, staging.stg_price_history,\n--         marts.lead_time_curve. $1 = Analyst run_id (for logging only).\nWITH latest AS (\n  -- newest daily minimum per watch and departure day, seen in the last 3 days\n  SELECT DISTINCT ON (watch_id, departure_date) *\n  FROM staging.int_watch_daily_min\n  WHERE fetched_date >= (now() AT TIME ZONE 'America/Sao_Paulo')::date - 3\n    AND departure_date > (now() AT TIME ZONE 'America/Sao_Paulo')::date\n  ORDER BY watch_id, departure_date, fetched_date DESC\n),\nas_of AS (\n  SELECT watch_id, departure_date, max(fetched_at) AS as_of\n  FROM staging.stg_fare_quote WHERE source = 'serpapi_google_flights'\n  GROUP BY 1, 2\n),\nhistory AS (\n  -- every price we know for this watch/day: our daily minimums + Google's price_history\n  SELECT watch_id, departure_date, min_price AS price FROM staging.int_watch_daily_min\n  UNION ALL\n  SELECT watch_id, departure_date, price_base FROM staging.stg_price_history\n),\npctile AS (\n  SELECT l.watch_id, l.departure_date,\n         round((count(*) FILTER (WHERE h.price < l.min_price))::numeric / nullif(count(*), 0), 4) AS pctile_vs_history,\n         count(*)::int AS n_observations\n  FROM latest l JOIN history h USING (watch_id, departure_date)\n  GROUP BY 1, 2\n),\ntypical AS (\n  SELECT DISTINCT ON (watch_id, departure_date) watch_id, departure_date, typical_low, typical_high\n  FROM staging.stg_price_insight\n  ORDER BY watch_id, departure_date, fetched_at DESC\n),\nprev AS (\n  SELECT l.watch_id, l.departure_date,\n         (SELECT d.min_price FROM staging.int_watch_daily_min d\n           WHERE d.watch_id = l.watch_id AND d.departure_date = l.departure_date AND d.fetched_date = l.fetched_date - 1) AS price_24h,\n         (SELECT d.min_price FROM staging.int_watch_daily_min d\n           WHERE d.watch_id = l.watch_id AND d.departure_date = l.departure_date\n             AND d.fetched_date BETWEEN l.fetched_date - 8 AND l.fetched_date - 6\n           ORDER BY abs((l.fetched_date - 7) - d.fetched_date), d.fetched_date LIMIT 1) AS price_7d\n  FROM latest l\n),\nwindow_ AS (\n  SELECT DISTINCT watch_id, best_window_days_min, best_window_days_max FROM marts.lead_time_curve\n),\nins AS (\n  INSERT INTO core.fare_signal (as_of, watch_id, departure_date, return_date, current_min_price, base_currency,\n         typical_low, typical_high, pctile_vs_history, z_vs_typical, drop_pct_24h, drop_pct_7d,\n         days_to_departure, dtd_bucket, best_window_days_min, best_window_days_max, below_typical, n_observations)\n  SELECT a.as_of, l.watch_id, l.departure_date, NULL, l.min_price, l.base_currency,\n         t.typical_low, t.typical_high, p.pctile_vs_history,\n         -- z vs typical range: treat Google's typical range as mean ± 1 standard deviation\n         round(((l.min_price - (t.typical_low + t.typical_high) / 2) / nullif((t.typical_high - t.typical_low) / 2, 0))::numeric, 3),\n         round(((l.min_price - pv.price_24h) / nullif(pv.price_24h, 0))::numeric, 4),\n         round(((l.min_price - pv.price_7d) / nullif(pv.price_7d, 0))::numeric, 4),\n         l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date,\n         CASE WHEN l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date <= 7 THEN '0-7'\n              WHEN l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date <= 14 THEN '8-14'\n              WHEN l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date <= 30 THEN '15-30'\n              WHEN l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date <= 60 THEN '31-60'\n              WHEN l.departure_date - (now() AT TIME ZONE 'America/Sao_Paulo')::date <= 90 THEN '61-90'\n              ELSE '91+' END,\n         w.best_window_days_min, w.best_window_days_max,\n         (l.min_price < t.typical_low), p.n_observations\n  FROM latest l\n  JOIN as_of a USING (watch_id, departure_date)\n  JOIN pctile p USING (watch_id, departure_date)\n  LEFT JOIN typical t USING (watch_id, departure_date)\n  LEFT JOIN prev pv USING (watch_id, departure_date)\n  LEFT JOIN window_ w USING (watch_id)\n  ON CONFLICT (watch_id, departure_date, as_of) DO NOTHING\n  RETURNING *\n)\nSELECT ins.signal_id, ins.watch_id, l.cheapest_origin || '-' || w.destination AS route,\n       w.destination, array_to_string(w.origins, ',') AS origins, l.cheapest_origin, l.cheapest_airline,\n       ins.departure_date::text AS departure_date, ins.return_date, ins.as_of,\n       ins.current_min_price::float8 AS current_min_price, ins.base_currency,\n       ins.typical_low::float8 AS typical_low, ins.typical_high::float8 AS typical_high,\n       ins.pctile_vs_history::float8 AS pctile_vs_history, ins.z_vs_typical::float8 AS z_vs_typical,\n       ins.drop_pct_24h::float8 AS drop_pct_24h, ins.drop_pct_7d::float8 AS drop_pct_7d,\n       ins.days_to_departure, ins.dtd_bucket, ins.best_window_days_min, ins.best_window_days_max,\n       ins.below_typical, ins.n_observations\nFROM ins JOIN core.watchlist w USING (watch_id)\nJOIN latest l ON l.watch_id = ins.watch_id AND l.departure_date = ins.departure_date\nORDER BY ins.watch_id, ins.departure_date;\n",
+        "options": {
+          "queryReplacement": "={{ $('Start run').first().json.run_id }}"
+        }
+      },
+      "id": "compute-signals",
+      "name": "Compute signals",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        1540,
+        40
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "jsonsignal_i",
+              "leftValue": "={{ $json.signal_id }}",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "any-new-signals-",
+      "name": "Any new signals?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FwAdvisor0000001"
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "advisor",
+      "name": "Advisor",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1980,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE ops.pipeline_runs SET finished_at = now(), status = $2::text, rows_in = $3::int, rows_out = $4::int,\n  errors = $5::int, details = $6::jsonb WHERE run_id = $1::uuid\nRETURNING run_id, status, rows_in, rows_out, errors, details;",
+        "options": {
+          "queryReplacement": "={{ [$('Start run').first().json.run_id, $('dbt succeeded?').isExecuted && $('Poll dbt job').last().json.status === 'success' ? 'success' : 'failed', $('Compute signals').isExecuted ? $('Compute signals').all().filter(i => i.json.signal_id).length : 0, $('Advisor').isExecuted ? $('Compute signals').all().filter(i => i.json.signal_id).length : 0, $('Poll dbt job').isExecuted && $('Poll dbt job').last().json.status === 'success' ? 0 : 1, JSON.stringify({ dbt_job_id: $('Queue dbt build').isExecuted ? $('Queue dbt build').first().json.job_id : null, dbt_status: $('Poll dbt job').isExecuted ? $('Poll dbt job').last().json.status : null })] }}"
+        }
+      },
+      "id": "finish-run",
+      "name": "Finish run",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        440,
+        520
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "Start run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Start run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start run": {
+      "main": [
+        [
+          {
+            "node": "Queue dbt build",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Finish run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue dbt build": {
+      "main": [
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10s": {
+      "main": [
+        [
+          {
+            "node": "Poll dbt job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll dbt job": {
+      "main": [
+        [
+          {
+            "node": "dbt finished?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dbt finished?": {
+      "main": [
+        [
+          {
+            "node": "dbt succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 10s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dbt succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Compute signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute signals": {
+      "main": [
+        [
+          {
+            "node": "Any new signals?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new signals?": {
+      "main": [
+        [
+          {
+            "node": "Advisor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "America/Sao_Paulo",
+    "errorWorkflow": "FwErrorHandler01"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

@@ -81,6 +81,7 @@ services:
       ENABLE_DUFFEL: ${ENABLE_DUFFEL:-false}
       ENABLE_AERODATABOX: ${ENABLE_AERODATABOX:-false}
       COLLECTOR_DRY_RUN: ${COLLECTOR_DRY_RUN:-false}
+      ADVISOR_MODE: ${ADVISOR_MODE:-fixture}
     ports: ["127.0.0.1:5678:5678"]
     volumes:
       - n8n:/home/node/.n8n
