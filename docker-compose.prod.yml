@@ -1,0 +1,76 @@
+# Production overlay for one public server. Use it on top of docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+#   (or simply: make prod-up)
+#
+# What it changes:
+#   - adds Caddy, the ONLY service published on the public network (ports 80 and 443).
+#     It serves the dashboard over HTTPS with an automatic Let's Encrypt certificate.
+#   - every other port stays bound to 127.0.0.1 as in docker-compose.yml, so n8n (5678),
+#     Redpanda Console (8080), Postgres (5432) and Kafka (19092) are reachable only from
+#     the server itself, i.e. through an SSH tunnel. Do not change those bindings.
+#   - hides Streamlit's developer menu and full tracebacks from the public.
+#   - caps Redpanda's memory so the stack fits on a 4 GB server.
+#   - rotates container logs so they cannot fill the disk.
+# See docs/DEPLOY.md for the full server setup.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    environment:
+      FAREWATCH_DOMAIN: ${FAREWATCH_DOMAIN:?set FAREWATCH_DOMAIN in .env (e.g. farewatch.duckdns.org)}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env (Let's Encrypt expiry notices)}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # certificates: keep this volume, or Let's Encrypt rate limits may bite
+      - caddy_config:/config
+    depends_on:
+      dashboard: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2019/config/ >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+    restart: unless-stopped
+
+  dashboard:
+    environment:
+      STREAMLIT_CLIENT_TOOLBAR_MODE: viewer       # no rerun / clear cache / deploy for visitors
+      STREAMLIT_CLIENT_SHOW_ERROR_DETAILS: type   # no tracebacks in the browser; full ones stay in `docker logs`
+    logging: *logging
+
+  redpanda:
+    # Same as docker-compose.yml plus --memory, so Redpanda does not take most of a small server's RAM.
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=1G
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://127.0.0.1:19092
+    logging: *logging
+
+  timescaledb:
+    logging: *logging
+  redpanda-console:
+    logging: *logging
+  n8n:
+    logging: *logging
+  dbt:
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
