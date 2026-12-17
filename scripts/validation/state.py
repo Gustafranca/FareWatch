@@ -4,12 +4,13 @@ Excluded on purpose, because the running system writes them on its own schedule 
 Collector, dry run included) and they are history, not test residue:
 - ops.pipeline_runs: every run;
 - ops.quota_ledger rows that carry a run_id (Collector reservations; validation never sets one);
-- ops.quota_budget: the month row the Collector creates on its first reservation of a month.
+- ops.quota_budget: the month row the Collector creates on its first reservation of a month;
+- ops.dbt_job rows that carry requested_by (queued by the hourly Analyst run).
 """
 from fwcheck import kafka_bootstrap, pg_connect
 
 EXCLUDED = {"ops.pipeline_runs", "ops.quota_budget"}
-FILTERED = {"ops.quota_ledger": "run_id IS NULL"}
+FILTERED = {"ops.quota_ledger": "run_id IS NULL", "ops.dbt_job": "requested_by IS NULL"}
 TOPICS = ("fares.raw", "fares.normalized", "fares.dlq", "insights.generated")
 
 

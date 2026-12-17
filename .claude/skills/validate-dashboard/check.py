@@ -14,19 +14,47 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts" / "validation"))
 from fwcheck import FAIL, NOT_BUILT, PASS, REPO, SKIP, Suite, check, env, named, pg_connect, sh  # noqa: E402
 
-BASE = os.environ.get("FW_DASHBOARD_URL", "http://127.0.0.1:8501").rstrip("/")
-# docs/PLAN.md section 1: dashboard/pages/
+# docs/PLAN.md section 1 names the 5 pages. The app may declare them as dashboard/pages/N_Name.py files
+# or with st.navigation([st.Page("views/x.py", title="Name"), ...]) in dashboard/app.py; both are found.
 PAGES = ["1_Overview", "2_Best_prices", "3_Best_times", "4_Trends", "5_Pipeline_health"]
 PAGES_DIR = REPO / "dashboard" / "pages"
+APP = REPO / "dashboard" / "app.py"
 CACHE: dict = {}
 
 
+def base() -> str:
+    return os.environ.get("FW_DASHBOARD_URL", "http://127.0.0.1:8501").rstrip("/")
+
+
+def _title(stem: str) -> str:
+    return re.sub(r"^[0-9]+_", "", stem).replace("_", " ").lower()
+
+
+def _st_pages() -> dict[str, tuple[str, bool]]:
+    """title (lower) -> (url path, is default) from st.Page(...) calls in dashboard/app.py."""
+    if not APP.exists():
+        return {}
+    out = {}
+    for m in re.finditer(r"st\.Page\(\s*[\"']([^\"']+)[\"']([^)]*)\)", APP.read_text()):
+        path, rest = m.group(1), m.group(2)
+        t = re.search(r"title\s*=\s*[\"']([^\"']+)", rest)
+        u = re.search(r"url_path\s*=\s*[\"']([^\"']+)", rest)
+        title = (t.group(1) if t else pathlib.Path(path).stem.replace("_", " ")).lower()
+        url = u.group(1) if u else re.sub(r"^[0-9]+_", "", pathlib.Path(path).stem)
+        out[title] = (url, bool(re.search(r"default\s*=\s*True", rest)))
+    return out
+
+
 def page_url(stem: str) -> str:
-    return f"{BASE}/{re.sub(r'^[0-9]+_', '', stem)}"
+    sp = _st_pages().get(_title(stem))
+    if sp:
+        return f"{base()}/" if sp[1] else f"{base()}/{sp[0]}"
+    return f"{base()}/{re.sub(r'^[0-9]+_', '', stem)}"
 
 
 def built_pages() -> list[str]:
-    return [p for p in PAGES if (PAGES_DIR / f"{p}.py").exists()]
+    sp = _st_pages()
+    return [p for p in PAGES if (PAGES_DIR / f"{p}.py").exists() or _title(p) in sp]
 
 
 def probe(urls: list[str]) -> dict[str, dict]:
@@ -60,15 +88,16 @@ def render_problem(r: dict) -> str | None:
 
 @named("dashboard.app_shell")
 def app_shell():
-    r = probe([BASE + "/"])[BASE + "/"]
+    r = probe([base() + "/"])[base() + "/"]
     prob = render_problem(r)
-    return check("dashboard.app_shell", prob is None, f"playwright goto {BASE}/",
+    return check("dashboard.app_shell", prob is None, f"playwright goto {base()}/",
                  prob or f"HTTP 200, title={r['title']!r}, no exception")
 
 
 @named("dashboard.pages_render")
 def pages_render():
-    out = [SKIP(f"dashboard.page.{p}", NOT_BUILT.format(5), f"ls dashboard/pages/{p}.py") for p in PAGES if p not in built_pages()]
+    out = [SKIP(f"dashboard.page.{p}", NOT_BUILT.format(5), f"ls dashboard/pages/{p}.py; st.Page in dashboard/app.py")
+           for p in PAGES if p not in built_pages()]
     urls = {p: page_url(p) for p in built_pages()}
     res = probe(list(urls.values())) if urls else {}
     for p, u in urls.items():
@@ -102,18 +131,32 @@ def data_as_of():
     if not pages:
         return SKIP("dashboard.data_as_of", NOT_BUILT.format(5))
     res = probe([page_url(p) for p in pages])
-    return [check(f"dashboard.data_as_of.{p}", bool(res[page_url(p)].get("dataAsOf")), f"playwright {page_url(p)} text",
-                  res[page_url(p)].get("dataAsOf") or "no 'data as of' text on the page") for p in pages]
+    out = []
+    for p in pages:
+        r, n, cmd = res[page_url(p)], f"dashboard.data_as_of.{p}", f"playwright {page_url(p)} text"
+        if r.get("dataAsOf"):
+            out.append(PASS(n, cmd, r["dataAsOf"]))
+        elif r.get("chartsWithData", 0) == 0 and r.get("emptyStates"):
+            # Nothing to stamp: the page shows only its empty state. validate-pipeline re-runs these
+            # checks on its disposable stack, where every page has data.
+            out.append(SKIP(n, f"page shows only its empty state ({r['emptyStates'][0][:60]}…); no data on this stack to stamp", cmd))
+        else:
+            out.append(FAIL(n, cmd, f"charts with data={r.get('chartsWithData')} but no 'as of' timestamp on the page"))
+    return out
 
 
 def _number_forms(x) -> set[str]:
     """Ways a number may be printed on a card: 1234.5 -> 1234.5, 1234.50, 1,234.50, 1.234,50, 1235, 1,235."""
     f = float(x)
     forms = {f"{f:g}", f"{f:.2f}", f"{f:,.2f}", f"{f:,.0f}", f"{round(f)}",
-             f"{f:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")}
-    if 0 <= f <= 1:
-        forms |= {f"{f * 100:.0f}%", f"{f * 100:.1f}%"}
+             f"{f:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."),
+             f"{f:,.0f}".replace(",", "."), f"{f:.2f}".replace(".", ",")}
+    if -1 <= f <= 1:
+        forms |= {f"{f * 100:.0f}%", f"{f * 100:.1f}%", f"{f * 100:+.0f}%", f"{f * 100:+.1f}%", f"{f:.2f}", f"{f:.3f}"}
     return forms
+
+
+CARD_FIELDS = ("current_min_price", "typical_low", "typical_high")
 
 
 @named("dashboard.insight_cards")
@@ -126,11 +169,13 @@ def insight_cards():
                          FROM core.insights ORDER BY watch_id, departure_date, generated_at DESC""")
         rows = cur.fetchall()
     if not rows:
-        return SKIP("dashboard.insight_cards", "core.insights is empty (insights arrive in Phase 4)")
+        return SKIP("dashboard.insight_cards", "core.insights is empty on this stack (validate-pipeline checks the cards on its disposable stack, which has insights)")
     text = "\n".join(r.get("text", "") for r in probe([page_url(p) for p in pages]).values())
     out = []
     for iid, rec, conf, ev in rows:
-        nums = {"confidence": conf, **{k: v for k, v in (ev or {}).items() if v is not None}}
+        # The numbers a card prints as text. The full evidence table sits in a collapsed expander drawn
+        # by st.dataframe on a canvas, so it is not readable as page text and is not compared here.
+        nums = {"confidence": conf, **{k: v for k, v in (ev or {}).items() if v is not None and k in CARD_FIELDS}}
         missing = [k for k, v in nums.items() if not any(f in text for f in _number_forms(v))]
         ok = rec in text and not missing
         out.append(check(f"dashboard.insight.{str(iid)[:8]}", ok, "core.insights vs page text (as farewatch_reader)",

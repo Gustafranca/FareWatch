@@ -12,13 +12,21 @@ async function probe(page, url) {
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: RENDER_TIMEOUT });
   await page.waitForSelector('[data-testid="stApp"]', { timeout: RENDER_TIMEOUT });
-  // Wait until Streamlit has finished running the script (status widget gone) and something rendered.
-  await page.waitForFunction(() => {
-    const running = document.querySelector('[data-testid="stStatusWidget"]');
-    const main = document.querySelector('[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]');
-    return !running && main && main.innerText.trim().length > 0;
-  }, null, { timeout: RENDER_TIMEOUT }).catch(() => {});
-  await page.waitForTimeout(1500);
+  // Wait until Streamlit has finished running the script: no running indicator, no skeleton, and the
+  // rendered text and element count unchanged for 3 consecutive polls (1 s apart).
+  let last = '', stable = 0;
+  const deadline = Date.now() + RENDER_TIMEOUT;
+  while (Date.now() < deadline && stable < 3) {
+    await page.waitForTimeout(1000);
+    const sig = await page.evaluate(() => {
+      const busy = document.querySelector('[data-testid="stStatusWidget"], [data-testid="stSkeleton"], [data-testid="stSpinner"]');
+      const main = document.querySelector('[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]');
+      if (busy || !main) return null;
+      return `${main.innerText.length}:${main.querySelectorAll('*').length}`;
+    });
+    stable = sig && sig === last && sig.split(':')[0] !== '0' ? stable + 1 : 0;
+    last = sig;
+  }
   return page.evaluate(() => {
     const q = (s) => Array.from(document.querySelectorAll(s));
     const main = document.querySelector('[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]');
@@ -32,8 +40,10 @@ async function probe(page, url) {
       charts: charts.length,
       chartsWithData: charts.filter((c) => c.querySelector('svg path, canvas, [role="gridcell"], td')).length,
       emptyStates: q('[data-testid="stAlertContentInfo"], [data-testid="stCaptionContainer"], [data-testid="stEmpty"]')
-        .map((e) => e.innerText.slice(0, 160)).filter((t) => /no data|nothing yet|empty|no .* yet|sem dados/i.test(t)),
-      dataAsOf: (text.match(/data as of[^\n]*/i) || [null])[0],
+        .map((e) => e.innerText.replace(/\s+/g, ' ').replace(/^info /, '').slice(0, 160)).filter((t) => /no data|nothing yet|empty|no .* yet|sem dados/i.test(t)),
+      // fw.ui.as_of() prints "<label> as of: <dd Mon YYYY, HH:MM> (São Paulo)" or "<label>: no data yet";
+      // some pages use another label (e.g. "Last run started"), so the timestamp shape is accepted too.
+      dataAsOf: (text.match(/[^\n]*\bas of\b[^\n]*/i) || text.match(/[^\n]*\d{2} \w{3} \d{4}, \d{2}:\d{2} \(São Paulo\)[^\n]*/) || [null])[0],
       text: text.slice(0, 20000),
     };
   }).then((r) => ({ url, status: resp ? resp.status() : null, consoleErrors, ...r }));

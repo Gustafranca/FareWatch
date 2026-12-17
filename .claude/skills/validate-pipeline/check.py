@@ -14,6 +14,7 @@ No third-party API is called. The Advisor stage runs only if ANTHROPIC_API_KEY i
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -24,7 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts" / "validation"))
 sys.path.insert(0, str(HERE))
 from fwcheck import (FAIL, NOT_BUILT, PASS, REPO, SKIP, Suite, check, is_set, named,  # noqa: E402
-                     pg_connect, restore_target, set_target, wait_until)
+                     pg_connect, restore_target, run_check, set_target, wait_until)
 import ephemeral  # noqa: E402
 import state  # noqa: E402
 
@@ -72,28 +73,20 @@ def counts() -> dict[str, int]:
 def malformed_keys() -> dict[str, str]:
     """Kafka key each malformed fixture is published with, computed by scripts/replay_fixtures.py itself.
     The DLQ keeps the original key (docs/PLAN.md section 2)."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("replay_fixtures", REPO / "scripts" / "replay_fixtures.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    out = {}
-    for path in sorted((REPO / "tests" / "fixtures" / "malformed").iterdir()):
-        stem = path.stem
-        if stem in EXPECTED_DLQ:
-            out[stem] = mod.build_event(path)[0]
-    return out
+    mod = replay_mod()
+    shift = replay_shift(mod)
+    return {p.stem: mod.build_event(p, shift)[0] if shift else mod.build_event(p)[0]
+            for p in sorted((REPO / "tests" / "fixtures" / "malformed").iterdir()) if p.stem in EXPECTED_DLQ}
 
 
 def malformed_bodies() -> dict[str, object]:
     """What each malformed fixture looks like once published: parsed JSON if it parses, else the text."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("replay_fixtures", REPO / "scripts" / "replay_fixtures.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = replay_mod()
+    shift = replay_shift(mod)
     out = {}
     for path in sorted((REPO / "tests" / "fixtures" / "malformed").iterdir()):
         if path.stem in EXPECTED_DLQ:
-            text = mod.build_event(path)[1]
+            text = (mod.build_event(path, shift) if shift else mod.build_event(path))[1]
             try:
                 out[path.stem] = json.loads(text)
             except ValueError:
@@ -149,8 +142,26 @@ def consume_all(topic: str) -> list[tuple[str, dict | str]]:
     return out
 
 
+def replay_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("replay_fixtures", REPO / "scripts" / "replay_fixtures.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def replay_args() -> list[str]:
+    """Same flags as `make replay`: --rebase (if the script supports it) moves fixture time to today,
+    so the Analyst's freshness windows see the data. Same day = same hashes, so still idempotent."""
+    return ["--produce"] + (["--rebase"] if "--rebase" in (REPO / "scripts" / "replay_fixtures.py").read_text() else [])
+
+
+def replay_shift(mod) -> int:
+    return mod.rebase_days(mod.fixture_files(None)) if "--rebase" in replay_args() else 0
+
+
 def replay(label: str):
-    p = subprocess.run([sys.executable, str(REPO / "scripts" / "replay_fixtures.py"), "--produce"],
+    p = subprocess.run([sys.executable, str(REPO / "scripts" / "replay_fixtures.py"), *replay_args()],
                        cwd=REPO, env=CTX["stack"].env, capture_output=True, text=True, timeout=300)
     return p
 
@@ -199,10 +210,9 @@ def stack_up():
     if p.returncode != 0:
         return out
     p = st.import_n8n(built())
-    active = [w for w in ephemeral.ACTIVATE if w in built()]
     out.append(check("pipeline.n8n_import", p.returncode == 0,
-                     "n8n import:credentials (API keys blanked) + import:workflow + publish " + ",".join(ephemeral.ACTIVATE[a] for a in active),
-                     st.last(p)))
+                     "n8n import:credentials (API keys blanked) + import:workflow + publish " + ",".join(ephemeral.activation_ids()),
+                     st.last(p) + (f" (after {len(st.import_errors)} failed attempt(s): {st.import_errors})" if getattr(st, "import_errors", None) else "")))
     return out
 
 
@@ -212,9 +222,9 @@ def replay_rows():
         return b
     p = replay("first")
     if p.returncode != 0:
-        return FAIL("pipeline.replay", "python3 scripts/replay_fixtures.py --produce", (p.stderr or p.stdout).strip()[-200:])
+        return FAIL("pipeline.replay", "python3 scripts/replay_fixtures.py " + " ".join(replay_args()), (p.stderr or p.stdout).strip()[-200:])
     CTX["published"] = p.stdout.strip()
-    out = [PASS("pipeline.replay", "python3 scripts/replay_fixtures.py --produce", CTX["published"])]
+    out = [PASS("pipeline.replay", "python3 scripts/replay_fixtures.py " + " ".join(replay_args()), CTX["published"])]
     t0 = time.monotonic()
     drained = wait_drained(T_ROWS)
     c = counts()
@@ -278,13 +288,28 @@ def replay_idempotent():
                  f"drained={drained}; new rows: {diff or 'none'} (raw={after['raw.fare_event']}, quotes={after['core.fact_fare_quote']})")
 
 
+@named("pipeline.analyst_run")
+def analyst_run():
+    if (b := _blocked("pipeline.analyst_run")):
+        return b
+    if "03" not in built():
+        return SKIP("pipeline.analyst_run", NOT_BUILT.format(4) + ": Analyst workflow")
+    # The Analyst is hourly on a schedule; run it once now (it queues dbt, computes signals, calls
+    # the Advisor and Publisher sub-workflows). ADVISOR_MODE is fixture unless ANTHROPIC_API_KEY is set.
+    t0 = time.monotonic()
+    p = CTX["stack"].run_workflow(ephemeral.ANALYST_ID, timeout=T_DBT + T_INSIGHTS)
+    return check("pipeline.analyst_run", p.returncode == 0,
+                 f"n8n execute --id={ephemeral.ANALYST_ID} (ADVISOR_MODE={ephemeral.advisor_mode()})",
+                 f"{CTX['stack'].last(p)[:160]} ({time.monotonic() - t0:.0f}s)")
+
+
 @named("pipeline.dbt_job")
 def dbt_job():
     if (b := _blocked("pipeline.dbt_job")):
         return b
     if "03" in built():
-        # The Analyst enqueues the job itself; wait for the newest one.
-        sql = "SELECT job_id, status, exit_code FROM ops.dbt_job ORDER BY requested_at DESC LIMIT 1"
+        # The Analyst enqueued the job itself.
+        sql = "SELECT job_id, status, exit_code FROM ops.dbt_job WHERE requested_by IS NOT NULL ORDER BY requested_at DESC LIMIT 1"
         who = "Analyst"
     else:
         # Analyst not built yet: enqueue the job the Analyst would, to prove the dbt runner end to end.
@@ -318,15 +343,20 @@ def insights():
         return b
     if not {"04", "05"} <= set(built()):
         return SKIP("pipeline.insights", NOT_BUILT.format(4) + ": Advisor/Publisher workflows")
-    if not is_set("ANTHROPIC_API_KEY"):
-        return SKIP("pipeline.insights", "ANTHROPIC_API_KEY not set: the Advisor stage needs the real model")
+    mode = ephemeral.advisor_mode()
+    model_line = (PASS("pipeline.advisor.real_model", "ADVISOR_MODE=live", f"Claude model from LLM_MODEL") if mode == "live" else
+                  SKIP("pipeline.advisor.real_model", "ANTHROPIC_API_KEY not set: the Advisor ran its fixture stand-in "
+                       "(ADVISOR_MODE=fixture), so the real model was not exercised"))
     import jsonschema
     schema = json.loads((REPO / "schemas" / "advisor_output.schema.json").read_text())
     v = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
     rows = wait_until(lambda: q("SELECT insight_id, payload, evidence, input_signal_ids FROM core.insights"), T_INSIGHTS, 10) or []
     if not rows:
-        return FAIL("pipeline.insights", "select * from core.insights", f"no insight after {T_INSIGHTS}s")
-    out = []
+        return [model_line, FAIL("pipeline.insights", "select * from core.insights", f"no insight after {T_INSIGHTS}s")]
+    out = [model_line]
+    recs = sorted({p.get("recommendation") for _, p, _, _ in rows if isinstance(p, dict)})
+    out.append(PASS("pipeline.insights", "select count(*), recommendation from core.insights",
+                    f"{len(rows)} insights ({mode} advisor), recommendations: {recs}"))
     for iid, payload, evidence, sig_ids in rows:
         errs = [e.message for e in v.iter_errors(payload)]
         out.append(check(f"pipeline.insight.{str(iid)[:8]}.schema", not errs, "jsonschema advisor_output.schema.json",
@@ -360,9 +390,6 @@ def pipeline_runs():
         if wf and wf not in built():
             out.append(SKIP(n, NOT_BUILT.format(4 if wf != "02" else 2)))
             continue
-        if agent == "advisor" and not is_set("ANTHROPIC_API_KEY"):
-            out.append(SKIP(n, "ANTHROPIC_API_KEY not set"))
-            continue
         cnt, failed, errs = rows.get(agent, (0, 0, 0))
         want_err = dlq_total if agent == "normalizer" else 0
         out.append(check(n, cnt > 0 and failed == 0 and errs == want_err, f"select … from ops.pipeline_runs where agent='{agent}'",
@@ -370,6 +397,29 @@ def pipeline_runs():
                          + (f" = DLQ messages" if agent == "normalizer" else "") + ")"))
     out.append(SKIP("pipeline.runs.collector", "replay bypasses the Collector by design (no API calls); see make collect-dry-run"))
     return out
+
+
+@named("pipeline.dashboard")
+def dashboard():
+    """validate-dashboard's checks, run against the disposable stack's dashboard, which now has
+    replayed fares and stored insights: proves raw fare -> insight card end to end."""
+    if (b := _blocked("pipeline.dashboard")):
+        return b
+    sys.path.insert(0, str(HERE.parent / "validate-dashboard"))
+    import importlib
+    dash = importlib.import_module("fwcheck").load_skill("validate-dashboard")
+    os.environ["FW_DASHBOARD_URL"] = f"http://127.0.0.1:{ephemeral.DASHBOARD_PORT}"
+    dash.CACHE.clear()
+    try:
+        results = []
+        for fn in dash.CHECKS:
+            for r in run_check(fn, "validate-pipeline"):
+                r.name = "pipeline." + r.name
+                results.append(nonblocking(r))
+        return results
+    finally:
+        os.environ.pop("FW_DASHBOARD_URL", None)
+        dash.CACHE.clear()
 
 
 def teardown():
@@ -395,7 +445,8 @@ def teardown():
     return out or [SKIP("pipeline.teardown", "nothing was started")]
 
 
-CHECKS = [preconditions, stack_up, replay_rows, dlq, replay_idempotent, dbt_job, fare_signal, insights, pipeline_runs]
+CHECKS = [preconditions, stack_up, replay_rows, dlq, replay_idempotent, analyst_run, dbt_job, fare_signal, insights,
+          pipeline_runs, dashboard]
 SUITE = Suite("validate-pipeline", CHECKS, stop_on_fail=True, teardown=teardown)
 
 if __name__ == "__main__":
