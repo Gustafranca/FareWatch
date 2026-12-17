@@ -94,6 +94,7 @@ See `sql/V001__init.sql`. Tables:
 
 - `raw.fare_event`: append-only (trigger blocks UPDATE/DELETE), JSONB payload, unique request_hash.
 - `core.dim_airport`, `core.dim_airline`, `core.dim_route`, `core.watchlist` (destination, origins[], flexible date window, trip length), `core.date_candidate` (cheapest days from discovery), `core.fx_rate`.
+- V002 (approved 17 Dec): `departure_date` on `core.fact_price_insight` and `core.fact_price_history_point` (and in the history key), because a flexible-date watch tracks up to 2 days.
 - Hypertables: `core.fact_fare_quote` (PK quote_id+fetched_at; generated departure_hour, departure_dow), `core.fact_price_insight` (Google's typical range per search), `core.fact_price_history_point` (Google's price_history series, gives free backfill on the first call per watch).
 - `core.fare_signal` (Analyst output, unique per watch_id+as_of), `core.insights` + `core.insert_insight_dedup()` (24h dedupe under an advisory lock), `core.insight_digest` (one row per ISO week, upsert).
 - `ops.dbt_job` (Analyst → dbt container job queue, at most one queued job).
@@ -115,7 +116,7 @@ Routes (from gustavo, 17 Dec): origins São Paulo GRU, Belo Horizonte CNF, Rio G
 | Source | Provider limit (doc) | Our monthly budget | Per watch / month | Schedule |
 |---|---|---|---|---|
 | SerpApi (both engines) | 250 searches/mo, 50/hour. Cached (1 h), errored and failed searches are not counted | 225 (25 held in reserve): ≈22 calendar (5 destinations × weekly) + ≈200 google_flights | ≈40 google_flights per destination, spread over its 1–2 candidate days | By days to departure: >60 d every 3 days (≈10), 21–60 d every 2 days (≈15), <21 d daily (≈30). The planner caps the day's calls at remaining ÷ days left in month, highest priority first |
-| Travelpayouts Data API | No monthly cap. 600 req/min on `prices_for_dates` and `grouped_prices`, 300/min on `get_latest_prices`. Data is cached up to 48 h | 3,000 (self-imposed) | 200 per origin-destination pair | Per pair: `prices_for_dates` every 6 h (120) + `grouped_prices` by departure day every 2 days (15) + `get_latest_prices` month view weekly (4) ≈ 139 × 15 pairs ≈ 2,085 |
+| Travelpayouts Data API | No monthly cap. 600 req/min on `prices_for_dates` and `grouped_prices`, 300/min on `get_latest_prices`. Data is cached up to 48 h | 3,000 (self-imposed) | ≈180 per origin-destination pair | Per pair: `grouped_prices` for each month in the window (Aug–Nov 2027 = 4) every 2 days (60) + `prices_for_dates` for the best candidate's month every 6 h (120). 15 pairs ≈ 2,700 |
 | Duffel (flag `ENABLE_DUFFEL=false`) | Test mode is free and returns synthetic offers | 150 test calls | 30 | Daily per destination watch, only when the flag is on. Rows are `is_test=true` and excluded from marts |
 | AeroDataBox (flag `ENABLE_AERODATABOX=false`) | Basic plan: 400 units, hard limit. Status = 2 units, delay stats = 6 units | 300 units (100 reserve) | 60 units | Monthly flight-delay stats for the top 2 flight numbers per destination (5×2×6 = 60 units), plus status checks in the final week before departure |
 

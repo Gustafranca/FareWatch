@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "source": "duffel",
+  "endpoint": "/air/offer_requests",
+  "watch_id": 1,
+  "http_status": 201,
+  "fetched_at": "2026-12-01T20:00:00+00:00",
+  "is_test": true,
+  "params": {
+   "origin": "GRU",
+   "destination": "LIS",
+   "departure_date": "2027-08-18",
+   "note": "malformed"
+  }
+ },
+ "payload": {
+  "data": {
+   "id": "orq_0000AxFixtureTest",
+   "live_mode": false,
+   "cabin_class": "economy",
+   "slices": [
+    {
+     "origin": {
+      "iata_code": "GRU"
+     },
+     "destination": {
+      "iata_code": "LIS"
+     },
+     "departure_date": "2027-08-18"
+    }
+   ],
+   "passengers": [
+    {
+     "id": "pas_0000AxFixture",
+     "type": "adult"
+    }
+   ],
+   "offers": [
+    {
+     "id": "off_0000AxFixture1",
+     "live_mode": false,
+     "total_amount": "480000",
+     "total_currency": "XAF",
+     "base_amount": "700.00",
+     "tax_amount": "112.40",
+     "owner": {
+      "name": "Duffel Airways",
+      "iata_code": "ZZ"
+     },
+     "slices": [
+      {
+       "duration": "PT10H25M",
+       "origin": {
+        "iata_code": "GRU"
+       },
+       "destination": {
+        "iata_code": "LIS"
+       },
+       "segments": [
+        {
+         "departing_at": "2027-08-18T21:30:00",
+         "arriving_at": "2027-08-19T12:55:00",
+         "origin": {
+          "iata_code": "GRU"
+         },
+         "destination": {
+          "iata_code": "LIS"
+         },
+         "marketing_carrier": {
+          "iata_code": "ZZ",
+          "name": "Duffel Airways"
+         },
+         "operating_carrier": {
+          "iata_code": "ZZ",
+          "name": "Duffel Airways"
+         },
+         "marketing_carrier_flight_number": "1234"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

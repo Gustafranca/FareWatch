@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 1,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "LIS",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "BHZ",
+    "destination": "LIS",
+    "origin_airport": "CNF",
+    "destination_airport": "LIS",
+    "price": 4670,
+    "airline": "TP",
+    "flight_number": "102",
+    "departure_at": "2027-08-22T18:40:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 590,
+    "duration_to": 590,
+    "duration_back": 0,
+    "link": "/search/CNF2208LIS1?t=TP1818970800"
+   }
+  ],
+  "currency": "brl"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 2,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "MAD",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "BHZ",
+    "destination": "MAD",
+    "origin_airport": "CNF",
+    "destination_airport": "MAD",
+    "price": 4560,
+    "airline": "TP",
+    "flight_number": "102",
+    "departure_at": "2027-08-23T18:40:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 965,
+    "duration_to": 965,
+    "duration_back": 0,
+    "link": "/search/CNF2308MAD1?t=TP1819057200"
+   }
+  ],
+  "currency": "brl"
+ }
+}

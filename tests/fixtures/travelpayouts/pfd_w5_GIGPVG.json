@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 5,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GIG",
+   "destination": "PVG",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "RIO",
+    "destination": "SHA",
+    "origin_airport": "GIG",
+    "destination_airport": "PVG",
+    "price": 7810,
+    "airline": "LH",
+    "flight_number": "501",
+    "departure_at": "2027-09-12T17:15:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1640,
+    "duration_to": 1640,
+    "duration_back": 0,
+    "link": "/search/GIG1209PVG1?t=LH1820780100"
+   }
+  ],
+  "currency": "brl"
+ }
+}
