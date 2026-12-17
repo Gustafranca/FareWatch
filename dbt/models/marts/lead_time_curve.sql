@@ -1,28 +1,38 @@
 -- Price vs days before departure, per watch (destination), with the best buying window flagged.
--- Combines our own daily minimums with Google's price_history. Prices are indexed to the median of
+-- Combines our own daily minimums, Google's price_history and the weekly calendar sweeps. Prices are indexed to the median of
 -- each (watch, departure day) series so different departure days can be averaged together.
 {% set bucket = var('lead_time_bucket_days') %}
-with observations as (
+with calendar as (
+    select *, count(*) over (partition by watch_id, departure_date) as n_sweeps
+    from {{ ref('stg_calendar_price') }}
+),
+observations as (
     select watch_id, destination, departure_date, days_to_departure, min_price as price, 'farewatch' as origin_series
     from {{ ref('int_watch_daily_min') }}
     union all
     select watch_id, destination, departure_date, days_to_departure, price_base, 'google_history'
     from {{ ref('stg_price_history') }}
+    union all
+    -- days seen in too few sweeps would all sit at index 1.0 and flatten the curve
+    select watch_id, destination, departure_date, days_to_departure, price_base, 'google_calendar'
+    from calendar
+    where n_sweeps >= {{ var('lead_time_min_calendar_sweeps') }}
 ),
--- one value per watch, departure day and lead time: prefer our own observation
+-- one value per watch, departure day and lead time: prefer our own observation. Calendar prices cover one
+-- origin only, so they stay a separate series with their own median.
 dedup as (
-    select distinct on (watch_id, departure_date, days_to_departure) *
-    from observations
-    order by watch_id, departure_date, days_to_departure, (origin_series = 'farewatch') desc
+    select distinct on (watch_id, departure_date, is_calendar, days_to_departure) *
+    from (select *, origin_series = 'google_calendar' as is_calendar from observations) o
+    order by watch_id, departure_date, is_calendar, days_to_departure, (origin_series = 'farewatch') desc
 ),
 medians as (
-    select watch_id, departure_date, percentile_cont(0.5) within group (order by price) as median_price
-    from dedup group by 1, 2
+    select watch_id, departure_date, is_calendar, percentile_cont(0.5) within group (order by price) as median_price
+    from dedup group by 1, 2, 3
 ),
 indexed as (
     select d.*, d.price / nullif(m.median_price, 0) as price_index
     from dedup d
-    join medians m using (watch_id, departure_date)
+    join medians m using (watch_id, departure_date, is_calendar)
 ),
 by_day as (
     select

@@ -1,4 +1,4 @@
-"""Best times: which weekday and hour, and how far ahead, fares tend to be cheapest."""
+"""Best times: when to fly, how far ahead to buy, and which weekday and time of day to buy."""
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -77,5 +77,56 @@ else:
     fig2.update_yaxes(title="Price index")
     st.plotly_chart(fig2, use_container_width=True, key="bt_lead")
     st.caption("Read right to left: far from departure on the right, the flight date on the left. "
-               "The curve mixes FareWatch's own searches with Google's price history for the same dates. "
+               "The curve mixes FareWatch's own searches, the weekly price calendar and Google's price history for the same dates. "
                "The best window is the cheapest 7-day stretch with at least 3 observations.")
+
+st.subheader("Weekday and time of day to buy")
+# Weeks of data before a pattern is worth acting on: below this the charts are labelled preliminary.
+DOW_WEEKS, HOUR_WEEKS = 8, 12
+panel = query("""SELECT w.destination, p.departure_date, count(DISTINCT q.fetched_at) AS searches,
+                        min(q.fetched_at) AS first_at, max(q.fetched_at) AS last_at
+                 FROM core.study_panel p JOIN core.watchlist w USING (watch_id)
+                 LEFT JOIN core.fact_fare_quote q ON q.watch_id = p.watch_id AND q.departure_date = p.departure_date
+                      AND q.source = 'serpapi_google_flights' AND NOT q.is_test
+                 GROUP BY 1, 2 ORDER BY 1, 2""")
+panel = panel[panel.destination.isin(dests)] if not panel.empty else panel
+timing = query("""SELECT destination, purchase_dow, purchase_time_of_day, n_searches,
+                         avg_price_index::float8 avg_price_index FROM marts.purchase_timing_effects""")
+timing = timing[timing.destination.isin(dests)] if not timing.empty else timing
+last_search = panel.last_at.max() if not panel.empty else None
+if panel.empty:
+    empty("study dates", "One departure day per destination is picked after the first price calendar arrives.")
+else:
+    n_searches = int(panel.searches.sum())
+    weeks = 0.0 if pd.isna(last_search) else (last_search - panel.first_at.min()).days / 7
+    c1, c2 = st.columns(2)
+    c1.metric("Searches so far", n_searches)
+    c2.metric("Weeks of data", f"{weeks:.1f}")
+    if timing.empty:
+        empty("buying pattern", "Each destination needs at least 7 daily searches of its study date.")
+    else:
+        timing["w"] = timing.avg_price_index * timing.n_searches
+
+        def effect(col, order, labels, title, weeks_needed, key):
+            g = timing.groupby(col)[["w", "n_searches"]].sum().reindex(order).dropna()
+            pct = (g.w / g.n_searches - 1) * 100
+            f = go.Figure(go.Bar(x=[labels[i] for i in g.index], y=pct, customdata=g.n_searches,
+                                 marker_color=["#257de0" if v <= 0 else "#ec4647" for v in pct],
+                                 hovertemplate="%{x}<br>%{y:+.1f}% vs usual<br>%{customdata} searches<extra></extra>"))
+            style_fig(f, height=300)
+            f.update_layout(title=title)
+            f.update_yaxes(title="% vs usual", ticksuffix="%")
+            st.plotly_chart(f, use_container_width=True, key=key)
+            if weeks < weeks_needed:
+                st.caption(f"⚠️ Preliminary: {weeks:.1f} of {weeks_needed} weeks collected.")
+
+        left, right = st.columns(2)
+        with left:
+            effect("purchase_dow", range(1, 8), dict(enumerate(DOW, 1)), "Day of purchase", DOW_WEEKS, "bt_buy_dow")
+        with right:
+            bands = ["night", "morning", "afternoon", "evening"]
+            effect("purchase_time_of_day", bands, {b: b for b in bands}, "Time of purchase", HOUR_WEEKS, "bt_buy_hour")
+    studied = ", ".join(f"{r.destination} {r.departure_date:%d %b %Y}" for r in panel.itertuples())
+    st.caption(f"Same flight date searched once a day at a rotating hour (8h, 12h, 17h, 21h). Study dates: {studied}. "
+               "Blue is cheaper than usual, red pricier.")
+as_of(last_search)

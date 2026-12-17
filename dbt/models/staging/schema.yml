@@ -38,6 +38,13 @@ models:
                 values: ['low', 'typical', 'high']
               config:
                 severity: warn   # Google may add labels; warn instead of failing the build
+  - name: stg_calendar_price
+    description: Every day priced by the weekly google_flights_calendar sweeps, from the raw responses.
+    columns:
+      - name: departure_date
+        tests: [not_null]
+      - name: price_base
+        tests: [not_null]
   - name: stg_price_history
     columns:
       - name: days_to_departure

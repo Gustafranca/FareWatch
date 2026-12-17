@@ -45,10 +45,17 @@ function makeConverter(ctx) {
   };
 }
 
+// SerpApi reports "Google ... hasn't returned any results" as `error` on a Success search. It is a valid
+// (and billed) empty answer: keep the raw event, produce no records.
+const isEmptyResult = (p) => !!(p && p.search_metadata && p.search_metadata.status === 'Success'
+  && /hasn't returned any results/i.test(String(p.error || '')));
+const emptyParse = () => ({ quotes: [], insights: [], history: [], candidates: [] });
+
 // ---------------------------------------------------------------- SerpApi google_flights
 function parseSerpapiFlights(ev, conv) {
   const p = ev.payload;
   shape(p && typeof p === 'object', 'PAYLOAD_NOT_OBJECT', 'payload is not an object');
+  if (isEmptyResult(p)) return emptyParse();
   shape(!p.error, 'PROVIDER_ERROR', `provider error: ${p.error}`);
   const params = ev.params;
   const currency = params.currency || 'USD'; // SerpApi default currency is USD
@@ -110,6 +117,7 @@ function parseSerpapiFlights(ev, conv) {
 // ---------------------------------------------------------------- SerpApi google_flights_calendar
 function parseSerpapiCalendar(ev, conv) {
   const p = ev.payload;
+  if (isEmptyResult(p)) return emptyParse();
   shape(p && Array.isArray(p.prices), 'NO_PRICES', 'calendar payload has no prices[]');
   const currency = ev.params.currency || 'USD';
   const rows = p.prices.filter((x) => isNum(x.price) && /^\d{4}-\d{2}-\d{2}$/.test(x.outbound_date || ''));
