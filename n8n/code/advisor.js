@@ -68,7 +68,8 @@ function fixtureResponder(signal) {
   }
   const reasons = {
     BUY: [`The cheapest fare (${s.current_min_price} ${s.base_currency}) is below Google's typical range of ${s.typical_low}–${s.typical_high}.`,
-      `Only ${s.pctile_vs_history} of past observations for this date were cheaper.`],
+      s.pctile_vs_history ? `Only ${Math.round(s.pctile_vs_history * 100)}% of past observations for this date were cheaper.`
+        : 'No past observation for this date was cheaper.'],
     WAIT: [`The cheapest fare (${s.current_min_price} ${s.base_currency}) is above Google's typical range of ${s.typical_low}–${s.typical_high}.`,
       `The best buying window is ${s.best_window_days_min}–${s.best_window_days_max} days before departure; it is ${s.days_to_departure} days now.`],
     WATCH: ['Signals are mixed: the price is inside its typical range with no strong recent move.'],

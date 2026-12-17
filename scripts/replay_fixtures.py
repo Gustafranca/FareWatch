@@ -95,12 +95,14 @@ def main():
     files = fixture_files(args.only)
     shift = rebase_days(fixture_files(None)) if args.rebase else 0
     events = [build_event(p, shift) for p in files]
-    lines = "".join(f"{k}\t{v}\n" for k, v in events)
+    # The key is also sent as header fw-key: n8n's Kafka Trigger does not expose message keys, so the
+    # Normalizer reads this header to keep the original key on fares.dlq.
+    lines = "".join(f"{k}\t1\tfw-key\t{k}\t{v}\n" for k, v in events)
     if args.print:
         sys.stdout.write("".join(v + "\n" for _, v in events))
     if args.produce:
         cmd = ["docker", "compose", "exec", "-T", "redpanda", "rpk", "topic", "produce", args.topic,
-               "-f", "%k\\t%v\\n"]
+               "-f", "%k\\t%H\\t%h{%k\\t%v\\t}%v\\n"]
         res = subprocess.run(cmd, input=lines, text=True, cwd=ROOT, capture_output=True)
         if res.returncode != 0:
             sys.exit(f"rpk produce failed: {res.stderr.strip()}")
