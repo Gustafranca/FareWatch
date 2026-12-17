@@ -256,7 +256,7 @@ schemas/            JSON Schemas for every Kafka topic
 n8n/workflows/      exported workflows · n8n/sql, n8n/code: their SQL and JS
 scripts/            workflow builder, fixture generator and replayer
 dbt/                staging, intermediate and mart models with tests
-dashboard/          Streamlit app (5 pages)
+dashboard/          Streamlit app (6 pages)
 tests/              fixtures, JS unit tests, schema tests, integration tests
 validation/, .claude/skills/   end-to-end validation suite used by CI
 docs/               plan, screenshots, n8n canvases

@@ -32,6 +32,64 @@ models:
       - name: avg_price_index
         tests: [not_null]
 
+  - name: purchase_weekday_effects
+    description: Price index by weekday of purchase per watch, from Google's daily history and our study searches.
+    columns:
+      - name: effect_id
+        tests: [unique, not_null]
+      - name: purchase_dow
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false
+      - name: avg_price_index
+        tests: [not_null]
+
+  - name: fare_by_purchase_month
+    description: Median fare paid by month of sale vs the same year's average month (ANAC, economy).
+    columns:
+      - name: fare_by_purchase_month_id
+        tests: [unique, not_null]
+      - name: avg_price_index
+        tests: [not_null]
+
+  - name: fare_paid_by_year
+    description: 10th, 25th percentile and median fare paid per destination, trip type and year of sale (ANAC).
+    columns:
+      - name: fare_paid_by_year_id
+        tests: [unique, not_null]
+      - name: median_fare_usd
+        tests: [not_null]
+
+  - name: route_month_occupancy
+    description: Seat occupancy per destination and calendar month (ANAC, complete non-pandemic years).
+    columns:
+      - name: route_month_id
+        tests: [unique, not_null]
+      - name: avg_occupancy
+        tests: [not_null]
+
+  - name: purchase_timing_effects
+    description: Weekday x time of day of the SEARCH, price index per watch on its fixed study day (1.0 = usual).
+    columns:
+      - name: effect_id
+        tests: [unique, not_null]
+      - name: purchase_dow
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false
+      - name: purchase_time_of_day
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['night', 'morning', 'afternoon', 'evening']
+      - name: avg_price_index
+        tests: [not_null]
+
   - name: dow_and_time_of_day_effects
     description: Weekday x departure-hour price index per watch (1.0 = that day's median).
     columns:

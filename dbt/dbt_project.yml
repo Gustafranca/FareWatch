@@ -30,6 +30,10 @@ vars:
   # Lead-time best-window bucket size (days) and minimum observations per bucket
   lead_time_bucket_days: 7
   lead_time_min_obs: 3
+  # Calendar sweeps a departure day needs before it feeds the lead-time curve
+  lead_time_min_calendar_sweeps: 3
+  # Searches needed within +/- 14 days before a search counts in purchase_timing_effects
+  purchase_timing_min_window: 7
 
 # The dashboard's read-only role needs USAGE on the schema dbt creates (table SELECT comes from +grants).
 on-run-end:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""validate-dashboard: load the Streamlit app and its 5 pages in headless Chromium (Playwright for
+"""validate-dashboard: load the Streamlit app and its 6 pages in headless Chromium (Playwright for
 Node, probe.cjs) and check: no Streamlit exception, every chart shows data or an empty state, a
 "data as of" timestamp is present, and insight cards show the numbers stored in core.insights.
 Read-only: it only reads the pages and SELECTs from core.insights."""
@@ -14,9 +14,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "scripts" / "validation"))
 from fwcheck import FAIL, NOT_BUILT, PASS, REPO, SKIP, Suite, check, env, named, pg_connect, sh  # noqa: E402
 
-# docs/PLAN.md section 1 names the 5 pages. The app may declare them as dashboard/pages/N_Name.py files
+# docs/PLAN.md section 1 names the 6 pages. The app may declare them as dashboard/pages/N_Name.py files
 # or with st.navigation([st.Page("views/x.py", title="Name"), ...]) in dashboard/app.py; both are found.
-PAGES = ["1_Overview", "2_Best_prices", "3_Best_times", "4_Trends", "5_Pipeline_health"]
+PAGES = ["1_Overview", "2_Best_prices", "3_Best_times", "4_Based_on_history", "5_Trends", "6_Pipeline_health"]
 PAGES_DIR = REPO / "dashboard" / "pages"
 APP = REPO / "dashboard" / "app.py"
 CACHE: dict = {}

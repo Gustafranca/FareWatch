@@ -52,3 +52,20 @@ def test_no_secret_values_in_workflows():
     text = "".join(f.read_text() for f in FILES).lower()
     for marker in ("api_key=", "sk-ant-", "bearer duffel_", "x-access-token\": \"", "aiza"):
         assert marker not in text, marker
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.name)
+def test_no_paired_item_lookup_after_kafka(path):
+    """The Kafka node returns one item per batch linked to every input: `.item` after it fails for batches > 1."""
+    wf = json.loads(path.read_text())
+    nodes = {n["name"]: n for n in wf["nodes"]}
+    todo = [n["name"] for n in wf["nodes"] if n["type"] == "n8n-nodes-base.kafka"]
+    seen = set()
+    while todo:
+        for group in wf["connections"].get(todo.pop(), {}).get("main", []):
+            for link in group:
+                if link["node"] not in seen:
+                    seen.add(link["node"])
+                    todo.append(link["node"])
+    for name in seen:
+        assert "').item." not in json.dumps(nodes[name]["parameters"]), name

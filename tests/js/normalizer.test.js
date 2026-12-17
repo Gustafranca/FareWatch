@@ -68,3 +68,16 @@ test('DLQ keeps the original Kafka key (fw-key header), else the event_id', () =
   assert.strictEqual(badEnvelope.key, 'ev-1');
   assert.strictEqual(normalize('{not json', ctx).key, null); // workflow then falls back to dlq_id
 });
+
+test('an empty SerpApi answer is stored without records, a real provider error still goes to the DLQ', () => {
+  const cal = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } })
+    .find((e) => e && e.params && e.params.engine === 'google_flights_calendar');
+  const payload = { search_metadata: { status: 'Success' }, error: "Google Flights Calendar hasn't returned any results for this query." };
+  for (const engine of ['google_flights_calendar', 'google_flights']) {
+    const r = normalize({ ...cal, params: { ...cal.params, engine }, payload }, ctx);
+    assert.strictEqual(r.ok, true, r.dlq && r.dlq.error_message);
+    assert.strictEqual(r.messages.length, 0);
+    const bad = normalize({ ...cal, params: { ...cal.params, engine }, payload: { error: 'Invalid API key.' } }, ctx);
+    assert.strictEqual(bad.ok, false);
+  }
+});

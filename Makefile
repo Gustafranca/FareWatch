@@ -2,7 +2,7 @@
 COMPOSE := docker compose
 RUN     := $(COMPOSE) run --rm -T
 
-.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live ps logs psql clean prod-up prod-down prod-ps prod-logs prod-seed backup
+.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live load-anac load-anac-fares ps logs psql clean prod-up prod-down prod-ps prod-logs prod-seed backup
 
 up:      ## Build, run migrations and topic creation, start all services, wait for every healthcheck
 	@test -f .env || (echo "Missing .env: cp .env.example .env and fill it in" && exit 1)
@@ -53,6 +53,12 @@ test-integration: ## pytest tests/integration against the running stack; leaves 
 test-live: ## Opt-in: tests/live calls real APIs and spends quota. Requires CONFIRM=yes. Never run in CI
 	@test "$(CONFIRM)" = "yes" || (echo "tests/live spends API quota. Re-run with: make test-live CONFIRM=yes" && exit 1)
 	FW_LIVE_CONFIRM=yes python3 -m pytest -m live tests/live
+
+load-anac: ## Load ANAC's monthly traffic CSV (FILE=data/Base_10_anos.csv) into core.anac_traffic_monthly
+	scripts/load_anac.sh $(or $(FILE),data/Base_10_anos.csv)
+
+load-anac-fares: ## Load ANAC's international fare files (FILES="data/*.zip") into core.anac_fare_sold
+	python3 scripts/load_anac_fares.py $(or $(FILES),data/*.zip)
 
 ps:
 	$(COMPOSE) ps

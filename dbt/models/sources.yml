@@ -1,6 +1,12 @@
 version: 2
 
 sources:
+  - name: raw
+    schema: raw
+    description: Append-only provider responses (see db/migrations).
+    tables:
+      - name: fare_event
+
   - name: core
     schema: core
     description: Typed tables written by the n8n Normalizer (see db/migrations).
@@ -25,6 +31,16 @@ sources:
         freshness: null
       - name: watchlist
         loaded_at_field: created_at
+        freshness: null
+      - name: anac_fare_sold
+        description: ANAC international fares sold per month since 2016, loaded by hand (`make load-anac-fares`).
+        freshness: null
+      - name: anac_traffic_monthly
+        description: ANAC monthly traffic statistics since 2016, loaded by hand (`make load-anac`). No prices.
+        freshness: null
+      - name: study_panel
+        description: Fixed departure day per watch for the purchase-timing study.
+        loaded_at_field: pinned_at
         freshness: null
       - name: dim_route
         freshness: null

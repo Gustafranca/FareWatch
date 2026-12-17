@@ -1,4 +1,4 @@
-"""Best times: which weekday and hour, and how far ahead, fares tend to be cheapest."""
+"""Best times: which weekday, hour and month to fly. When to buy is on the Based on history page."""
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -47,35 +47,26 @@ else:
                "Weekdays are departure days (ISO: Monday first).")
 as_of(stamp.iat[0, 0] if not stamp.empty else None)
 
-st.subheader("How far ahead to buy")
-lt = query("""SELECT destination, bucket_start, avg_price_index::float8 avg_price_index, n_obs,
-                     best_window_days_min, best_window_days_max
-              FROM marts.lead_time_curve""")
-lt = lt[lt.destination.isin(dests)] if not lt.empty else lt
-if lt.empty:
-    empty("lead-time curve", "It needs fares observed at several distances from departure.")
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+st.subheader("Month to fly: how full the planes are")
+occ = query("""SELECT destination, month, n_years, vs_year_average::float8 * 100 AS diff, avg_occupancy::float8 * 100 AS occupancy,
+                      first_year, last_year FROM marts.route_month_occupancy ORDER BY destination, month""")
+occ = occ[occ.destination.isin(dests)] if not occ.empty else occ
+if occ.empty:
+    empty("monthly occupancy", "Load ANAC's traffic file with `make load-anac`, then wait for the next dbt run.")
 else:
-    curve = lt.groupby(["destination", "bucket_start"], as_index=False).agg(
-        idx=("avg_price_index", "mean"), n=("n_obs", "sum"),
-        wmin=("best_window_days_min", "first"), wmax=("best_window_days_max", "first"))
-    fig2 = go.Figure()
-    for d in [x for x in DEST_COLOR if x in set(curve.destination)]:
-        c = curve[curve.destination == d].sort_values("bucket_start")
-        fig2.add_scatter(x=c.bucket_start, y=c.idx, mode="lines+markers", name=d,
-                         line=dict(color=DEST_COLOR[d], width=2), marker=dict(size=8),
-                         customdata=c.n, hovertemplate=f"{d}: %{{x}} days ahead<br>index %{{y:.2f}}"
-                                                       "<br>%{customdata} observations<extra></extra>")
-    focus = st.selectbox("Shade the best buying window for", sorted(curve.destination.unique()), key="bt_focus")
-    w = curve[curve.destination == focus].iloc[0]
-    if pd.notna(w.wmin) and pd.notna(w.wmax):
-        fig2.add_vrect(x0=w.wmin, x1=w.wmax, fillcolor=DEST_COLOR.get(focus, "#257de0"), opacity=0.12,
-                       line_width=0, layer="below", annotation_text=f"{focus} best window {int(w.wmin)}–{int(w.wmax)} days",
-                       annotation_position="top left")
-    fig2.add_hline(y=1.0, line=dict(color="#999999", width=1, dash="dot"))
-    style_fig(fig2, height=400)
-    fig2.update_xaxes(title="Days before departure", autorange="reversed")
-    fig2.update_yaxes(title="Price index")
-    st.plotly_chart(fig2, use_container_width=True, key="bt_lead")
-    st.caption("Read right to left: far from departure on the right, the flight date on the left. "
-               "The curve mixes FareWatch's own searches with Google's price history for the same dates. "
-               "The best window is the cheapest 7-day stretch with at least 3 observations.")
+    fig3 = go.Figure()
+    for d in [x for x in DEST_COLOR if x in set(occ.destination)]:
+        o = occ[occ.destination == d]
+        fig3.add_scatter(x=[MONTHS[m - 1] for m in o.month], y=o["diff"], mode="lines+markers", name=d,
+                         line=dict(color=DEST_COLOR[d], width=2), marker=dict(size=8), customdata=o.occupancy,
+                         hovertemplate=f"{d} · %{{x}}<br>%{{y:+.1f}} points vs the year's average"
+                                       "<br>%{customdata:.0f}% of seats filled<extra></extra>")
+    fig3.add_hline(y=0, line=dict(color="#999999", width=1, dash="dot"))
+    style_fig(fig3, height=360)
+    fig3.update_xaxes(categoryorder="array", categoryarray=MONTHS)
+    fig3.update_yaxes(title="Occupancy vs year average (points)")
+    st.plotly_chart(fig3, use_container_width=True, key="bt_month")
+    st.caption(f"ANAC traffic statistics, {occ.first_year.min()}–{occ.last_year.max()}, complete years without 2020–2021. "
+               "Emptier months suggest weaker demand; this source has no prices.")

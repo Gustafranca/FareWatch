@@ -203,7 +203,9 @@ let body = res.body;
 if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = { unparsed_body: body.slice(0, 5000) }; } }
 const fetchedAt = new Date().toISOString();
 const isTest = call.source === 'duffel' ? !(body && body.data && body.data.live_mode === true) : false;
-const okStatus = status >= 200 && status < 300 && !(body && body.error)
+// An empty answer (status Success plus an `error` text) is a billed search, so it counts as success.
+const answered = !!(body && body.search_metadata && body.search_metadata.status === 'Success');
+const okStatus = status >= 200 && status < 300 && (answered || !(body && body.error))
   && !(body && body.search_metadata && body.search_metadata.status === 'Error');
 const event = {
   schema_version: 'fares.raw.v1',
@@ -257,6 +259,7 @@ return { json: { key: event.request_hash, message: event, ledger_id: reserved.le
         node("Run now", "n8n-nodes-base.manualTrigger", 1, [0, 380], {}),
         pg("Start run", [220, 300], "INSERT INTO ops.pipeline_runs (run_id, agent, n8n_execution_id) VALUES (gen_random_uuid(), 'collector', $1) RETURNING run_id;",
            "={{ $execution.id }}"),
+        pg("Pin study days", [330, 60], sql("collector_pin_panel.sql")),
         pg("Plan calls", [440, 200], sql("collector_plan.sql"),
            "={{ [$env.BASE_CURRENCY || 'BRL', String($env.ENABLE_DUFFEL || 'false').toLowerCase()] }}"),
         pg("Reserve quota", [660, 200], sql("collector_reserve.sql"),
@@ -270,15 +273,19 @@ return { json: { key: event.request_hash, message: event, ledger_id: reserved.le
         serp, tp, duffel,
         code("Build raw event", [1540, 260], build_event_js, mode="runOnceForEachItem"),
         kafka_send("Publish fares.raw", [1760, 260], "fares.raw", "={{ $json.key }}", "={{ JSON.stringify($json.message) }}"),
-        pg("Settle quota", [1980, 260], "SELECT ops.settle_quota($1::bigint, $2::text) AS settled;",
-           "={{ [$('Build raw event').item.json.ledger_id, $('Build raw event').item.json.outcome] }}"),
+        # The Kafka node returns ONE item per batch, linked to every input, so `.item` is ambiguous after it.
+        # Settle the whole batch at once; $runIndex pairs each source's batch with its own Build raw event run.
+        pg("Settle quota", [1980, 260],
+           "SELECT count(ops.settle_quota((x->>'ledger_id')::bigint, x->>'outcome'))::int AS settled FROM jsonb_array_elements($1::jsonb) x;",
+           "={{ [JSON.stringify($('Build raw event').all(0, $runIndex).map(i => ({ ledger_id: i.json.ledger_id, outcome: i.json.outcome })))] }}",
+           executeOnce=True),
         pg("Finish run", [440, 520], sql("collector_finish.sql"),
            "={{ [$('Start run').first().json.run_id, $('Plan calls').all().filter(i => i.json.source).length, String($env.COLLECTOR_DRY_RUN || 'false').toLowerCase()] }}"),
     ]
     # Rename the Duffel node's switch output index: 0 serpapi, 1 travelpayouts, 2 duffel
     connections = connect(
         ("Every hour", "Start run"), ("Run now", "Start run"),
-        ("Start run", "Plan calls"), ("Start run", "Finish run"),
+        ("Start run", "Pin study days"), ("Pin study days", "Plan calls"), ("Start run", "Finish run"),
         ("Plan calls", "Reserve quota"), ("Reserve quota", "Within budget?"),
         ("Within budget?", "Dry run?", 0),
         ("Dry run?", "Refund (dry run)", 0), ("Dry run?", "Route by source", 1),
