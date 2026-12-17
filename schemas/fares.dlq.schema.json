@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farewatch.local/schemas/fares.dlq.v1.json",
+  "title": "fares.dlq v1",
+  "description": "A message the Normalizer could not process. Kafka key = original key if any, else event_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dlq_id", "failed_at", "stage", "error_code", "error_message", "original_topic", "original_message", "workflow", "run_id"],
+  "properties": {
+    "schema_version": { "const": "fares.dlq.v1" },
+    "dlq_id": { "type": "string", "format": "uuid" },
+    "failed_at": { "type": "string", "format": "date-time" },
+    "stage": { "enum": ["json_parse", "schema_validation", "payload_shape", "currency", "db_write"] },
+    "error_code": { "type": "string", "examples": ["SCHEMA_REQUIRED_MISSING", "FX_RATE_MISSING", "PAYLOAD_NO_FLIGHTS"] },
+    "error_message": { "type": "string", "maxLength": 2000 },
+    "validation_errors": { "type": "array", "items": { "type": "object", "properties": { "path": { "type": "string" }, "message": { "type": "string" } } } },
+    "original_topic": { "type": "string" },
+    "original_partition": { "type": ["integer", "null"] },
+    "original_offset": { "type": ["integer", "string", "null"] },
+    "original_message": { "description": "The original message: parsed JSON when possible, else the raw string" },
+    "workflow": { "type": "string" },
+    "run_id": { "type": "string", "format": "uuid" }
+  }
+}

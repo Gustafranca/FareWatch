@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farewatch.local/schemas/insights.generated.v1.json",
+  "title": "insights.generated v1",
+  "description": "A validated insight, published after it is stored in core.insights. Kafka key = dedupe_key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "insight_id", "generated_at", "model", "watch_id", "input_signal_ids", "dedupe_key", "insight"],
+  "properties": {
+    "schema_version": { "const": "insights.generated.v1" },
+    "insight_id": { "type": "string", "format": "uuid" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "model": { "type": "string", "description": "Value of LLM_MODEL at generation time" },
+    "watch_id": { "type": "integer" },
+    "input_signal_ids": { "type": "array", "minItems": 1, "items": { "type": "integer" } },
+    "dedupe_key": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256(watch_id|recommendation|signal as_of date). The same key is not stored twice within 24 hours" },
+    "insight": { "$ref": "https://farewatch.local/schemas/advisor_output.v1.json" }
+  }
+}

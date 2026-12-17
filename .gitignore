@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+n8n/credentials/*.json
+!n8n/credentials/*.template.json
+.pytest_cache/
+.ruff_cache/

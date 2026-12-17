@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farewatch.local/schemas/fares.normalized.v1.json",
+  "title": "fares.normalized v1",
+  "description": "Typed records emitted by the Normalizer after it writes them to Postgres. Kafka key = record_id. record_type discriminates the three shapes.",
+  "type": "object",
+  "required": ["schema_version", "record_type", "record_id", "request_hash", "source", "fetched_at", "is_test"],
+  "properties": {
+    "schema_version": { "const": "fares.normalized.v1" },
+    "record_type": { "enum": ["fare_quote", "price_insight", "price_history_point"] },
+    "record_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "request_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "source": { "enum": ["serpapi_google_flights", "travelpayouts", "duffel"] },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "is_test": { "type": "boolean" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "record_type": { "const": "fare_quote" },
+        "quote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["watch_id", "origin", "destination", "departure_date", "return_date", "trip_type", "departure_local", "airline_iata", "flight_numbers", "stops", "duration_min", "cabin", "price_amount", "price_currency", "price_base", "base_currency", "fx_rate"],
+          "properties": {
+            "watch_id": { "type": ["integer", "null"] },
+            "origin": { "$ref": "#/$defs/iata_airport" },
+            "destination": { "$ref": "#/$defs/iata_airport" },
+            "departure_date": { "type": "string", "format": "date" },
+            "return_date": { "type": ["string", "null"], "format": "date" },
+            "trip_type": { "enum": ["one_way", "round_trip"] },
+            "departure_local": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?$", "description": "Local wall-clock time at origin, no offset. Null when the source only gives a date (Travelpayouts get_latest_prices)" },
+            "arrival_local": { "type": ["string", "null"] },
+            "airline_iata": { "type": ["string", "null"], "pattern": "^[A-Z0-9]{2,3}$" },
+            "airline_name": { "type": ["string", "null"] },
+            "flight_numbers": { "type": "array", "items": { "type": "string" } },
+            "stops": { "type": "integer", "minimum": 0, "maximum": 4 },
+            "duration_min": { "type": ["integer", "null"], "minimum": 1 },
+            "cabin": { "enum": ["economy", "premium_economy", "business", "first"] },
+            "price_amount": { "type": "number", "exclusiveMinimum": 0 },
+            "price_currency": { "$ref": "#/$defs/currency" },
+            "price_base": { "type": "number", "exclusiveMinimum": 0 },
+            "base_currency": { "$ref": "#/$defs/currency" },
+            "fx_rate": { "type": "number", "exclusiveMinimum": 0 },
+            "result_group": { "enum": ["best", "other", "cached"] }
+          }
+        }
+      },
+      "required": ["quote"]
+    },
+    {
+      "properties": {
+        "record_type": { "const": "price_insight" },
+        "insight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["watch_id", "lowest_price", "price_level", "typical_low", "typical_high", "base_currency"],
+          "properties": {
+            "watch_id": { "type": "integer" },
+            "lowest_price": { "type": "number" },
+            "price_level": { "type": ["string", "null"], "description": "Google's label, e.g. low/typical/high. Stored as text, not enforced, because Google can add labels" },
+            "typical_low": { "type": ["number", "null"] },
+            "typical_high": { "type": ["number", "null"] },
+            "base_currency": { "$ref": "#/$defs/currency" }
+          }
+        }
+      },
+      "required": ["insight"]
+    },
+    {
+      "properties": {
+        "record_type": { "const": "price_history_point" },
+        "point": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["watch_id", "observed_at", "price_base", "base_currency"],
+          "properties": {
+            "watch_id": { "type": "integer" },
+            "observed_at": { "type": "string", "format": "date-time" },
+            "price_base": { "type": "number" },
+            "base_currency": { "$ref": "#/$defs/currency" }
+          }
+        }
+      },
+      "required": ["point"]
+    }
+  ],
+  "$defs": {
+    "iata_airport": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://farewatch.local/schemas/advisor_output.v1.json",
+  "title": "Advisor LLM output v1",
+  "description": "The only shape the Advisor may return. Anything that does not parse against this schema is discarded and logged to ops.insight_rejects. After schema validation, the Publisher also checks that every evidence value equals a value in the signal row it was given (no invented numbers).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["route", "dates", "recommendation", "confidence", "reasons", "evidence"],
+  "properties": {
+    "route": { "type": "string", "pattern": "^[A-Z]{3}-[A-Z]{3}$" },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["departure_date", "return_date"],
+      "properties": {
+        "departure_date": { "type": "string", "format": "date" },
+        "return_date": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "recommendation": { "enum": ["BUY", "WAIT", "WATCH"] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "reasons": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "minLength": 5, "maxLength": 280 } },
+    "evidence": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "enum": ["current_min_price", "typical_low", "typical_high", "pctile_vs_history", "z_vs_typical", "drop_pct_24h", "drop_pct_7d", "days_to_departure", "best_window_days_min", "best_window_days_max", "n_observations"] },
+      "additionalProperties": { "type": ["number", "null"] }
+    }
+  }
+}
