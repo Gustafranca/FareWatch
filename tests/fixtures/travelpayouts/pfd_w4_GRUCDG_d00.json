@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 4,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "CDG",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "PAR",
+    "origin_airport": "GRU",
+    "destination_airport": "CDG",
+    "price": 3900,
+    "airline": "LA",
+    "flight_number": "8112",
+    "departure_at": "2027-08-25T23:50:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 685,
+    "duration_to": 685,
+    "duration_back": 0,
+    "link": "/search/GRU2508CDG1?t=LA1819248600"
+   }
+  ],
+  "currency": "brl"
+ }
+}

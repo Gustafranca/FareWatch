@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675001008f1e/675001008f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675001008f1e/675001008f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.08
+   "total_time_taken": 3.61
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -45,45 +45,6 @@
     "flights": [
      {
       "departure_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-08-18 23:30"
-      },
-      "arrival_airport": {
-       "name": "Humberto Delgado Airport",
-       "id": "LIS",
-       "time": "2027-08-19 13:30"
-      },
-      "duration": 600,
-      "airplane": "Boeing 787-9",
-      "airline": "LATAM",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
-      "travel_class": "Economy",
-      "flight_number": "LA 8146",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 600,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 3120,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
-    "booking_token": "WyJDalJJ181"
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
        "name": "Rio de Janeiro/Galeão International Airport",
        "id": "GIG",
        "time": "2027-08-18 06:00"
@@ -94,7 +55,7 @@
        "time": "2027-08-18 07:05"
       },
       "duration": 65,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -118,7 +79,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -138,7 +99,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3250,
+    "price": 3770,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ185",
@@ -150,6 +111,45 @@
       "overnight": true
      }
     ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 23:30"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 13:30"
+      },
+      "duration": 600,
+      "airplane": "Airbus A330neo",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8146",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 600,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3790,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ181"
    }
   ],
   "other_flights": [
@@ -167,7 +167,7 @@
        "time": "2027-08-19 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -187,7 +187,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3390,
+    "price": 4030,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ182"
@@ -206,7 +206,7 @@
        "time": "2027-08-18 11:25"
       },
       "duration": 75,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -230,7 +230,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -250,7 +250,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3490,
+    "price": 4110,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ184",
@@ -276,7 +276,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -296,7 +296,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3530,
+    "price": 4130,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ180"
@@ -315,7 +315,7 @@
        "time": "2027-08-19 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -335,15 +335,15 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3800,
+    "price": 4560,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ183"
    }
   ],
   "price_insights": {
-   "lowest_price": 3120,
-   "price_level": "low",
+   "lowest_price": 3770,
+   "price_level": "typical",
    "typical_price_range": [
     3510,
     4370
@@ -583,15 +583,15 @@
     ],
     [
      1796601600,
-     3440
+     4060
     ],
     [
      1796688000,
-     3420
+     4030
     ],
     [
      1796774400,
-     3120
+     3770
     ]
    ]
   },

@@ -1,0 +1,24 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 2,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "MAD",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [],
+  "currency": "brl"
+ }
+}

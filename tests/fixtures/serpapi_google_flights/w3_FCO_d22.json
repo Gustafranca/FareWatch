@@ -1,0 +1,633 @@
+{
+ "meta": {
+  "source": "serpapi_google_flights",
+  "endpoint": "/search",
+  "watch_id": 3,
+  "http_status": 200,
+  "fetched_at": "2026-12-23T13:00:00+00:00",
+  "params": {
+   "engine": "google_flights",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "FCO",
+   "type": "2",
+   "outbound_date": "2027-09-08",
+   "currency": "BRL",
+   "hl": "en",
+   "gl": "br",
+   "stops": "0",
+   "travel_class": "1"
+  }
+ },
+ "payload": {
+  "search_metadata": {
+   "id": "675003022f1e2d3c4b5a6",
+   "status": "Success",
+   "json_endpoint": "https://serpapi.com/searches/675003022f1e/675003022f1e2d3c4b5a6.json",
+   "created_at": "2026-12-23 13:00:00 UTC",
+   "processed_at": "2026-12-23 13:00:00 UTC",
+   "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
+   "raw_html_file": "https://serpapi.com/searches/675003022f1e/675003022f1e2d3c4b5a6.html",
+   "prettify_html_file": "https://serpapi.com/searches/675003022f1e/675003022f1e2d3c4b5a6.prettify",
+   "total_time_taken": 3.05
+  },
+  "search_parameters": {
+   "engine": "google_flights",
+   "hl": "en",
+   "gl": "br",
+   "type": "2",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "FCO",
+   "outbound_date": "2027-09-08",
+   "currency": "BRL"
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-09-08 21:35"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-09 11:15"
+      },
+      "duration": 580,
+      "airplane": "Airbus A330neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 74",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-10 12:05"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-10 16:15"
+      },
+      "duration": 190,
+      "airplane": "Airbus A321neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 838",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 2260,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4010,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ3224",
+    "layovers": [
+     {
+      "duration": 1490,
+      "name": "Humberto Delgado Airport",
+      "id": "LIS",
+      "overnight": true
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-08 22:40"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-09 15:20"
+      },
+      "duration": 700,
+      "airplane": "Airbus A330neo",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8072",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 700,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4070,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ3221"
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-09-08 23:15"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-09 15:10"
+      },
+      "duration": 655,
+      "airplane": "Airbus A321neo",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 443",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-10 13:45"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-10 15:50"
+      },
+      "duration": 125,
+      "airplane": "Boeing 787-9",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 1004",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 2135,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4150,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+    "booking_token": "WyJDalJJ3222",
+    "layovers": [
+     {
+      "duration": 1355,
+      "name": "Paris Charles de Gaulle Airport",
+      "id": "CDG",
+      "overnight": true
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-08 17:55"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-09 10:40"
+      },
+      "duration": 705,
+      "airplane": "Airbus A321neo",
+      "airline": "ITA Airways",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
+      "travel_class": "Economy",
+      "flight_number": "AZ 675",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 705,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4560,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
+    "booking_token": "WyJDalJJ3220"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-09-08 18:40"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-09 08:30"
+      },
+      "duration": 590,
+      "airplane": "Airbus A321neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 102",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-09 12:05"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-09 16:15"
+      },
+      "duration": 190,
+      "airplane": "Boeing 777-300ER",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 838",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 995,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4560,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ3223",
+    "layovers": [
+     {
+      "duration": 215,
+      "name": "Humberto Delgado Airport",
+      "id": "LIS"
+     }
+    ]
+   }
+  ],
+  "price_insights": {
+   "lowest_price": 4010,
+   "price_level": "typical",
+   "typical_price_range": [
+    3960,
+    4930
+   ],
+   "price_history": [
+    [
+     1792800000,
+     4190
+    ],
+    [
+     1792886400,
+     4210
+    ],
+    [
+     1792972800,
+     4200
+    ],
+    [
+     1793059200,
+     4170
+    ],
+    [
+     1793145600,
+     4120
+    ],
+    [
+     1793232000,
+     4100
+    ],
+    [
+     1793318400,
+     4120
+    ],
+    [
+     1793404800,
+     4170
+    ],
+    [
+     1793491200,
+     4200
+    ],
+    [
+     1793577600,
+     4210
+    ],
+    [
+     1793664000,
+     4190
+    ],
+    [
+     1793750400,
+     4180
+    ],
+    [
+     1793836800,
+     4210
+    ],
+    [
+     1793923200,
+     4280
+    ],
+    [
+     1794009600,
+     4340
+    ],
+    [
+     1794096000,
+     4360
+    ],
+    [
+     1794182400,
+     4340
+    ],
+    [
+     1794268800,
+     4330
+    ],
+    [
+     1794355200,
+     4340
+    ],
+    [
+     1794441600,
+     4380
+    ],
+    [
+     1794528000,
+     4430
+    ],
+    [
+     1794614400,
+     4440
+    ],
+    [
+     1794700800,
+     4400
+    ],
+    [
+     1794787200,
+     4350
+    ],
+    [
+     1794873600,
+     4330
+    ],
+    [
+     1794960000,
+     4330
+    ],
+    [
+     1795046400,
+     4350
+    ],
+    [
+     1795132800,
+     4350
+    ],
+    [
+     1795219200,
+     4310
+    ],
+    [
+     1795305600,
+     4240
+    ],
+    [
+     1795392000,
+     4190
+    ],
+    [
+     1795478400,
+     4180
+    ],
+    [
+     1795564800,
+     4200
+    ],
+    [
+     1795651200,
+     4210
+    ],
+    [
+     1795737600,
+     4190
+    ],
+    [
+     1795824000,
+     4140
+    ],
+    [
+     1795910400,
+     4100
+    ],
+    [
+     1795996800,
+     4110
+    ],
+    [
+     1796083200,
+     4150
+    ],
+    [
+     1796169600,
+     4190
+    ],
+    [
+     1796256000,
+     4210
+    ],
+    [
+     1796342400,
+     4200
+    ],
+    [
+     1796428800,
+     4180
+    ],
+    [
+     1796515200,
+     4190
+    ],
+    [
+     1796601600,
+     4250
+    ],
+    [
+     1796688000,
+     4310
+    ],
+    [
+     1796774400,
+     4350
+    ],
+    [
+     1796860800,
+     4350
+    ],
+    [
+     1796947200,
+     4330
+    ],
+    [
+     1797033600,
+     4330
+    ],
+    [
+     1797120000,
+     4360
+    ],
+    [
+     1797206400,
+     4410
+    ],
+    [
+     1797292800,
+     4440
+    ],
+    [
+     1797379200,
+     4420
+    ],
+    [
+     1797465600,
+     4370
+    ],
+    [
+     1797552000,
+     4330
+    ],
+    [
+     1797638400,
+     4330
+    ],
+    [
+     1797724800,
+     4350
+    ],
+    [
+     1797811200,
+     4360
+    ],
+    [
+     1797897600,
+     4330
+    ],
+    [
+     1797984000,
+     4010
+    ]
+   ]
+  },
+  "airports": [
+   {
+    "departure": [
+     {
+      "airport": {
+       "id": "GRU",
+       "name": "São Paulo/Guarulhos International Airport"
+      },
+      "city": "São Paulo",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "CNF",
+       "name": "Belo Horizonte International Airport"
+      },
+      "city": "Belo Horizonte International Airport",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "GIG",
+       "name": "Rio de Janeiro/Galeão International Airport"
+      },
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "country_code": "BR"
+     }
+    ],
+    "arrival": [
+     {
+      "airport": {
+       "id": "FCO",
+       "name": "Leonardo da Vinci International Airport"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

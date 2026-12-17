@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 4,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GIG",
+   "destination": "CDG",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "RIO",
+    "destination": "PAR",
+    "origin_airport": "GIG",
+    "destination_airport": "CDG",
+    "price": 4250,
+    "airline": "AF",
+    "flight_number": "443",
+    "departure_at": "2027-08-31T23:15:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 655,
+    "duration_to": 655,
+    "duration_back": 0,
+    "link": "/search/GIG3108CDG1?t=AF1819764900"
+   },
+   {
+    "origin": "RIO",
+    "destination": "PAR",
+    "origin_airport": "GIG",
+    "destination_airport": "CDG",
+    "price": 4850,
+    "airline": "AF",
+    "flight_number": "443",
+    "departure_at": "2027-08-29T23:15:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 655,
+    "duration_to": 655,
+    "duration_back": 0,
+    "link": "/search/GIG2908CDG1?t=AF1819592100"
+   }
+  ],
+  "currency": "brl"
+ }
+}

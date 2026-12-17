@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 5,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "PVG",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "BHZ",
+    "destination": "SHA",
+    "origin_airport": "CNF",
+    "destination_airport": "PVG",
+    "price": 6690,
+    "airline": "AD",
+    "flight_number": "4402",
+    "departure_at": "2027-09-13T10:10:00-03:00",
+    "return_at": "",
+    "transfers": 2,
+    "return_transfers": 0,
+    "duration": 2585,
+    "duration_to": 2585,
+    "duration_back": 0,
+    "link": "/search/CNF1309PVG1?t=AD1820841000"
+   }
+  ],
+  "currency": "brl"
+ }
+}

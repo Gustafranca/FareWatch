@@ -14,8 +14,23 @@ models:
     staging:
       +schema: staging
       +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: view
     marts:
       +schema: marts
       +materialized: table
       +grants:
         select: ["farewatch_reader"]
+
+vars:
+  # Price-drop event thresholds (fractions; negative = cheaper)
+  drop_24h_threshold: -0.05
+  drop_7d_threshold: -0.10
+  # Lead-time best-window bucket size (days) and minimum observations per bucket
+  lead_time_bucket_days: 7
+  lead_time_min_obs: 3
+
+# The dashboard's read-only role needs USAGE on the schema dbt creates (table SELECT comes from +grants).
+on-run-end:
+  - "grant usage on schema marts to farewatch_reader"

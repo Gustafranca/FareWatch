@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_fare_quote
+    description: Real fare quotes (Duffel test-mode rows removed) with route and calendar attributes.
+    columns:
+      - name: quote_id
+        tests: [not_null]
+      - name: route
+        tests: [not_null]
+      - name: price_base
+        tests: [not_null]
+      - name: departure_dow
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false
+      - name: dtd_bucket
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['0-7', '8-14', '15-30', '31-60', '61-90', '91+']
+      - name: source
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['serpapi_google_flights', 'travelpayouts', 'duffel']
+  - name: stg_price_insight
+    columns:
+      - name: request_hash
+        tests: [not_null]
+      - name: price_level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['low', 'typical', 'high']
+              config:
+                severity: warn   # Google may add labels; warn instead of failing the build
+  - name: stg_price_history
+    columns:
+      - name: days_to_departure
+        tests: [not_null]

@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 4,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "CDG",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "BHZ",
+    "destination": "PAR",
+    "origin_airport": "CNF",
+    "destination_airport": "CDG",
+    "price": 4830,
+    "airline": "AD",
+    "flight_number": "4402",
+    "departure_at": "2027-09-02T10:10:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1190,
+    "duration_to": 1190,
+    "duration_back": 0,
+    "link": "/search/CNF0209CDG1?t=AD1819890600"
+   }
+  ],
+  "currency": "brl"
+ }
+}

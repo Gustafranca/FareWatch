@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675004009f1e/675004009f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675004009f1e/675004009f1e2d3c4b5a6.prettify",
-   "total_time_taken": 2.75
+   "total_time_taken": 4.33
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-01 16:15"
       },
       "duration": 685,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,52 +75,11 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3750,
+    "price": 3730,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ492"
    },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "Rio de Janeiro/Galeão International Airport",
-       "id": "GIG",
-       "time": "2027-08-31 23:15"
-      },
-      "arrival_airport": {
-       "name": "Paris Charles de Gaulle Airport",
-       "id": "CDG",
-       "time": "2027-09-01 15:10"
-      },
-      "duration": 655,
-      "airplane": "Airbus A350-900",
-      "airline": "Air France",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-      "travel_class": "Economy",
-      "flight_number": "AF 443",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 655,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4250,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-    "booking_token": "WyJDalJJ491"
-   }
-  ],
-  "other_flights": [
    {
     "flights": [
      {
@@ -135,7 +94,7 @@
        "time": "2027-09-01 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -160,7 +119,7 @@
        "time": "2027-09-01 16:10"
       },
       "duration": 150,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -179,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4260,
+    "price": 4160,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ494",
@@ -190,6 +149,47 @@
       "id": "LIS"
      }
     ]
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-08-31 23:15"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 15:10"
+      },
+      "duration": 655,
+      "airplane": "Boeing 777-300ER",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 443",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 655,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4190,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+    "booking_token": "WyJDalJJ491"
    },
    {
     "flights": [
@@ -205,7 +205,7 @@
        "time": "2027-09-01 11:00"
       },
       "duration": 690,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -225,7 +225,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4310,
+    "price": 4290,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ490"
@@ -244,7 +244,7 @@
        "time": "2027-08-31 11:25"
       },
       "duration": 75,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -268,7 +268,7 @@
        "time": "2027-09-01 11:00"
       },
       "duration": 690,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -288,7 +288,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4400,
+    "price": 4300,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ493",
@@ -302,7 +302,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 3750,
+   "lowest_price": 3730,
    "price_level": "low",
    "typical_price_range": [
     3870,
@@ -551,7 +551,7 @@
     ],
     [
      1796860800,
-     3750
+     3730
     ]
    ]
   },

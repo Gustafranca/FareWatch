@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675001006f1e/675001006f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675001006f1e/675001006f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.92
+   "total_time_taken": 3.1
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A350-900",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3190,
+    "price": 3690,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ161"
@@ -118,7 +118,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3270,
+    "price": 3830,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ165",
@@ -167,7 +167,7 @@
        "time": "2027-08-19 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -187,7 +187,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3450,
+    "price": 4020,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ162"
@@ -250,7 +250,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3470,
+    "price": 4110,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ164",
@@ -276,7 +276,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -296,7 +296,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3520,
+    "price": 4130,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ160"
@@ -315,7 +315,7 @@
        "time": "2027-08-19 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -335,15 +335,15 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3810,
+    "price": 4550,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ163"
    }
   ],
   "price_insights": {
-   "lowest_price": 3190,
-   "price_level": "low",
+   "lowest_price": 3690,
+   "price_level": "typical",
    "typical_price_range": [
     3510,
     4370
@@ -591,7 +591,7 @@
     ],
     [
      1796601600,
-     3190
+     3690
     ]
    ]
   },

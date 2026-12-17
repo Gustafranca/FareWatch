@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675001005f1e/675001005f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675001005f1e/675001005f1e2d3c4b5a6.prettify",
-   "total_time_taken": 2.26
+   "total_time_taken": 4.08
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3780,
+    "price": 3710,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ151"
@@ -94,7 +94,7 @@
        "time": "2027-08-18 07:05"
       },
       "duration": 65,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -118,7 +118,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 787-9",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3810,
+    "price": 3720,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ155",
@@ -167,7 +167,7 @@
        "time": "2027-08-19 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -187,7 +187,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3950,
+    "price": 3920,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ152"
@@ -206,7 +206,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -226,7 +226,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4050,
+    "price": 4020,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ150"
@@ -269,7 +269,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -289,7 +289,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4190,
+    "price": 4220,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ154",
@@ -315,7 +315,7 @@
        "time": "2027-08-19 08:30"
       },
       "duration": 590,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -335,14 +335,14 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4430,
+    "price": 4540,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ153"
    }
   ],
   "price_insights": {
-   "lowest_price": 3780,
+   "lowest_price": 3710,
    "price_level": "typical",
    "typical_price_range": [
     3510,
@@ -591,7 +591,7 @@
     ],
     [
      1796515200,
-     3780
+     3710
     ]
    ]
   },
