@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675005000f1e/675005000f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675005000f1e/675005000f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.62
+   "total_time_taken": 4.58
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -80,7 +80,7 @@
        "time": "2027-09-16 15:35"
       },
       "duration": 640,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -100,7 +100,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5250,
+    "price": 5150,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
     "booking_token": "WyJDalJJ502",
@@ -126,7 +126,7 @@
        "time": "2027-09-14 21:35"
       },
       "duration": 840,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 777-300ER",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -169,7 +169,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5370,
+    "price": 5440,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
     "booking_token": "WyJDalJJ500",
@@ -197,7 +197,7 @@
        "time": "2027-09-14 22:55"
       },
       "duration": 870,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A350-900",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -240,7 +240,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5590,
+    "price": 5560,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
     "booking_token": "WyJDalJJ501",
@@ -266,7 +266,7 @@
        "time": "2027-09-15 14:05"
       },
       "duration": 790,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -291,7 +291,7 @@
        "time": "2027-09-16 17:10"
       },
       "duration": 620,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -310,7 +310,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5690,
+    "price": 5810,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
     "booking_token": "WyJDalJJ505",
@@ -361,7 +361,7 @@
        "time": "2027-09-15 21:35"
       },
       "duration": 840,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -404,7 +404,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6260,
+    "price": 6230,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ504",
@@ -436,7 +436,7 @@
        "time": "2027-09-15 09:45"
       },
       "duration": 690,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A350-900",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -461,7 +461,7 @@
        "time": "2027-09-16 07:35"
       },
       "duration": 715,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -481,7 +481,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 7040,
+    "price": 6970,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
     "booking_token": "WyJDalJJ503",
@@ -495,7 +495,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 5250,
+   "lowest_price": 5150,
    "price_level": "low",
    "typical_price_range": [
     5940,
@@ -504,199 +504,199 @@
    "price_history": [
     [
      1790899200,
-     -2020
+     4720
     ],
     [
      1790985600,
-     -1870
+     4700
     ],
     [
      1791072000,
-     -1720
+     4680
     ],
     [
      1791158400,
-     -1580
+     4670
     ],
     [
      1791244800,
-     -1440
+     4660
     ],
     [
      1791331200,
-     -1300
+     4660
     ],
     [
      1791417600,
-     -1170
+     4660
     ],
     [
      1791504000,
-     -1030
+     4670
     ],
     [
      1791590400,
-     -900
+     4680
     ],
     [
      1791676800,
-     -760
+     4700
     ],
     [
      1791763200,
-     -630
+     4720
     ],
     [
      1791849600,
-     -490
+     4750
     ],
     [
      1791936000,
-     -360
+     4780
     ],
     [
      1792022400,
-     -220
+     4810
     ],
     [
      1792108800,
-     -80
+     4830
     ],
     [
      1792195200,
-     60
+     4860
     ],
     [
      1792281600,
-     210
+     4890
     ],
     [
      1792368000,
-     350
+     4910
     ],
     [
      1792454400,
-     500
+     4920
     ],
     [
      1792540800,
-     650
+     4940
     ],
     [
      1792627200,
-     790
+     4940
     ],
     [
      1792713600,
-     940
+     4950
     ],
     [
      1792800000,
-     1080
+     4940
     ],
     [
      1792886400,
-     1220
+     4930
     ],
     [
      1792972800,
-     1360
+     4920
     ],
     [
      1793059200,
-     1500
+     4900
     ],
     [
      1793145600,
-     1640
+     4870
     ],
     [
      1793232000,
-     1770
+     4850
     ],
     [
      1793318400,
-     1900
+     4820
     ],
     [
      1793404800,
-     2030
+     4790
     ],
     [
      1793491200,
-     2160
+     4760
     ],
     [
      1793577600,
-     2290
+     4730
     ],
     [
      1793664000,
-     2410
+     4710
     ],
     [
      1793750400,
-     2540
+     4690
     ],
     [
      1793836800,
-     2670
+     4670
     ],
     [
      1793923200,
-     2800
+     4660
     ],
     [
      1794009600,
-     2930
+     4660
     ],
     [
      1794096000,
-     3070
+     4660
     ],
     [
      1794182400,
-     3210
+     4660
     ],
     [
      1794268800,
-     3350
+     4680
     ],
     [
      1794355200,
-     3500
+     4690
     ],
     [
      1794441600,
-     3660
+     4710
     ],
     [
      1794528000,
-     3820
+     4740
     ],
     [
      1794614400,
-     3980
+     4760
     ],
     [
      1794700800,
-     4140
+     4790
     ],
     [
      1794787200,
-     4310
+     4820
     ],
     [
      1794873600,
-     4470
+     4850
     ],
     [
      1794960000,
-     4640
+     4880
     ],
     [
      1795046400,
-     4810
+     4900
     ],
     [
      1795132800,
@@ -744,7 +744,7 @@
     ],
     [
      1796083200,
-     5250
+     5150
     ]
    ]
   },

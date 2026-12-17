@@ -12,7 +12,7 @@ Each fixture file is {"meta": {...request...}, "payload": {...provider response.
 scripts/replay_fixtures.py wraps it into a fares.raw event. Files under
 tests/fixtures/malformed/ are deliberately broken and must end up in fares.dlq.
 
-Usage: python3 scripts/make_fixtures.py [--days N]
+Usage: python3 scripts/make_fixtures.py [--days N]   (default 30 daily SerpApi fetches per watch)
 """
 from __future__ import annotations
 
@@ -103,11 +103,11 @@ def dow_factor(d: date) -> float:
 
 def trend(shape: str, day: int) -> float:
     if shape == "drop":
-        return 1.06 if day < 6 else 0.90
+        return 1.06 if day < 26 else 0.88   # sharp drop in the last days of the fixture period
     if shape == "falling":
-        return 1.04 - 0.008 * day
+        return min(1.30, 1.04 - 0.008 * day)
     if shape == "rising":
-        return 1.00 + 0.022 * day
+        return max(0.75, 1.00 + 0.022 * day)   # floor: history reaches 60 days back, a price stays positive
     return 1.0 + 0.01 * math.sin(day)
 
 
@@ -296,16 +296,19 @@ def write(path: Path, meta: dict, payload):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=10)
+    ap.add_argument("--days", type=int, default=30)
     args = ap.parse_args()
     rng = random.Random(20261217)
     for sub in ("serpapi_google_flights", "serpapi_calendar", "travelpayouts", "duffel", "malformed"):
         if (ROOT / sub).exists():
             shutil.rmtree(ROOT / sub)
 
+    discovery_days = sorted({0, max(args.days - 2, 0)})  # weekly discovery: first and latest week
     for watch_id, (dest, *_rest) in WATCHES.items():
-        fetched = FETCH_START
-        write(ROOT / "serpapi_calendar" / f"w{watch_id}_{dest}.json",
+      for dday in discovery_days:
+        fetched = FETCH_START + timedelta(days=dday)
+        sfx = f"_d{dday:02d}"
+        write(ROOT / "serpapi_calendar" / f"w{watch_id}_{dest}{sfx}.json",
               {"source": "serpapi_google_flights", "endpoint": "/search", "watch_id": watch_id, "http_status": 200,
                "fetched_at": fetched.isoformat(),
                "params": {"engine": "google_flights_calendar", "departure_id": "GRU", "arrival_id": dest, "type": "2",
@@ -315,14 +318,15 @@ def main():
             month, grouped, pfd = tp_payloads(rng, watch_id, origin)
             base_meta = {"source": "travelpayouts", "watch_id": watch_id, "http_status": 200,
                          "fetched_at": (fetched + timedelta(minutes=5)).isoformat()}
-            write(ROOT / "travelpayouts" / f"grouped_w{watch_id}_{origin}{dest}.json",
+            write(ROOT / "travelpayouts" / f"grouped_w{watch_id}_{origin}{dest}{sfx}.json",
                   {**base_meta, "endpoint": "/aviasales/v3/grouped_prices",
                    "params": {"origin": origin, "destination": dest, "departure_at": month, "group_by": "departure_at",
                               "currency": "brl", "market": "br", "direct": "false"}}, grouped)
-            write(ROOT / "travelpayouts" / f"pfd_w{watch_id}_{origin}{dest}.json",
+            write(ROOT / "travelpayouts" / f"pfd_w{watch_id}_{origin}{dest}{sfx}.json",
                   {**base_meta, "endpoint": "/aviasales/v3/prices_for_dates",
                    "params": {"origin": origin, "destination": dest, "departure_at": month, "one_way": "true",
                               "sorting": "price", "currency": "brl", "market": "br", "limit": 30}}, pfd)
+    for watch_id, (dest, *_rest) in WATCHES.items():
         for day in range(args.days):
             f_at = FETCH_START + timedelta(days=day, hours=1)
             dep_day = WATCHES[watch_id][2]

@@ -1,0 +1,637 @@
+{
+ "meta": {
+  "source": "serpapi_google_flights",
+  "endpoint": "/search",
+  "watch_id": 1,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:00:00+00:00",
+  "params": {
+   "engine": "google_flights_calendar",
+   "departure_id": "GRU",
+   "arrival_id": "LIS",
+   "type": "2",
+   "date_range_start": "2027-08-01",
+   "date_range_end": "2027-11-28",
+   "currency": "BRL",
+   "hl": "en"
+  }
+ },
+ "payload": {
+  "search_metadata": {
+   "id": "6750c01a1b2c3d4e5f6a7b8",
+   "status": "Success",
+   "created_at": "2026-12-29 12:00:00 UTC"
+  },
+  "search_parameters": {
+   "engine": "google_flights_calendar",
+   "departure_id": "GRU",
+   "arrival_id": "LIS",
+   "type": "2",
+   "date_range_start": "2027-08-01",
+   "date_range_end": "2027-11-28",
+   "currency": "BRL"
+  },
+  "prices": [
+   {
+    "outbound_date": "2027-08-01",
+    "price": 4510,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-02",
+    "price": 4420,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-03",
+    "price": 4240,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-04",
+    "price": 4210,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-05",
+    "price": 4410,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-06",
+    "price": 4600,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-07",
+    "price": 4460,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-08",
+    "price": 4750,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-09",
+    "price": 4620,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-10",
+    "price": 4060,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-11",
+    "price": 4120,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-12",
+    "price": 4250,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-13",
+    "price": 4650,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-14",
+    "price": 4500,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-15",
+    "price": 4210,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-16",
+    "price": 4200,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-17",
+    "price": 3640,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-18",
+    "price": 3350,
+    "low_price": true
+   },
+   {
+    "outbound_date": "2027-08-19",
+    "price": 4010,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-20",
+    "price": 4360,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-21",
+    "price": 4130,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-22",
+    "price": 4340,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-23",
+    "price": 3960,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-24",
+    "price": 3680,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-25",
+    "price": 3800,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-26",
+    "price": 3890,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-27",
+    "price": 4300,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-28",
+    "price": 4130,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-29",
+    "price": 4340,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-30",
+    "price": 4030,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-08-31",
+    "price": 3810,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-01",
+    "price": 3560,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-02",
+    "price": 3980,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-03",
+    "price": 4130,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-04",
+    "price": 4080,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-05",
+    "price": 4200,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-06",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-07",
+    "price": 3610,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-08",
+    "price": 3660,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-09",
+    "price": 3820,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-10",
+    "price": 4300,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-11",
+    "price": 3910,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-12",
+    "price": 4070,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-13",
+    "price": 3930,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-14",
+    "price": 3520,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-15",
+    "price": 3720,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-16",
+    "price": 3990,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-17",
+    "price": 4300,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-18",
+    "price": 3970,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-19",
+    "price": 4220,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-20",
+    "price": 3850,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-21",
+    "price": 3740,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-22",
+    "price": 3620,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-23",
+    "price": 3810,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-24",
+    "price": 4050,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-25",
+    "price": 3990,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-26",
+    "price": 4150,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-27",
+    "price": 3830,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-28",
+    "price": 3740,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-29",
+    "price": 3650,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-09-30",
+    "price": 3750,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-01",
+    "price": 4260,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-02",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-03",
+    "price": 4040,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-04",
+    "price": 3970,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-05",
+    "price": 3520,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-06",
+    "price": 3690,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-07",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-08",
+    "price": 4180,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-09",
+    "price": 3910,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-10",
+    "price": 4150,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-11",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-12",
+    "price": 3600,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-13",
+    "price": 3730,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-14",
+    "price": 3970,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-15",
+    "price": 4200,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-16",
+    "price": 4020,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-17",
+    "price": 4030,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-18",
+    "price": 3820,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-19",
+    "price": 3710,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-20",
+    "price": 3800,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-21",
+    "price": 3910,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-22",
+    "price": 4190,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-23",
+    "price": 4030,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-24",
+    "price": 4020,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-25",
+    "price": 4050,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-26",
+    "price": 3650,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-27",
+    "price": 3720,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-28",
+    "price": 3810,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-29",
+    "price": 4280,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-30",
+    "price": 3920,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-10-31",
+    "price": 4200,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-01",
+    "price": 4160,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-02",
+    "price": 3730,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-03",
+    "price": 3840,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-04",
+    "price": 3880,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-05",
+    "price": 4290,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-06",
+    "price": 4160,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-07",
+    "price": 4100,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-08",
+    "price": 4160,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-09",
+    "price": 3880,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-10",
+    "price": 3790,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-11",
+    "price": 3880,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-12",
+    "price": 4360,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-13",
+    "price": 4220,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-14",
+    "price": 4210,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-15",
+    "price": 4110,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-16",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-17",
+    "price": 3870,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-18",
+    "price": 4060,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-19",
+    "price": 4340,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-20",
+    "price": 4100,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-21",
+    "price": 4230,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-22",
+    "price": 4200,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-23",
+    "price": 3810,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-24",
+    "price": 3790,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-25",
+    "price": 3940,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-26",
+    "price": 4290,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-27",
+    "price": 4250,
+    "low_price": false
+   },
+   {
+    "outbound_date": "2027-11-28",
+    "price": 4310,
+    "low_price": false
+   }
+  ]
+ }
+}

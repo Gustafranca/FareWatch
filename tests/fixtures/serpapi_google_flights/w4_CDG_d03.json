@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675004003f1e/675004003f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675004003f1e/675004003f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.68
+   "total_time_taken": 2.11
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-01 16:15"
       },
       "duration": 685,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3940,
+    "price": 3950,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ432"
@@ -94,7 +94,7 @@
        "time": "2027-09-01 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4410,
+    "price": 4320,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ434",
@@ -186,7 +186,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4470,
+    "price": 4400,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ431"
@@ -205,7 +205,7 @@
        "time": "2027-09-01 11:00"
       },
       "duration": 690,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -225,7 +225,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4600,
+    "price": 4540,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ430"
@@ -244,7 +244,7 @@
        "time": "2027-08-31 11:25"
       },
       "duration": 75,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -268,7 +268,7 @@
        "time": "2027-09-01 11:00"
       },
       "duration": 690,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A350-900",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -288,7 +288,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4610,
+    "price": 4550,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ433",
@@ -302,7 +302,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 3940,
+   "lowest_price": 3950,
    "price_level": "typical",
    "typical_price_range": [
     3870,
@@ -311,103 +311,103 @@
    "price_history": [
     [
      1791158400,
-     6140
+     5340
     ],
     [
      1791244800,
-     6080
+     5310
     ],
     [
      1791331200,
-     6020
+     5290
     ],
     [
      1791417600,
-     5970
+     5270
     ],
     [
      1791504000,
-     5930
+     5260
     ],
     [
      1791590400,
-     5890
+     5260
     ],
     [
      1791676800,
-     5860
+     5260
     ],
     [
      1791763200,
-     5840
+     5270
     ],
     [
      1791849600,
-     5820
+     5290
     ],
     [
      1791936000,
-     5810
+     5310
     ],
     [
      1792022400,
-     5810
+     5330
     ],
     [
      1792108800,
-     5810
+     5360
     ],
     [
      1792195200,
-     5810
+     5390
     ],
     [
      1792281600,
-     5810
+     5430
     ],
     [
      1792368000,
-     5810
+     5460
     ],
     [
      1792454400,
-     5810
+     5490
     ],
     [
      1792540800,
-     5810
+     5520
     ],
     [
      1792627200,
-     5800
+     5540
     ],
     [
      1792713600,
-     5780
+     5560
     ],
     [
      1792800000,
-     5760
+     5580
     ],
     [
      1792886400,
-     5740
+     5580
     ],
     [
      1792972800,
-     5710
+     5580
     ],
     [
      1793059200,
-     5670
+     5580
     ],
     [
      1793145600,
-     5620
+     5570
     ],
     [
      1793232000,
-     5570
+     5550
     ],
     [
      1793318400,
@@ -551,7 +551,7 @@
     ],
     [
      1796342400,
-     3940
+     3950
     ]
    ]
   },

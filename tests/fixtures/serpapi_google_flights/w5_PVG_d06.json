@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675005006f1e/675005006f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675005006f1e/675005006f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.98
+   "total_time_taken": 3.78
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-15 17:25"
       },
       "duration": 755,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -80,7 +80,7 @@
        "time": "2027-09-16 15:35"
       },
       "duration": 640,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -100,7 +100,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5810,
+    "price": 5910,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
     "booking_token": "WyJDalJJ562",
@@ -150,7 +150,7 @@
        "time": "2027-09-15 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A350-900",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -169,7 +169,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6110,
+    "price": 6080,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
     "booking_token": "WyJDalJJ560",
@@ -197,7 +197,7 @@
        "time": "2027-09-14 22:55"
       },
       "duration": 870,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 787-9",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -221,7 +221,7 @@
        "time": "2027-09-15 16:00"
       },
       "duration": 520,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -240,7 +240,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6480,
+    "price": 6370,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
     "booking_token": "WyJDalJJ561",
@@ -291,7 +291,7 @@
        "time": "2027-09-16 17:10"
       },
       "duration": 620,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -310,7 +310,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6600,
+    "price": 6460,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
     "booking_token": "WyJDalJJ565",
@@ -337,7 +337,7 @@
        "time": "2027-09-14 11:25"
       },
       "duration": 75,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -361,7 +361,7 @@
        "time": "2027-09-15 21:35"
       },
       "duration": 840,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -385,7 +385,7 @@
        "time": "2027-09-16 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -404,7 +404,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6980,
+    "price": 6920,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ564",
@@ -436,7 +436,7 @@
        "time": "2027-09-15 09:45"
       },
       "duration": 690,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -461,7 +461,7 @@
        "time": "2027-09-16 07:35"
       },
       "duration": 715,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -481,7 +481,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 7830,
+    "price": 7880,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
     "booking_token": "WyJDalJJ563",
@@ -495,7 +495,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 5810,
+   "lowest_price": 5910,
    "price_level": "low",
    "typical_price_range": [
     5940,
@@ -504,175 +504,175 @@
    "price_history": [
     [
      1791417600,
-     -1180
+     4720
     ],
     [
      1791504000,
-     -1040
+     4700
     ],
     [
      1791590400,
-     -900
+     4680
     ],
     [
      1791676800,
-     -760
+     4670
     ],
     [
      1791763200,
-     -620
+     4660
     ],
     [
      1791849600,
-     -480
+     4660
     ],
     [
      1791936000,
-     -350
+     4660
     ],
     [
      1792022400,
-     -210
+     4670
     ],
     [
      1792108800,
-     -70
+     4680
     ],
     [
      1792195200,
-     60
+     4700
     ],
     [
      1792281600,
-     200
+     4720
     ],
     [
      1792368000,
-     340
+     4750
     ],
     [
      1792454400,
-     480
+     4780
     ],
     [
      1792540800,
-     630
+     4810
     ],
     [
      1792627200,
-     770
+     4830
     ],
     [
      1792713600,
-     920
+     4860
     ],
     [
      1792800000,
-     1070
+     4890
     ],
     [
      1792886400,
-     1220
+     4910
     ],
     [
      1792972800,
-     1370
+     4920
     ],
     [
      1793059200,
-     1510
+     4940
     ],
     [
      1793145600,
-     1660
+     4940
     ],
     [
      1793232000,
-     1810
+     4950
     ],
     [
      1793318400,
-     1950
+     4940
     ],
     [
      1793404800,
-     2090
+     4930
     ],
     [
      1793491200,
-     2230
+     4920
     ],
     [
      1793577600,
-     2360
+     4900
     ],
     [
      1793664000,
-     2490
+     4870
     ],
     [
      1793750400,
-     2620
+     4850
     ],
     [
      1793836800,
-     2750
+     4820
     ],
     [
      1793923200,
-     2870
+     4790
     ],
     [
      1794009600,
-     3000
+     4760
     ],
     [
      1794096000,
-     3120
+     4730
     ],
     [
      1794182400,
-     3240
+     4710
     ],
     [
      1794268800,
-     3360
+     4690
     ],
     [
      1794355200,
-     3490
+     4670
     ],
     [
      1794441600,
-     3620
+     4660
     ],
     [
      1794528000,
-     3750
+     4660
     ],
     [
      1794614400,
-     3890
+     4660
     ],
     [
      1794700800,
-     4030
+     4660
     ],
     [
      1794787200,
-     4180
+     4680
     ],
     [
      1794873600,
-     4330
+     4690
     ],
     [
      1794960000,
-     4490
+     4710
     ],
     [
      1795046400,
-     4650
+     4740
     ],
     [
      1795132800,
@@ -744,7 +744,7 @@
     ],
     [
      1796601600,
-     5810
+     5910
     ]
    ]
   },

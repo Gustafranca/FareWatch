@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675004002f1e/675004002f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675004002f1e/675004002f1e2d3c4b5a6.prettify",
-   "total_time_taken": 4.54
+   "total_time_taken": 4.22
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-01 16:15"
       },
       "duration": 685,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3990,
+    "price": 3950,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ422"
@@ -94,7 +94,7 @@
        "time": "2027-09-01 15:10"
       },
       "duration": 655,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 777-300ER",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -114,7 +114,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4360,
+    "price": 4450,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ421"
@@ -135,7 +135,7 @@
        "time": "2027-09-01 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -160,7 +160,7 @@
        "time": "2027-09-01 16:10"
       },
       "duration": 150,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -179,7 +179,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4500,
+    "price": 4490,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ424",
@@ -188,76 +188,6 @@
       "duration": 250,
       "name": "Humberto Delgado Airport",
       "id": "LIS"
-     }
-    ]
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "Belo Horizonte International Airport",
-       "id": "CNF",
-       "time": "2027-08-31 10:10"
-      },
-      "arrival_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-08-31 11:25"
-      },
-      "duration": 75,
-      "airplane": "Airbus A350-900",
-      "airline": "Azul",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
-      "travel_class": "Economy",
-      "flight_number": "AD 4402",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ]
-     },
-     {
-      "departure_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-08-31 18:30"
-      },
-      "arrival_airport": {
-       "name": "Paris Charles de Gaulle Airport",
-       "id": "CDG",
-       "time": "2027-09-01 11:00"
-      },
-      "duration": 690,
-      "airplane": "Airbus A330neo",
-      "airline": "Air France",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
-      "travel_class": "Economy",
-      "flight_number": "AF 457",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 1190,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4540,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
-    "booking_token": "WyJDalJJ423",
-    "layovers": [
-     {
-      "duration": 425,
-      "name": "São Paulo/Guarulhos International Airport",
-      "id": "GRU"
      }
     ]
    },
@@ -295,14 +225,84 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4570,
+    "price": 4510,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ420"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-08-31 10:10"
+      },
+      "arrival_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 11:25"
+      },
+      "duration": 75,
+      "airplane": "Airbus A321neo",
+      "airline": "Azul",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+      "travel_class": "Economy",
+      "flight_number": "AD 4402",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 18:30"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 11:00"
+      },
+      "duration": 690,
+      "airplane": "Airbus A321neo",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 457",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 1190,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4580,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+    "booking_token": "WyJDalJJ423",
+    "layovers": [
+     {
+      "duration": 425,
+      "name": "São Paulo/Guarulhos International Airport",
+      "id": "GRU"
+     }
+    ]
    }
   ],
   "price_insights": {
-   "lowest_price": 3990,
+   "lowest_price": 3950,
    "price_level": "typical",
    "typical_price_range": [
     3870,
@@ -311,107 +311,107 @@
    "price_history": [
     [
      1791072000,
-     6170
+     5340
     ],
     [
      1791158400,
-     6110
+     5310
     ],
     [
      1791244800,
-     6050
+     5290
     ],
     [
      1791331200,
-     6000
+     5270
     ],
     [
      1791417600,
-     5960
+     5260
     ],
     [
      1791504000,
-     5920
+     5260
     ],
     [
      1791590400,
-     5890
+     5260
     ],
     [
      1791676800,
-     5870
+     5270
     ],
     [
      1791763200,
-     5860
+     5290
     ],
     [
      1791849600,
-     5850
+     5310
     ],
     [
      1791936000,
-     5840
+     5330
     ],
     [
      1792022400,
-     5840
+     5360
     ],
     [
      1792108800,
-     5840
+     5390
     ],
     [
      1792195200,
-     5840
+     5430
     ],
     [
      1792281600,
-     5840
+     5460
     ],
     [
      1792368000,
-     5840
+     5490
     ],
     [
      1792454400,
-     5840
+     5520
     ],
     [
      1792540800,
-     5830
+     5540
     ],
     [
      1792627200,
-     5820
+     5560
     ],
     [
      1792713600,
-     5800
+     5580
     ],
     [
      1792800000,
-     5770
+     5580
     ],
     [
      1792886400,
-     5740
+     5580
     ],
     [
      1792972800,
-     5700
+     5580
     ],
     [
      1793059200,
-     5650
+     5570
     ],
     [
      1793145600,
-     5600
+     5550
     ],
     [
      1793232000,
-     5550
+     5530
     ],
     [
      1793318400,
@@ -551,7 +551,7 @@
     ],
     [
      1796256000,
-     3990
+     3950
     ]
    ]
   },

@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675003005f1e/675003005f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675003005f1e/675003005f1e2d3c4b5a6.prettify",
-   "total_time_taken": 4.75
+   "total_time_taken": 3.13
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -80,7 +80,7 @@
        "time": "2027-09-10 16:15"
       },
       "duration": 190,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -99,7 +99,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3960,
+    "price": 3920,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ354",
@@ -146,7 +146,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4020,
+    "price": 3940,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ351"
@@ -167,7 +167,7 @@
        "time": "2027-09-09 15:10"
       },
       "duration": 655,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -192,7 +192,7 @@
        "time": "2027-09-10 15:50"
       },
       "duration": 125,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A350-900",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -211,7 +211,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4160,
+    "price": 4150,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ352",
@@ -238,7 +238,7 @@
        "time": "2027-09-09 08:30"
       },
       "duration": 590,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -282,7 +282,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4440,
+    "price": 4430,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ353",
@@ -308,7 +308,7 @@
        "time": "2027-09-09 10:40"
       },
       "duration": 705,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A350-900",
       "airline": "ITA Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
       "travel_class": "Economy",
@@ -335,8 +335,8 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 3960,
-   "price_level": "typical",
+   "lowest_price": 3920,
+   "price_level": "low",
    "typical_price_range": [
     3960,
     4930
@@ -584,7 +584,7 @@
     ],
     [
      1796515200,
-     3960
+     3920
     ]
    ]
   },

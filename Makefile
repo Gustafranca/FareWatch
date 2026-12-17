@@ -2,7 +2,7 @@
 COMPOSE := docker compose
 RUN     := $(COMPOSE) run --rm -T
 
-.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run test validate test-integration test-live ps logs psql clean
+.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live ps logs psql clean
 
 up:      ## Build, run migrations and topic creation, start all services, wait for every healthcheck
 	@test -f .env || (echo "Missing .env: cp .env.example .env and fill it in" && exit 1)
@@ -30,8 +30,15 @@ n8n-import: ## Import credentials (from .env) and workflows into n8n and activat
 collect-dry-run: ## Run the Collector once: plan + reserve quota, then refund. No API is called
 	$(COMPOSE) run --rm -T -e COLLECTOR_DRY_RUN=true --entrypoint n8n n8n-import execute --id=FwCollector00001
 
-replay:  ## Publish every fixture in tests/fixtures to fares.raw (no API calls)
-	python3 scripts/replay_fixtures.py --produce
+replay:  ## Publish every fixture to fares.raw, shifted so the newest fetch is today (no API calls)
+	$(COMPOSE) exec -T timescaledb sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -q' < tests/seed/fx_test.sql
+	python3 scripts/replay_fixtures.py --produce --rebase
+
+dbt-build: ## Build and test all dbt models (inside the dbt container)
+	$(COMPOSE) exec -T dbt dbt build
+
+dbt-freshness: ## Check source freshness
+	$(COMPOSE) exec -T dbt dbt source freshness
 
 test:    ## Unit + schema tests (fixtures only, never calls an API)
 	node --test tests/js/*.test.js

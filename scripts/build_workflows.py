@@ -27,7 +27,9 @@ CRED = {
     "travelpayouts": {"id": "FwTravelpay00001", "name": "Travelpayouts (X-Access-Token)"},
     "duffel": {"id": "FwDuffel00000001", "name": "Duffel (Bearer, test mode)"},
 }
-WF_IDS = {"collector": "FwCollector00001", "normalizer": "FwNormalizer0001", "error": "FwErrorHandler01"}
+CRED["anthropic"] = {"id": "FwAnthropic00001", "name": "Anthropic"}
+WF_IDS = {"collector": "FwCollector00001", "normalizer": "FwNormalizer0001", "analyst": "FwAnalyst0000001",
+          "advisor": "FwAdvisor0000001", "publisher": "FwPublisher00001", "error": "FwErrorHandler01"}
 
 
 def inline_js(*files: str) -> str:
@@ -65,6 +67,8 @@ def kafka_send(name, pos, topic, key_expr, message_expr):
     return node(name, "n8n-nodes-base.kafka", 2, pos, {
         "topic": topic, "sendInputData": False, "message": message_expr,
         "useKey": True, "key": key_expr, "options": {"acks": True},
+        # n8n's Kafka Trigger does not expose message keys, so the key also travels as header fw-key.
+        "jsonParameters": False, "headersUi": {"headerValues": [{"key": "fw-key", "value": key_expr}]},
     }, {"kafka": CRED["kafka"]})
 
 
@@ -133,6 +137,7 @@ const result = normalize(message, {
   fx: fx.fx || {},
   schemas: { raw: SCHEMA_RAW, normalized: SCHEMA_NORMALIZED },
   workflow: 'normalizer',
+  kafkaKey: (($('fares.raw').first().json.headers) || {})['fw-key'] || null,
   runId: uuid4(),
   now: new Date().toISOString(),
 });
@@ -156,7 +161,7 @@ RETURNING run_id;"""
     nodes = [
         node("fares.raw", "n8n-nodes-base.kafkaTrigger", 2, [0, 300], {
             "topic": "fares.raw", "groupId": "farewatch-normalizer", "resolveOffset": "onSuccess",
-            "options": {"fromBeginning": True, "jsonParseMessage": False, "batchSize": 1}},
+            "options": {"fromBeginning": True, "jsonParseMessage": False, "batchSize": 1, "returnHeaders": True}},
             {"kafka": CRED["kafka"]}),
         pg("Load FX rates", [220, 300], sql("normalizer_load_fx.sql"),
            "={{ $env.BASE_CURRENCY || 'BRL' }}", alwaysOutputData=True),
@@ -282,6 +287,202 @@ return { json: { key: event.request_hash, message: event, ledger_id: reserved.le
     )
     return workflow("collector", "FareWatch 01 · Scheduler / Collector", nodes, connections)
 
+def run_start(name, pos, agent):
+    """One pipeline_runs row per execution (executeOnce: the trigger may carry many items)."""
+    return pg(name, pos, f"INSERT INTO ops.pipeline_runs (run_id, agent, n8n_execution_id) VALUES (gen_random_uuid(), '{agent}', $1) RETURNING run_id;",
+              "={{ $execution.id }}", executeOnce=True)
+
+
+FINISH_SQL = """UPDATE ops.pipeline_runs SET finished_at = now(), status = $2::text, rows_in = $3::int, rows_out = $4::int,
+  errors = $5::int, details = $6::jsonb WHERE run_id = $1::uuid
+RETURNING run_id, status, rows_in, rows_out, errors, details;"""
+
+
+def exec_wf(name, pos, key):
+    return node(name, "n8n-nodes-base.executeWorkflow", 1.2, pos, {
+        "source": "database",
+        "workflowId": {"__rl": True, "mode": "id", "value": WF_IDS[key]},
+        "mode": "once", "options": {"waitForSubWorkflow": True}})
+
+
+def sub_trigger(name, pos):
+    return node(name, "n8n-nodes-base.executeWorkflowTrigger", 1.1, pos, {"inputSource": "passthrough"})
+
+
+# --------------------------------------------------------------------------------------- Analyst
+def build_analyst():
+    nodes = [
+        node("Every hour", "n8n-nodes-base.scheduleTrigger", 1.2, [0, 200],
+             {"rule": {"interval": [{"field": "hours", "hoursInterval": 1, "triggerAtMinute": 35}]}}),
+        node("Run now", "n8n-nodes-base.manualTrigger", 1, [0, 380], {}),
+        run_start("Start run", [220, 300], "analyst"),
+        pg("Queue dbt build", [440, 200], sql("analyst_queue_dbt.sql"), "={{ $json.run_id }}"),
+        node("Wait 10s", "n8n-nodes-base.wait", 1.1, [660, 200], {"amount": 10, "unit": "seconds"}),
+        pg("Poll dbt job", [880, 200], sql("analyst_poll_dbt.sql"), "={{ $('Queue dbt build').first().json.job_id }}"),
+        if_node("dbt finished?", [1100, 200], cond("={{ $json.done }}", "boolean", "true")),
+        if_node("dbt succeeded?", [1320, 120], cond("={{ $json.status }}", "string", "equals", "success")),
+        pg("Compute signals", [1540, 40], sql("analyst_signals.sql"), "={{ $('Start run').first().json.run_id }}",
+           alwaysOutputData=True),
+        if_node("Any new signals?", [1760, 40], cond("={{ $json.signal_id }}", "number", "exists")),
+        exec_wf("Advisor", [1980, -40], "advisor"),
+        pg("Finish run", [440, 520], FINISH_SQL,
+           "={{ [$('Start run').first().json.run_id,"
+           " $('dbt succeeded?').isExecuted && $('Poll dbt job').last().json.status === 'success' ? 'success' : 'failed',"
+           " $('Compute signals').isExecuted ? $('Compute signals').all().filter(i => i.json.signal_id).length : 0,"
+           " $('Advisor').isExecuted ? $('Compute signals').all().filter(i => i.json.signal_id).length : 0,"
+           " $('Poll dbt job').isExecuted && $('Poll dbt job').last().json.status === 'success' ? 0 : 1,"
+           " JSON.stringify({ dbt_job_id: $('Queue dbt build').isExecuted ? $('Queue dbt build').first().json.job_id : null,"
+           " dbt_status: $('Poll dbt job').isExecuted ? $('Poll dbt job').last().json.status : null })] }}"),
+    ]
+    connections = connect(
+        ("Every hour", "Start run"), ("Run now", "Start run"),
+        ("Start run", "Queue dbt build"), ("Start run", "Finish run"),
+        ("Queue dbt build", "Wait 10s"), ("Wait 10s", "Poll dbt job"), ("Poll dbt job", "dbt finished?"),
+        ("dbt finished?", "dbt succeeded?", 0), ("dbt finished?", "Wait 10s", 1),
+        ("dbt succeeded?", "Compute signals", 0),
+        ("Compute signals", "Any new signals?"), ("Any new signals?", "Advisor", 0),
+    )
+    return workflow("analyst", "FareWatch 03 · Analyst (dbt + signals)", nodes, connections)
+
+
+# --------------------------------------------------------------------------------------- Advisor
+def build_advisor():
+    schema = (ROOT / "schemas" / "advisor_output.schema.json").read_text().strip()
+    lib = inline_js("lib/jsonschema_lite.js", "advisor.js")
+    fixture_js = lib + """
+// ---- n8n entry: ADVISOR_MODE=fixture. Deterministic replies, no LLM call. ----
+// Also sends one deliberately wrong reply (a changed price) to prove the evidence guard rejects it.
+const signals = $('Signals in').all().map((i) => i.json).filter((s) => s.signal_id);
+const out = signals.map((signal) => ({ json: { signal, text: fixtureResponder(signal), model: 'fixture-responder' } }));
+if (signals.length) {
+  const probe = JSON.parse(fixtureResponder(signals[0]));
+  probe.evidence.current_min_price = Number(signals[0].current_min_price) - 1;
+  out.push({ json: { signal: signals[0], text: JSON.stringify(probe), model: 'fixture-responder (guard probe)' } });
+}
+return out;
+"""
+    prompts_js = lib + """
+// ---- n8n entry: build one prompt per signal for the AI Agent ----
+return $('Signals in').all().map((i) => i.json).filter((s) => s.signal_id)
+  .map((signal) => ({ json: { signal, prompt: userPrompt(signal) } }));
+"""
+    pair_js = """
+// ---- n8n entry: pair each Agent reply with the signal it answered (same order as the prompts) ----
+const prompts = $('Build prompts').all();
+return $input.all().map((item, i) => ({ json: {
+  signal: prompts[i].json.signal, text: item.json.output, model: String($env.LLM_MODEL || 'unknown') } }));
+"""
+    validate_js = f"const ADVISOR_SCHEMA = {schema};\n" + lib + """
+// ---- n8n entry: strict validation. Anything that is not valid JSON matching the schema and the
+// signal's own numbers is rejected and logged; it never reaches core.insights. ----
+return $input.all().map((item) => {
+  const { signal, text, model } = item.json;
+  const r = validateAdvice(text, signal, ADVISOR_SCHEMA);
+  return { json: r.ok ? { ok: true, insight: r.insight, signal, model }
+                      : { ok: false, reason: r.reason, detail: r.detail, raw: String(text || '').slice(0, 10000), signal, model } };
+});
+"""
+    agent = node("AI Agent", "@n8n/n8n-nodes-langchain.agent", 3.1, [880, 260], {
+        "promptType": "define", "text": "={{ $json.prompt }}", "hasOutputParser": False,
+        "options": {"systemMessage": _advisor_system_prompt()}})
+    model = node("Anthropic Chat Model", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, [880, 460], {
+        "model": {"__rl": True, "mode": "id", "value": "={{ $env.LLM_MODEL }}"},
+        # Opus 5.5 rejects sampling params and disabled thinking: adaptive thinking at low effort.
+        "options": {"maxTokensToSample": 4096, "thinkingMode": "adaptive", "effort": "low"}}, {"anthropicApi": CRED["anthropic"]})
+    nodes = [
+        sub_trigger("Signals in", [0, 200]),
+        run_start("Start run", [220, 200], "advisor"),
+        if_node("Fixture mode?", [440, 120], cond("={{ String($env.ADVISOR_MODE || 'fixture').toLowerCase() }}", "string", "equals", "fixture")),
+        code("Fixture replies", [660, 40], fixture_js),
+        code("Build prompts", [660, 260], prompts_js),
+        agent, model,
+        code("Pair replies", [1100, 260], pair_js),
+        code("Parse & validate", [1320, 120], validate_js),
+        if_node("Valid?", [1540, 120], cond("={{ $json.ok }}", "boolean", "true")),
+        exec_wf("Publisher", [1760, 40], "publisher"),
+        pg("Log reject", [1760, 220],
+           "INSERT INTO ops.insight_rejects (model, watch_id, input_signal_ids, reason, detail, raw_output) VALUES ($1, $2::int, ARRAY[$3::bigint], $4, $5, $6) RETURNING reject_id;",
+           "={{ [$json.model, $json.signal.watch_id, $json.signal.signal_id, $json.reason, $json.detail, $json.raw] }}"),
+        pg("Finish run", [220, 520], FINISH_SQL,
+           "={{ (() => { const v = $('Parse & validate').isExecuted ? $('Parse & validate').all().map(i => i.json) : [];"
+           " const probe = v.filter(x => String(x.model).includes('guard probe')); const real = v.filter(x => !String(x.model).includes('guard probe'));"
+           " const bad = real.filter(x => !x.ok); const reasons = {}; bad.forEach(x => { reasons[x.reason] = (reasons[x.reason] || 0) + 1; });"
+           " return [$('Start run').first().json.run_id, probe.some(x => x.ok) ? 'failed' : (real.length === 0 ? 'skipped' : (bad.length ? 'partial' : 'success')),"
+           " real.length, real.length - bad.length, bad.length,"
+           " JSON.stringify({ mode: String($env.ADVISOR_MODE || 'fixture'), model: real.length ? real[0].model : null, rejected_by_reason: reasons,"
+           " guard_probe: probe.length ? (probe.every(x => !x.ok) ? 'rejected as expected' : 'NOT REJECTED') : null })]; })() }}"),
+    ]
+    connections = connect(
+        ("Signals in", "Start run"),
+        ("Start run", "Fixture mode?"), ("Start run", "Finish run"),
+        ("Fixture mode?", "Fixture replies", 0), ("Fixture mode?", "Build prompts", 1),
+        ("Build prompts", "AI Agent"), ("AI Agent", "Pair replies"),
+        ("Fixture replies", "Parse & validate"), ("Pair replies", "Parse & validate"),
+        ("Parse & validate", "Valid?"), ("Valid?", "Publisher", 0), ("Valid?", "Log reject", 1),
+    )
+    connections["Anthropic Chat Model"] = {"ai_languageModel": [[{"node": "AI Agent", "type": "ai_languageModel", "index": 0}]]}
+    return workflow("advisor", "FareWatch 04 · Advisor (Claude, strict JSON)", nodes, connections)
+
+
+def _advisor_system_prompt():
+    """Read SYSTEM_PROMPT out of advisor.js so the prompt lives in one place."""
+    import subprocess
+    return subprocess.run(["node", "-e", "process.stdout.write(require(process.argv[1]).SYSTEM_PROMPT)",
+                           str(CODE / "advisor.js")], check=True, capture_output=True, text=True).stdout
+
+
+# --------------------------------------------------------------------------------------- Publisher
+def build_publisher():
+    prepare_js = inline_js("lib/sha256.js") + """
+// ---- n8n entry: one row per validated insight ----
+// dedupe_key = sha256(watch_id|departure_date|recommendation): the same advice for the same
+// watch and day is stored at most once per 24 hours (enforced in core.insert_insight_dedup).
+return $('Insights in').all().map((item) => {
+  const { insight, signal, model } = item.json;
+  const dedupe_key = sha256([signal.watch_id, insight.dates.departure_date, insight.recommendation].join('|'));
+  return { json: { model, watch_id: signal.watch_id, signal_id: signal.signal_id, insight, dedupe_key,
+    params: [model, signal.watch_id, insight.dates.departure_date, insight.dates.return_date || '', insight.recommendation,
+             insight.confidence, JSON.stringify(insight.reasons), JSON.stringify(insight.evidence), JSON.stringify(insight),
+             JSON.stringify([signal.signal_id]), dedupe_key] } };
+});
+"""
+    event_js = """
+// ---- n8n entry: insights.generated event for each newly stored insight ----
+const prepared = $('Prepare').all();
+const stored = $('Store insight').all();
+const out = [];
+stored.forEach((row, i) => {
+  if (!row.json.insight_id) return;                      // duplicate within 24h: not stored, not published
+  const p = prepared[i].json;
+  out.push({ json: { key: p.dedupe_key, message: {
+    schema_version: 'insights.generated.v1', insight_id: row.json.insight_id,
+    generated_at: new Date(row.json.generated_at).toISOString(), model: p.model, watch_id: p.watch_id,
+    input_signal_ids: [Number(p.signal_id)], dedupe_key: p.dedupe_key, insight: p.insight } } });
+});
+return out;
+"""
+    nodes = [
+        sub_trigger("Insights in", [0, 200]),
+        run_start("Start run", [220, 200], "publisher"),
+        code("Prepare", [440, 120], prepare_js),
+        pg("Store insight", [660, 120], sql("publisher_store.sql"), "={{ $json.params }}"),
+        code("Build events", [880, 120], event_js),
+        kafka_send("Publish insights.generated", [1100, 120], "insights.generated", "={{ $json.key }}", "={{ JSON.stringify($json.message) }}"),
+        pg("Weekly digest", [440, 400], sql("publisher_digest.sql"), executeOnce=True),
+        pg("Finish run", [660, 400], FINISH_SQL,
+           "={{ (() => { const n = $('Prepare').isExecuted ? $('Prepare').all().length : 0;"
+           " const s = $('Store insight').isExecuted ? $('Store insight').all().filter(i => i.json.insight_id).length : 0;"
+           " return [$('Start run').first().json.run_id, n === 0 ? 'skipped' : 'success', n, s, 0,"
+           " JSON.stringify({ stored: s, skipped_duplicates: n - s, digest: $('Weekly digest').first().json })]; })() }}"),
+    ]
+    connections = connect(
+        ("Insights in", "Start run"),
+        ("Start run", "Prepare"), ("Start run", "Weekly digest"),
+        ("Prepare", "Store insight"), ("Store insight", "Build events"), ("Build events", "Publish insights.generated"),
+        ("Weekly digest", "Finish run"),
+    )
+    return workflow("publisher", "FareWatch 05 · Publisher", nodes, connections)
+
 
 # --------------------------------------------------------------------------------------- Error handler
 def build_error_handler():
@@ -302,7 +503,8 @@ VALUES ($1, $2, $3, $4) RETURNING alert_id;"""
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for fname, wf in (("01_collector.json", build_collector()), ("02_normalizer.json", build_normalizer()),
-                      ("99_error_handler.json", build_error_handler())):
+                      ("03_analyst.json", build_analyst()), ("04_advisor.json", build_advisor()),
+                      ("05_publisher.json", build_publisher()), ("99_error_handler.json", build_error_handler())):
         (OUT / fname).write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n")
         print(f"wrote n8n/workflows/{fname} ({len(wf['nodes'])} nodes)")
 

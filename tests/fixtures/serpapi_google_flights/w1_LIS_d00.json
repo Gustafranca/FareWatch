@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675001000f1e/675001000f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675001000f1e/675001000f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.39
+   "total_time_taken": 2.46
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3750,
+    "price": 3710,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ101"
@@ -94,7 +94,7 @@
        "time": "2027-08-18 07:05"
       },
       "duration": 65,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -118,7 +118,7 @@
        "time": "2027-08-19 13:30"
       },
       "duration": 600,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3820,
+    "price": 3760,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ105",
@@ -153,6 +153,45 @@
    }
   ],
   "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-08-18 21:35"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 11:15"
+      },
+      "duration": 580,
+      "airplane": "Airbus A350-900",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 74",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 580,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3970,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ102"
+   },
    {
     "flights": [
      {
@@ -187,49 +226,10 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4000,
+    "price": 4160,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ100"
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "Rio de Janeiro/Galeão International Airport",
-       "id": "GIG",
-       "time": "2027-08-18 21:35"
-      },
-      "arrival_airport": {
-       "name": "Humberto Delgado Airport",
-       "id": "LIS",
-       "time": "2027-08-19 11:15"
-      },
-      "duration": 580,
-      "airplane": "Airbus A330neo",
-      "airline": "TAP Air Portugal",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-      "travel_class": "Economy",
-      "flight_number": "TP 74",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 580,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4010,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-    "booking_token": "WyJDalJJ102"
    },
    {
     "flights": [
@@ -245,7 +245,7 @@
        "time": "2027-08-18 11:25"
       },
       "duration": 75,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -269,7 +269,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -289,7 +289,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4210,
+    "price": 4160,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ104",
@@ -315,7 +315,7 @@
        "time": "2027-08-19 08:30"
       },
       "duration": 590,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -335,14 +335,14 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4510,
+    "price": 4430,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ103"
    }
   ],
   "price_insights": {
-   "lowest_price": 3750,
+   "lowest_price": 3710,
    "price_level": "typical",
    "typical_price_range": [
     3510,
@@ -591,7 +591,7 @@
     ],
     [
      1796083200,
-     3750
+     3710
     ]
    ]
   },

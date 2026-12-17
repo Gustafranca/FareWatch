@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 1,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GIG",
+   "destination": "LIS",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "RIO",
+    "destination": "LIS",
+    "origin_airport": "GIG",
+    "destination_airport": "LIS",
+    "price": 4330,
+    "airline": "TP",
+    "flight_number": "74",
+    "departure_at": "2027-08-13T21:35:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 580,
+    "duration_to": 580,
+    "duration_back": 0,
+    "link": "/search/GIG1308LIS1?t=TP1818203700"
+   }
+  ],
+  "currency": "brl"
+ }
+}

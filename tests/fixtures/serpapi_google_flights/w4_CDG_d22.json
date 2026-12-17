@@ -1,0 +1,600 @@
+{
+ "meta": {
+  "source": "serpapi_google_flights",
+  "endpoint": "/search",
+  "watch_id": 4,
+  "http_status": 200,
+  "fetched_at": "2026-12-23T13:00:00+00:00",
+  "params": {
+   "engine": "google_flights",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "CDG",
+   "type": "2",
+   "outbound_date": "2027-08-31",
+   "currency": "BRL",
+   "hl": "en",
+   "gl": "br",
+   "stops": "0",
+   "travel_class": "1"
+  }
+ },
+ "payload": {
+  "search_metadata": {
+   "id": "675004022f1e2d3c4b5a6",
+   "status": "Success",
+   "json_endpoint": "https://serpapi.com/searches/675004022f1e/675004022f1e2d3c4b5a6.json",
+   "created_at": "2026-12-23 13:00:00 UTC",
+   "processed_at": "2026-12-23 13:00:00 UTC",
+   "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
+   "raw_html_file": "https://serpapi.com/searches/675004022f1e/675004022f1e2d3c4b5a6.html",
+   "prettify_html_file": "https://serpapi.com/searches/675004022f1e/675004022f1e2d3c4b5a6.prettify",
+   "total_time_taken": 4.76
+  },
+  "search_parameters": {
+   "engine": "google_flights",
+   "hl": "en",
+   "gl": "br",
+   "type": "2",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "CDG",
+   "outbound_date": "2027-08-31",
+   "currency": "BRL"
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 23:50"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 16:15"
+      },
+      "duration": 685,
+      "airplane": "Airbus A321neo",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8112",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 685,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3320,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ4222"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-08-31 23:15"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 15:10"
+      },
+      "duration": 655,
+      "airplane": "Airbus A321neo",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 443",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 655,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3670,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+    "booking_token": "WyJDalJJ4221"
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-08-31 18:40"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-01 08:30"
+      },
+      "duration": 590,
+      "airplane": "Airbus A330neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 102",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-01 12:40"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 16:10"
+      },
+      "duration": 150,
+      "airplane": "Boeing 787-9",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 432",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 990,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3670,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ4224",
+    "layovers": [
+     {
+      "duration": 250,
+      "name": "Humberto Delgado Airport",
+      "id": "LIS"
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 18:30"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 11:00"
+      },
+      "duration": 690,
+      "airplane": "Boeing 777-300ER",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 457",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 690,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3820,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+    "booking_token": "WyJDalJJ4220"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-08-31 10:10"
+      },
+      "arrival_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 11:25"
+      },
+      "duration": 75,
+      "airplane": "Boeing 787-9",
+      "airline": "Azul",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+      "travel_class": "Economy",
+      "flight_number": "AD 4402",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-31 18:30"
+      },
+      "arrival_airport": {
+       "name": "Paris Charles de Gaulle Airport",
+       "id": "CDG",
+       "time": "2027-09-01 11:00"
+      },
+      "duration": 690,
+      "airplane": "Boeing 777-300ER",
+      "airline": "Air France",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
+      "travel_class": "Economy",
+      "flight_number": "AF 457",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 1190,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3920,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+    "booking_token": "WyJDalJJ4223",
+    "layovers": [
+     {
+      "duration": 425,
+      "name": "São Paulo/Guarulhos International Airport",
+      "id": "GRU"
+     }
+    ]
+   }
+  ],
+  "price_insights": {
+   "lowest_price": 3320,
+   "price_level": "low",
+   "typical_price_range": [
+    3870,
+    4820
+   ],
+   "price_history": [
+    [
+     1792800000,
+     5340
+    ],
+    [
+     1792886400,
+     5310
+    ],
+    [
+     1792972800,
+     5290
+    ],
+    [
+     1793059200,
+     5270
+    ],
+    [
+     1793145600,
+     5260
+    ],
+    [
+     1793232000,
+     5260
+    ],
+    [
+     1793318400,
+     5250
+    ],
+    [
+     1793404800,
+     5220
+    ],
+    [
+     1793491200,
+     5210
+    ],
+    [
+     1793577600,
+     5190
+    ],
+    [
+     1793664000,
+     5190
+    ],
+    [
+     1793750400,
+     5180
+    ],
+    [
+     1793836800,
+     5180
+    ],
+    [
+     1793923200,
+     5180
+    ],
+    [
+     1794009600,
+     5170
+    ],
+    [
+     1794096000,
+     5170
+    ],
+    [
+     1794182400,
+     5160
+    ],
+    [
+     1794268800,
+     5150
+    ],
+    [
+     1794355200,
+     5130
+    ],
+    [
+     1794441600,
+     5110
+    ],
+    [
+     1794528000,
+     5090
+    ],
+    [
+     1794614400,
+     5050
+    ],
+    [
+     1794700800,
+     5010
+    ],
+    [
+     1794787200,
+     4970
+    ],
+    [
+     1794873600,
+     4920
+    ],
+    [
+     1794960000,
+     4870
+    ],
+    [
+     1795046400,
+     4810
+    ],
+    [
+     1795132800,
+     4750
+    ],
+    [
+     1795219200,
+     4690
+    ],
+    [
+     1795305600,
+     4630
+    ],
+    [
+     1795392000,
+     4570
+    ],
+    [
+     1795478400,
+     4510
+    ],
+    [
+     1795564800,
+     4450
+    ],
+    [
+     1795651200,
+     4400
+    ],
+    [
+     1795737600,
+     4350
+    ],
+    [
+     1795824000,
+     4310
+    ],
+    [
+     1795910400,
+     4270
+    ],
+    [
+     1795996800,
+     4240
+    ],
+    [
+     1796083200,
+     4210
+    ],
+    [
+     1796169600,
+     4190
+    ],
+    [
+     1796256000,
+     4170
+    ],
+    [
+     1796342400,
+     4160
+    ],
+    [
+     1796428800,
+     4150
+    ],
+    [
+     1796515200,
+     4140
+    ],
+    [
+     1796601600,
+     4130
+    ],
+    [
+     1796688000,
+     4120
+    ],
+    [
+     1796774400,
+     4110
+    ],
+    [
+     1796860800,
+     4100
+    ],
+    [
+     1796947200,
+     4090
+    ],
+    [
+     1797033600,
+     4070
+    ],
+    [
+     1797120000,
+     4040
+    ],
+    [
+     1797206400,
+     4020
+    ],
+    [
+     1797292800,
+     3990
+    ],
+    [
+     1797379200,
+     3950
+    ],
+    [
+     1797465600,
+     3910
+    ],
+    [
+     1797552000,
+     3870
+    ],
+    [
+     1797638400,
+     3820
+    ],
+    [
+     1797724800,
+     3770
+    ],
+    [
+     1797811200,
+     3710
+    ],
+    [
+     1797897600,
+     3660
+    ],
+    [
+     1797984000,
+     3320
+    ]
+   ]
+  },
+  "airports": [
+   {
+    "departure": [
+     {
+      "airport": {
+       "id": "GRU",
+       "name": "São Paulo/Guarulhos International Airport"
+      },
+      "city": "São Paulo",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "CNF",
+       "name": "Belo Horizonte International Airport"
+      },
+      "city": "Belo Horizonte International Airport",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "GIG",
+       "name": "Rio de Janeiro/Galeão International Airport"
+      },
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "country_code": "BR"
+     }
+    ],
+    "arrival": [
+     {
+      "airport": {
+       "id": "CDG",
+       "name": "Paris Charles de Gaulle Airport"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

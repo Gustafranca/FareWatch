@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 1,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "LIS",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "LIS",
+    "origin_airport": "GRU",
+    "destination_airport": "LIS",
+    "price": 3740,
+    "airline": "TP",
+    "flight_number": "82",
+    "departure_at": "2027-08-24T16:05:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 610,
+    "duration_to": 610,
+    "duration_back": 0,
+    "link": "/search/GRU2408LIS1?t=TP1819134300"
+   }
+  ],
+  "currency": "brl"
+ }
+}

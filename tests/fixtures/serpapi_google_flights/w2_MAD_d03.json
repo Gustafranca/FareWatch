@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675002003f1e/675002003f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675002003f1e/675002003f1e2d3c4b5a6.prettify",
-   "total_time_taken": 2.31
+   "total_time_taken": 3.64
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3460,
+    "price": 3570,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/UX.png",
     "booking_token": "WyJDalJJ231"
@@ -94,7 +94,7 @@
        "time": "2027-08-25 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3680,
+    "price": 3640,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ232",
@@ -190,7 +190,7 @@
        "time": "2027-08-25 07:00"
       },
       "duration": 640,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "Iberia",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
       "travel_class": "Economy",
@@ -210,7 +210,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3810,
+    "price": 3870,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ234",
@@ -227,6 +227,45 @@
     "flights": [
      {
       "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-24 15:20"
+      },
+      "arrival_airport": {
+       "name": "Adolfo Suárez Madrid–Barajas Airport",
+       "id": "MAD",
+       "time": "2027-08-25 07:00"
+      },
+      "duration": 640,
+      "airplane": "Airbus A350-900",
+      "airline": "Iberia",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+      "travel_class": "Economy",
+      "flight_number": "IB 6826",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 640,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4120,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
+    "booking_token": "WyJDalJJ230"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
        "name": "Belo Horizonte International Airport",
        "id": "CNF",
        "time": "2027-08-24 18:40"
@@ -237,7 +276,7 @@
        "time": "2027-08-25 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -262,7 +301,7 @@
        "time": "2027-08-25 15:45"
       },
       "duration": 75,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -281,7 +320,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4210,
+    "price": 4130,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ233",
@@ -292,49 +331,10 @@
       "id": "LIS"
      }
     ]
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-08-24 15:20"
-      },
-      "arrival_airport": {
-       "name": "Adolfo Suárez Madrid–Barajas Airport",
-       "id": "MAD",
-       "time": "2027-08-25 07:00"
-      },
-      "duration": 640,
-      "airplane": "Airbus A321neo",
-      "airline": "Iberia",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
-      "travel_class": "Economy",
-      "flight_number": "IB 6826",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 640,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4250,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/IB.png",
-    "booking_token": "WyJDalJJ230"
    }
   ],
   "price_insights": {
-   "lowest_price": 3460,
+   "lowest_price": 3570,
    "price_level": "low",
    "typical_price_range": [
     3690,
@@ -583,7 +583,7 @@
     ],
     [
      1796342400,
-     3460
+     3570
     ]
    ]
   },

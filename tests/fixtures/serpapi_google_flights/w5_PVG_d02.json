@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675005002f1e/675005002f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675005002f1e/675005002f1e2d3c4b5a6.prettify",
-   "total_time_taken": 2.99
+   "total_time_taken": 4.06
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-15 17:25"
       },
       "duration": 755,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -80,7 +80,7 @@
        "time": "2027-09-16 15:35"
       },
       "duration": 640,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A321neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -100,7 +100,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5290,
+    "price": 5400,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
     "booking_token": "WyJDalJJ522",
@@ -126,7 +126,7 @@
        "time": "2027-09-14 21:35"
       },
       "duration": 840,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -150,7 +150,7 @@
        "time": "2027-09-15 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -169,7 +169,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5730,
+    "price": 5800,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
     "booking_token": "WyJDalJJ520",
@@ -221,7 +221,7 @@
        "time": "2027-09-15 16:00"
       },
       "duration": 520,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -240,7 +240,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5790,
+    "price": 5820,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
     "booking_token": "WyJDalJJ521",
@@ -266,7 +266,7 @@
        "time": "2027-09-15 14:05"
       },
       "duration": 790,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A350-900",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -291,7 +291,7 @@
        "time": "2027-09-16 17:10"
       },
       "duration": 620,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -310,7 +310,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5960,
+    "price": 5930,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
     "booking_token": "WyJDalJJ525",
@@ -337,7 +337,7 @@
        "time": "2027-09-14 11:25"
       },
       "duration": 75,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -361,7 +361,7 @@
        "time": "2027-09-15 21:35"
       },
       "duration": 840,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -385,7 +385,7 @@
        "time": "2027-09-16 16:15"
       },
       "duration": 545,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -404,7 +404,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6420,
+    "price": 6390,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ524",
@@ -461,7 +461,7 @@
        "time": "2027-09-16 07:35"
       },
       "duration": 715,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -481,7 +481,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 7340,
+    "price": 7240,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
     "booking_token": "WyJDalJJ523",
@@ -495,7 +495,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 5290,
+   "lowest_price": 5400,
    "price_level": "low",
    "typical_price_range": [
     5940,
@@ -504,191 +504,191 @@
    "price_history": [
     [
      1791072000,
-     -1740
+     4720
     ],
     [
      1791158400,
-     -1590
+     4700
     ],
     [
      1791244800,
-     -1450
+     4680
     ],
     [
      1791331200,
-     -1310
+     4670
     ],
     [
      1791417600,
-     -1170
+     4660
     ],
     [
      1791504000,
-     -1030
+     4660
     ],
     [
      1791590400,
-     -890
+     4660
     ],
     [
      1791676800,
-     -760
+     4670
     ],
     [
      1791763200,
-     -620
+     4680
     ],
     [
      1791849600,
-     -490
+     4700
     ],
     [
      1791936000,
-     -350
+     4720
     ],
     [
      1792022400,
-     -220
+     4750
     ],
     [
      1792108800,
-     -80
+     4780
     ],
     [
      1792195200,
-     60
+     4810
     ],
     [
      1792281600,
-     210
+     4830
     ],
     [
      1792368000,
-     350
+     4860
     ],
     [
      1792454400,
-     500
+     4890
     ],
     [
      1792540800,
-     640
+     4910
     ],
     [
      1792627200,
-     790
+     4920
     ],
     [
      1792713600,
-     930
+     4940
     ],
     [
      1792800000,
-     1080
+     4940
     ],
     [
      1792886400,
-     1230
+     4950
     ],
     [
      1792972800,
-     1370
+     4940
     ],
     [
      1793059200,
-     1510
+     4930
     ],
     [
      1793145600,
-     1650
+     4920
     ],
     [
      1793232000,
-     1790
+     4900
     ],
     [
      1793318400,
-     1920
+     4870
     ],
     [
      1793404800,
-     2050
+     4850
     ],
     [
      1793491200,
-     2180
+     4820
     ],
     [
      1793577600,
-     2310
+     4790
     ],
     [
      1793664000,
-     2440
+     4760
     ],
     [
      1793750400,
-     2560
+     4730
     ],
     [
      1793836800,
-     2690
+     4710
     ],
     [
      1793923200,
-     2810
+     4690
     ],
     [
      1794009600,
-     2940
+     4670
     ],
     [
      1794096000,
-     3070
+     4660
     ],
     [
      1794182400,
-     3200
+     4660
     ],
     [
      1794268800,
-     3340
+     4660
     ],
     [
      1794355200,
-     3480
+     4660
     ],
     [
      1794441600,
-     3630
+     4680
     ],
     [
      1794528000,
-     3780
+     4690
     ],
     [
      1794614400,
-     3930
+     4710
     ],
     [
      1794700800,
-     4090
+     4740
     ],
     [
      1794787200,
-     4260
+     4760
     ],
     [
      1794873600,
-     4420
+     4790
     ],
     [
      1794960000,
-     4590
+     4820
     ],
     [
      1795046400,
-     4760
+     4850
     ],
     [
      1795132800,
@@ -744,7 +744,7 @@
     ],
     [
      1796256000,
-     5290
+     5400
     ]
    ]
   },

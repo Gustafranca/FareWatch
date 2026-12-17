@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 4,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "CNF",
+   "destination": "CDG",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "BHZ",
+    "destination": "PAR",
+    "origin_airport": "CNF",
+    "destination_airport": "CDG",
+    "price": 4770,
+    "airline": "TP",
+    "flight_number": "102",
+    "departure_at": "2027-09-04T18:40:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 990,
+    "duration_to": 990,
+    "duration_back": 0,
+    "link": "/search/CNF0409CDG1?t=TP1820094000"
+   },
+   {
+    "origin": "BHZ",
+    "destination": "PAR",
+    "origin_airport": "CNF",
+    "destination_airport": "CDG",
+    "price": 4930,
+    "airline": "TP",
+    "flight_number": "102",
+    "departure_at": "2027-08-29T18:40:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 990,
+    "duration_to": 990,
+    "duration_back": 0,
+    "link": "/search/CNF2908CDG1?t=TP1819575600"
+   },
+   {
+    "origin": "BHZ",
+    "destination": "PAR",
+    "origin_airport": "CNF",
+    "destination_airport": "CDG",
+    "price": 5050,
+    "airline": "TP",
+    "flight_number": "102",
+    "departure_at": "2027-09-03T18:40:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 990,
+    "duration_to": 990,
+    "duration_back": 0,
+    "link": "/search/CNF0309CDG1?t=TP1820007600"
+   },
+   {
+    "origin": "BHZ",
+    "destination": "PAR",
+    "origin_airport": "CNF",
+    "destination_airport": "CDG",
+    "price": 5130,
+    "airline": "AD",
+    "flight_number": "4402",
+    "departure_at": "2027-09-03T10:10:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1190,
+    "duration_to": 1190,
+    "duration_back": 0,
+    "link": "/search/CNF0309CDG1?t=AD1819977000"
+   }
+  ],
+  "currency": "brl"
+ }
+}

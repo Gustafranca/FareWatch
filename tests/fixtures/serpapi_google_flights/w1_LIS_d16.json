@@ -1,0 +1,640 @@
+{
+ "meta": {
+  "source": "serpapi_google_flights",
+  "endpoint": "/search",
+  "watch_id": 1,
+  "http_status": 200,
+  "fetched_at": "2026-12-17T13:00:00+00:00",
+  "params": {
+   "engine": "google_flights",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "LIS",
+   "type": "2",
+   "outbound_date": "2027-08-18",
+   "currency": "BRL",
+   "hl": "en",
+   "gl": "br",
+   "stops": "0",
+   "travel_class": "1"
+  }
+ },
+ "payload": {
+  "search_metadata": {
+   "id": "675001016f1e2d3c4b5a6",
+   "status": "Success",
+   "json_endpoint": "https://serpapi.com/searches/675001016f1e/675001016f1e2d3c4b5a6.json",
+   "created_at": "2026-12-17 13:00:00 UTC",
+   "processed_at": "2026-12-17 13:00:00 UTC",
+   "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
+   "raw_html_file": "https://serpapi.com/searches/675001016f1e/675001016f1e2d3c4b5a6.html",
+   "prettify_html_file": "https://serpapi.com/searches/675001016f1e/675001016f1e2d3c4b5a6.prettify",
+   "total_time_taken": 4.49
+  },
+  "search_parameters": {
+   "engine": "google_flights",
+   "hl": "en",
+   "gl": "br",
+   "type": "2",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "LIS",
+   "outbound_date": "2027-08-18",
+   "currency": "BRL"
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 23:30"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 13:30"
+      },
+      "duration": 600,
+      "airplane": "Airbus A330neo",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8146",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 600,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3680,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ1161"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-08-18 06:00"
+      },
+      "arrival_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 07:05"
+      },
+      "duration": 65,
+      "airplane": "Boeing 777-300ER",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 3311",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 23:30"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 13:30"
+      },
+      "duration": 600,
+      "airplane": "Airbus A321neo",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8146",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 1650,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3870,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ1165",
+    "layovers": [
+     {
+      "duration": 985,
+      "name": "São Paulo/Guarulhos International Airport",
+      "id": "GRU",
+      "overnight": true
+     }
+    ]
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-08-18 21:35"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 11:15"
+      },
+      "duration": 580,
+      "airplane": "Airbus A350-900",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 74",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 580,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 3970,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ1162"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-08-18 10:10"
+      },
+      "arrival_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 11:25"
+      },
+      "duration": 75,
+      "airplane": "Airbus A321neo",
+      "airline": "Azul",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+      "travel_class": "Economy",
+      "flight_number": "AD 4402",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 16:05"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 06:15"
+      },
+      "duration": 610,
+      "airplane": "Airbus A330neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 82",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 965,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4110,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+    "booking_token": "WyJDalJJ1164",
+    "layovers": [
+     {
+      "duration": 280,
+      "name": "São Paulo/Guarulhos International Airport",
+      "id": "GRU"
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-08-18 16:05"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 06:15"
+      },
+      "duration": 610,
+      "airplane": "Boeing 787-9",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 82",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 610,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4150,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ1160"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-08-18 18:40"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-08-19 08:30"
+      },
+      "duration": 590,
+      "airplane": "Airbus A330neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 102",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 590,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4530,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ1163"
+   }
+  ],
+  "price_insights": {
+   "lowest_price": 3680,
+   "price_level": "typical",
+   "typical_price_range": [
+    3510,
+    4370
+   ],
+   "price_history": [
+    [
+     1792281600,
+     3950
+    ],
+    [
+     1792368000,
+     3930
+    ],
+    [
+     1792454400,
+     3910
+    ],
+    [
+     1792540800,
+     3900
+    ],
+    [
+     1792627200,
+     3890
+    ],
+    [
+     1792713600,
+     3890
+    ],
+    [
+     1792800000,
+     3890
+    ],
+    [
+     1792886400,
+     3900
+    ],
+    [
+     1792972800,
+     3910
+    ],
+    [
+     1793059200,
+     3930
+    ],
+    [
+     1793145600,
+     3940
+    ],
+    [
+     1793232000,
+     3970
+    ],
+    [
+     1793318400,
+     3990
+    ],
+    [
+     1793404800,
+     4010
+    ],
+    [
+     1793491200,
+     4040
+    ],
+    [
+     1793577600,
+     4060
+    ],
+    [
+     1793664000,
+     4080
+    ],
+    [
+     1793750400,
+     4100
+    ],
+    [
+     1793836800,
+     4110
+    ],
+    [
+     1793923200,
+     4120
+    ],
+    [
+     1794009600,
+     4130
+    ],
+    [
+     1794096000,
+     4130
+    ],
+    [
+     1794182400,
+     4130
+    ],
+    [
+     1794268800,
+     4120
+    ],
+    [
+     1794355200,
+     4110
+    ],
+    [
+     1794441600,
+     4090
+    ],
+    [
+     1794528000,
+     4070
+    ],
+    [
+     1794614400,
+     4050
+    ],
+    [
+     1794700800,
+     4020
+    ],
+    [
+     1794787200,
+     4000
+    ],
+    [
+     1794873600,
+     3980
+    ],
+    [
+     1794960000,
+     3950
+    ],
+    [
+     1795046400,
+     3930
+    ],
+    [
+     1795132800,
+     3920
+    ],
+    [
+     1795219200,
+     3900
+    ],
+    [
+     1795305600,
+     3890
+    ],
+    [
+     1795392000,
+     3890
+    ],
+    [
+     1795478400,
+     3890
+    ],
+    [
+     1795564800,
+     3900
+    ],
+    [
+     1795651200,
+     3910
+    ],
+    [
+     1795737600,
+     3920
+    ],
+    [
+     1795824000,
+     3940
+    ],
+    [
+     1795910400,
+     3960
+    ],
+    [
+     1795996800,
+     3980
+    ],
+    [
+     1796083200,
+     4000
+    ],
+    [
+     1796169600,
+     4030
+    ],
+    [
+     1796256000,
+     4050
+    ],
+    [
+     1796342400,
+     4070
+    ],
+    [
+     1796428800,
+     4090
+    ],
+    [
+     1796515200,
+     4110
+    ],
+    [
+     1796601600,
+     4120
+    ],
+    [
+     1796688000,
+     4130
+    ],
+    [
+     1796774400,
+     4130
+    ],
+    [
+     1796860800,
+     4130
+    ],
+    [
+     1796947200,
+     4120
+    ],
+    [
+     1797033600,
+     4110
+    ],
+    [
+     1797120000,
+     4100
+    ],
+    [
+     1797206400,
+     4080
+    ],
+    [
+     1797292800,
+     4060
+    ],
+    [
+     1797379200,
+     4030
+    ],
+    [
+     1797465600,
+     3680
+    ]
+   ]
+  },
+  "airports": [
+   {
+    "departure": [
+     {
+      "airport": {
+       "id": "GRU",
+       "name": "São Paulo/Guarulhos International Airport"
+      },
+      "city": "São Paulo",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "CNF",
+       "name": "Belo Horizonte International Airport"
+      },
+      "city": "Belo Horizonte International Airport",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "GIG",
+       "name": "Rio de Janeiro/Galeão International Airport"
+      },
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "country_code": "BR"
+     }
+    ],
+    "arrival": [
+     {
+      "airport": {
+       "id": "LIS",
+       "name": "Humberto Delgado Airport"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

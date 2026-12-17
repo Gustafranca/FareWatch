@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 5,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "PVG",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 5200,
+    "airline": "ET",
+    "flight_number": "507",
+    "departure_at": "2027-09-14T22:50:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1785,
+    "duration_to": 1785,
+    "duration_back": 0,
+    "link": "/search/GRU1409PVG1?t=ET1820973000"
+   },
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 5770,
+    "airline": "EK",
+    "flight_number": "262",
+    "departure_at": "2027-09-08T01:25:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1655,
+    "duration_to": 1655,
+    "duration_back": 0,
+    "link": "/search/GRU0809PVG1?t=EK1820377500"
+   },
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 6170,
+    "airline": "TK",
+    "flight_number": "16",
+    "departure_at": "2027-09-16T18:55:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 2115,
+    "duration_to": 2115,
+    "duration_back": 0,
+    "link": "/search/GRU1609PVG1?t=TK1821131700"
+   },
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 6190,
+    "airline": "TK",
+    "flight_number": "16",
+    "departure_at": "2027-09-09T18:55:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 2115,
+    "duration_to": 2115,
+    "duration_back": 0,
+    "link": "/search/GRU0909PVG1?t=TK1820526900"
+   }
+  ],
+  "currency": "brl"
+ }
+}

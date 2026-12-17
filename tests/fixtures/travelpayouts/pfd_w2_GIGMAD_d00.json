@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 2,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GIG",
+   "destination": "MAD",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "RIO",
+    "destination": "MAD",
+    "origin_airport": "GIG",
+    "destination_airport": "MAD",
+    "price": 3910,
+    "airline": "LA",
+    "flight_number": "3311",
+    "departure_at": "2027-08-25T06:00:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1200,
+    "duration_to": 1200,
+    "duration_back": 0,
+    "link": "/search/GIG2508MAD1?t=LA1819184400"
+   },
+   {
+    "origin": "RIO",
+    "destination": "MAD",
+    "origin_airport": "GIG",
+    "destination_airport": "MAD",
+    "price": 4100,
+    "airline": "LA",
+    "flight_number": "3311",
+    "departure_at": "2027-08-23T06:00:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1200,
+    "duration_to": 1200,
+    "duration_back": 0,
+    "link": "/search/GIG2308MAD1?t=LA1819011600"
+   }
+  ],
+  "currency": "brl"
+ }
+}
