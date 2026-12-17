@@ -5,26 +5,93 @@
   "description": "One API call result, exactly as the provider returned it. Kafka key = request_hash. Never contains secrets: api_key/token params are stripped before hashing and publishing.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "event_id", "source", "endpoint", "params", "request_hash", "fetched_at", "watch_id", "http_status", "is_test", "payload", "producer"],
+  "required": [
+    "schema_version",
+    "event_id",
+    "source",
+    "endpoint",
+    "params",
+    "request_hash",
+    "fetched_at",
+    "watch_id",
+    "http_status",
+    "is_test",
+    "payload",
+    "producer"
+  ],
   "properties": {
-    "schema_version": { "const": "fares.raw.v1" },
-    "event_id": { "type": "string", "format": "uuid" },
-    "source": { "enum": ["serpapi_google_flights", "travelpayouts", "duffel", "aerodatabox"] },
-    "endpoint": { "type": "string", "minLength": 1, "description": "Path only, e.g. /search or /aviasales/v3/prices_for_dates" },
-    "params": { "type": "object", "description": "Canonical request params, secrets removed, keys sorted" },
-    "request_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "sha256(source|endpoint|canonical params|poll_slot). poll_slot = fetched_at truncated to the hour, so a replayed event dedupes but tomorrow's poll is a new row" },
-    "fetched_at": { "type": "string", "format": "date-time" },
-    "watch_id": { "type": ["integer", "null"], "minimum": 1, "description": "core.watchlist row that planned this call; null for broad Travelpayouts sweeps" },
-    "http_status": { "type": "integer", "minimum": 100, "maximum": 599 },
-    "is_test": { "type": "boolean", "description": "true for Duffel test mode and for fixture replays" },
-    "payload": { "type": ["object", "array"], "description": "Provider response body, untouched" },
+    "schema_version": {
+      "const": "fares.raw.v1"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "enum": [
+        "serpapi_google_flights",
+        "travelpayouts",
+        "duffel",
+        "aerodatabox"
+      ]
+    },
+    "endpoint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path only, e.g. /search or /aviasales/v3/prices_for_dates"
+    },
+    "params": {
+      "type": "object",
+      "description": "Canonical request params, secrets removed, keys sorted"
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256(source|endpoint|canonical params|poll_slot). poll_slot = fetched_at truncated to the hour, so a replayed event dedupes but tomorrow's poll is a new row"
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "watch_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "core.watchlist row that planned this call; null for broad Travelpayouts sweeps"
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "is_test": {
+      "type": "boolean",
+      "description": "true only for provider test/sandbox data (Duffel test mode). Excluded from marts. Fixture replays are marked by producer.workflow = 'replay_fixtures' instead."
+    },
+    "payload": {
+      "type": [
+        "object",
+        "array"
+      ],
+      "description": "Provider response body, untouched"
+    },
     "producer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["workflow", "run_id"],
+      "required": [
+        "workflow",
+        "run_id"
+      ],
       "properties": {
-        "workflow": { "type": "string" },
-        "run_id": { "type": "string", "format": "uuid" }
+        "workflow": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        }
       }
     }
   }

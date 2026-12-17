@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 2,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "MAD",
+   "departure_at": "2027-08",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "MAD",
+    "origin_airport": "GRU",
+    "destination_airport": "MAD",
+    "price": 3780,
+    "airline": "UX",
+    "flight_number": "58",
+    "departure_at": "2027-08-30T23:55:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 645,
+    "duration_to": 645,
+    "duration_back": 0,
+    "link": "/search/GRU3008MAD1?t=UX1819680900"
+   },
+   {
+    "origin": "SAO",
+    "destination": "MAD",
+    "origin_airport": "GRU",
+    "destination_airport": "MAD",
+    "price": 4380,
+    "airline": "IB",
+    "flight_number": "6826",
+    "departure_at": "2027-08-19T15:20:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 640,
+    "duration_to": 640,
+    "duration_back": 0,
+    "link": "/search/GRU1908MAD1?t=IB1818699600"
+   }
+  ],
+  "currency": "brl"
+ }
+}

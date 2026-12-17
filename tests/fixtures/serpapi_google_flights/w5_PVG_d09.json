@@ -1,0 +1,793 @@
+{
+ "meta": {
+  "source": "serpapi_google_flights",
+  "endpoint": "/search",
+  "watch_id": 5,
+  "http_status": 200,
+  "fetched_at": "2026-12-10T13:00:00+00:00",
+  "params": {
+   "engine": "google_flights",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "PVG",
+   "type": "2",
+   "outbound_date": "2027-09-14",
+   "currency": "BRL",
+   "hl": "en",
+   "gl": "br",
+   "stops": "0",
+   "travel_class": "1"
+  }
+ },
+ "payload": {
+  "search_metadata": {
+   "id": "675005009f1e2d3c4b5a6",
+   "status": "Success",
+   "json_endpoint": "https://serpapi.com/searches/675005009f1e/675005009f1e2d3c4b5a6.json",
+   "created_at": "2026-12-10 13:00:00 UTC",
+   "processed_at": "2026-12-10 13:00:00 UTC",
+   "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
+   "raw_html_file": "https://serpapi.com/searches/675005009f1e/675005009f1e2d3c4b5a6.html",
+   "prettify_html_file": "https://serpapi.com/searches/675005009f1e/675005009f1e2d3c4b5a6.prettify",
+   "total_time_taken": 2.27
+  },
+  "search_parameters": {
+   "engine": "google_flights",
+   "hl": "en",
+   "gl": "br",
+   "type": "2",
+   "departure_id": "GRU,CNF,GIG",
+   "arrival_id": "PVG",
+   "outbound_date": "2027-09-14",
+   "currency": "BRL"
+  },
+  "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 22:50"
+      },
+      "arrival_airport": {
+       "name": "Addis Ababa Bole International Airport",
+       "id": "ADD",
+       "time": "2027-09-15 17:25"
+      },
+      "duration": 755,
+      "airplane": "Airbus A330neo",
+      "airline": "Ethiopian",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
+      "travel_class": "Economy",
+      "flight_number": "ET 507",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Addis Ababa Bole International Airport",
+       "id": "ADD",
+       "time": "2027-09-15 23:55"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-16 15:35"
+      },
+      "duration": 640,
+      "airplane": "Airbus A350-900",
+      "airline": "Ethiopian",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
+      "travel_class": "Economy",
+      "flight_number": "ET 684",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 1785,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 6260,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
+    "booking_token": "WyJDalJJ592",
+    "layovers": [
+     {
+      "duration": 390,
+      "name": "Addis Ababa Bole International Airport",
+      "id": "ADD"
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 01:35"
+      },
+      "arrival_airport": {
+       "name": "Hamad International Airport",
+       "id": "DOH",
+       "time": "2027-09-14 21:35"
+      },
+      "duration": 840,
+      "airplane": "Boeing 787-9",
+      "airline": "Qatar Airways",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
+      "travel_class": "Economy",
+      "flight_number": "QR 774",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "Hamad International Airport",
+       "id": "DOH",
+       "time": "2027-09-15 02:10"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-15 16:15"
+      },
+      "duration": 545,
+      "airplane": "Airbus A321neo",
+      "airline": "Qatar Airways",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
+      "travel_class": "Economy",
+      "flight_number": "QR 870",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 1660,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 6590,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
+    "booking_token": "WyJDalJJ590",
+    "layovers": [
+     {
+      "duration": 275,
+      "name": "Hamad International Airport",
+      "id": "DOH"
+     }
+    ]
+   }
+  ],
+  "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 18:55"
+      },
+      "arrival_airport": {
+       "name": "Istanbul Airport",
+       "id": "IST",
+       "time": "2027-09-15 14:05"
+      },
+      "duration": 790,
+      "airplane": "Airbus A350-900",
+      "airline": "Turkish Airlines",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+      "travel_class": "Economy",
+      "flight_number": "TK 16",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Istanbul Airport",
+       "id": "IST",
+       "time": "2027-09-16 01:50"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-16 17:10"
+      },
+      "duration": 620,
+      "airplane": "Boeing 777-300ER",
+      "airline": "Turkish Airlines",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+      "travel_class": "Economy",
+      "flight_number": "TK 26",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 2115,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 6810,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+    "booking_token": "WyJDalJJ595",
+    "layovers": [
+     {
+      "duration": 705,
+      "name": "Istanbul Airport",
+      "id": "IST",
+      "overnight": true
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 01:25"
+      },
+      "arrival_airport": {
+       "name": "Dubai International Airport",
+       "id": "DXB",
+       "time": "2027-09-14 22:55"
+      },
+      "duration": 870,
+      "airplane": "Airbus A350-900",
+      "airline": "Emirates",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+      "travel_class": "Economy",
+      "flight_number": "EK 262",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "Dubai International Airport",
+       "id": "DXB",
+       "time": "2027-09-15 03:20"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-15 16:00"
+      },
+      "duration": 520,
+      "airplane": "Airbus A321neo",
+      "airline": "Emirates",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+      "travel_class": "Economy",
+      "flight_number": "EK 304",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 1655,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 6860,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+    "booking_token": "WyJDalJJ591",
+    "layovers": [
+     {
+      "duration": 265,
+      "name": "Dubai International Airport",
+      "id": "DXB"
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-09-14 10:10"
+      },
+      "arrival_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 11:25"
+      },
+      "duration": 75,
+      "airplane": "Boeing 777-300ER",
+      "airline": "Azul",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+      "travel_class": "Economy",
+      "flight_number": "AD 4402",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-15 01:35"
+      },
+      "arrival_airport": {
+       "name": "Hamad International Airport",
+       "id": "DOH",
+       "time": "2027-09-15 21:35"
+      },
+      "duration": 840,
+      "airplane": "Boeing 787-9",
+      "airline": "Qatar Airways",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
+      "travel_class": "Economy",
+      "flight_number": "QR 774",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "Hamad International Airport",
+       "id": "DOH",
+       "time": "2027-09-16 02:10"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-16 16:15"
+      },
+      "duration": 545,
+      "airplane": "Airbus A321neo",
+      "airline": "Qatar Airways",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
+      "travel_class": "Economy",
+      "flight_number": "QR 870",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 2585,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 7580,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
+    "booking_token": "WyJDalJJ594",
+    "layovers": [
+     {
+      "duration": 850,
+      "name": "São Paulo/Guarulhos International Airport",
+      "id": "GRU",
+      "overnight": true
+     },
+     {
+      "duration": 275,
+      "name": "Hamad International Airport",
+      "id": "DOH"
+     }
+    ]
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Rio de Janeiro/Galeão International Airport",
+       "id": "GIG",
+       "time": "2027-09-14 17:15"
+      },
+      "arrival_airport": {
+       "name": "Frankfurt Airport",
+       "id": "FRA",
+       "time": "2027-09-15 09:45"
+      },
+      "duration": 690,
+      "airplane": "Boeing 787-9",
+      "airline": "Lufthansa",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+      "travel_class": "Economy",
+      "flight_number": "LH 501",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Frankfurt Airport",
+       "id": "FRA",
+       "time": "2027-09-15 13:40"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-16 07:35"
+      },
+      "duration": 715,
+      "airplane": "Airbus A350-900",
+      "airline": "Lufthansa",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+      "travel_class": "Economy",
+      "flight_number": "LH 728",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 1640,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 8530,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
+    "booking_token": "WyJDalJJ593",
+    "layovers": [
+     {
+      "duration": 235,
+      "name": "Frankfurt Airport",
+      "id": "FRA"
+     }
+    ]
+   }
+  ],
+  "price_insights": {
+   "lowest_price": 6260,
+   "price_level": "typical",
+   "typical_price_range": [
+    5940,
+    7390
+   ],
+   "price_history": [
+    [
+     1791676800,
+     -770
+    ],
+    [
+     1791763200,
+     -630
+    ],
+    [
+     1791849600,
+     -490
+    ],
+    [
+     1791936000,
+     -350
+    ],
+    [
+     1792022400,
+     -210
+    ],
+    [
+     1792108800,
+     -70
+    ],
+    [
+     1792195200,
+     60
+    ],
+    [
+     1792281600,
+     200
+    ],
+    [
+     1792368000,
+     340
+    ],
+    [
+     1792454400,
+     480
+    ],
+    [
+     1792540800,
+     620
+    ],
+    [
+     1792627200,
+     760
+    ],
+    [
+     1792713600,
+     900
+    ],
+    [
+     1792800000,
+     1050
+    ],
+    [
+     1792886400,
+     1200
+    ],
+    [
+     1792972800,
+     1350
+    ],
+    [
+     1793059200,
+     1500
+    ],
+    [
+     1793145600,
+     1650
+    ],
+    [
+     1793232000,
+     1800
+    ],
+    [
+     1793318400,
+     1950
+    ],
+    [
+     1793404800,
+     2100
+    ],
+    [
+     1793491200,
+     2240
+    ],
+    [
+     1793577600,
+     2380
+    ],
+    [
+     1793664000,
+     2520
+    ],
+    [
+     1793750400,
+     2660
+    ],
+    [
+     1793836800,
+     2790
+    ],
+    [
+     1793923200,
+     2920
+    ],
+    [
+     1794009600,
+     3050
+    ],
+    [
+     1794096000,
+     3170
+    ],
+    [
+     1794182400,
+     3300
+    ],
+    [
+     1794268800,
+     3420
+    ],
+    [
+     1794355200,
+     3540
+    ],
+    [
+     1794441600,
+     3660
+    ],
+    [
+     1794528000,
+     3780
+    ],
+    [
+     1794614400,
+     3900
+    ],
+    [
+     1794700800,
+     4030
+    ],
+    [
+     1794787200,
+     4160
+    ],
+    [
+     1794873600,
+     4300
+    ],
+    [
+     1794960000,
+     4440
+    ],
+    [
+     1795046400,
+     4590
+    ],
+    [
+     1795132800,
+     4740
+    ],
+    [
+     1795219200,
+     4900
+    ],
+    [
+     1795305600,
+     5070
+    ],
+    [
+     1795392000,
+     5230
+    ],
+    [
+     1795478400,
+     5410
+    ],
+    [
+     1795564800,
+     5580
+    ],
+    [
+     1795651200,
+     5760
+    ],
+    [
+     1795737600,
+     5930
+    ],
+    [
+     1795824000,
+     6100
+    ],
+    [
+     1795910400,
+     6270
+    ],
+    [
+     1795996800,
+     6430
+    ],
+    [
+     1796083200,
+     6590
+    ],
+    [
+     1796169600,
+     6740
+    ],
+    [
+     1796256000,
+     6880
+    ],
+    [
+     1796342400,
+     7020
+    ],
+    [
+     1796428800,
+     7140
+    ],
+    [
+     1796515200,
+     7260
+    ],
+    [
+     1796601600,
+     7370
+    ],
+    [
+     1796688000,
+     7470
+    ],
+    [
+     1796774400,
+     7570
+    ],
+    [
+     1796860800,
+     6260
+    ]
+   ]
+  },
+  "airports": [
+   {
+    "departure": [
+     {
+      "airport": {
+       "id": "GRU",
+       "name": "São Paulo/Guarulhos International Airport"
+      },
+      "city": "São Paulo",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "CNF",
+       "name": "Belo Horizonte International Airport"
+      },
+      "city": "Belo Horizonte International Airport",
+      "country": "Brazil",
+      "country_code": "BR"
+     },
+     {
+      "airport": {
+       "id": "GIG",
+       "name": "Rio de Janeiro/Galeão International Airport"
+      },
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "country_code": "BR"
+     }
+    ],
+    "arrival": [
+     {
+      "airport": {
+       "id": "PVG",
+       "name": "Shanghai Pudong International Airport"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

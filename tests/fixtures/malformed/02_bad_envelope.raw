@@ -1,0 +1,1 @@
+{"schema_version": "fares.raw.v1", "event_id": "00000000-0000-4000-8000-000000000002", "source": "kayak", "endpoint": "/search", "params": {}, "request_hash": "not-a-hash", "fetched_at": "2026-12-01T12:00:00+00:00", "watch_id": 1, "http_status": 200, "is_test": true, "payload": {}, "producer": {"workflow": "fixture", "run_id": "00000000-0000-4000-8000-000000000000"}}

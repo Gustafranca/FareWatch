@@ -1,0 +1,60 @@
+// Runs the Normalizer on every replayed fixture: node --test tests/js/
+const test = require('node:test');
+const assert = require('node:assert');
+const { execFileSync } = require('node:child_process');
+const path = require('node:path');
+const fs = require('node:fs');
+const { normalize } = require('../../n8n/code/normalizer');
+const { sha256, requestHash } = require('../../n8n/code/lib/sha256');
+
+const ROOT = path.resolve(__dirname, '../..');
+const schemas = {
+  raw: JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas/fares.raw.schema.json'))),
+  normalized: JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas/fares.normalized.schema.json'))),
+};
+const ctx = { baseCurrency: 'BRL', fx: { USD: 5.4, EUR: 6.1 }, schemas, workflow: 'test', runId: '00000000-0000-4000-8000-000000000009' };
+const lines = execFileSync('python3', [path.join(ROOT, 'scripts/replay_fixtures.py'), '--print'], { encoding: 'utf8' })
+  .trim().split('\n');
+
+test('sha256 matches known vectors', () => {
+  assert.strictEqual(sha256(''), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+  assert.strictEqual(sha256('São Paulo'), require('node:crypto').createHash('sha256').update('São Paulo').digest('hex'));
+});
+
+test('JS request_hash equals the Python replay request_hash', () => {
+  for (const line of lines) {
+    let ev; try { ev = JSON.parse(line); } catch { continue; }
+    if (ev.producer && ev.producer.workflow === 'replay_fixtures') {
+      assert.strictEqual(requestHash(ev.source, ev.endpoint, ev.params, ev.fetched_at), ev.request_hash);
+    }
+  }
+});
+
+test('good fixtures normalize, malformed ones go to the DLQ at the expected stage', () => {
+  const stages = [];
+  let quotes = 0, insights = 0, history = 0, candidates = 0;
+  for (const line of lines) {
+    const r = normalize(line, ctx);
+    const isMalformed = line.includes('"note":"malformed"') || !line.startsWith('{"schema_version":"fares.raw.v1","event_id"') || line.includes('"source":"kayak"');
+    if (isMalformed) {
+      assert.strictEqual(r.ok, false, 'malformed fixture must fail');
+      stages.push(r.dlq.stage);
+    } else {
+      assert.strictEqual(r.ok, true, r.dlq && `${r.dlq.stage}: ${r.dlq.error_message}`);
+      quotes += r.counts.quotes; insights += r.counts.insights; history += r.counts.history; candidates += r.counts.candidates;
+    }
+  }
+  assert.deepStrictEqual(stages.sort(), ['currency', 'json_parse', 'payload_shape', 'schema_validation']);
+  console.log({ events: lines.length, quotes, insights, history, candidates });
+  assert.ok(quotes > 300 && insights === 50 && candidates > 0);
+});
+
+test('USD Duffel offer converts to BRL with the fx table', () => {
+  const duffel = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } })
+    .find((e) => e && e.source === 'duffel' && !(e.params.note));
+  const r = normalize(duffel, ctx);
+  const q = r.messages[0].quote;
+  assert.strictEqual(q.price_currency, 'USD');
+  assert.strictEqual(q.price_base, Math.round(812.4 * 5.4 * 100) / 100);
+  assert.strictEqual(r.raw.is_test, true);
+});

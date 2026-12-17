@@ -1,0 +1,100 @@
+{
+  "id": "FwErrorHandler01",
+  "name": "FareWatch 99 · Error handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "on-workflow-error",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO ops.alerts (workflow, n8n_execution_id, node, message)\nVALUES ($1, $2, $3, $4) RETURNING alert_id;",
+        "options": {
+          "queryReplacement": "={{ [$json.workflow.name, String($json.execution.id || ''), $json.execution.lastNodeExecuted || null, String(($json.execution.error && $json.execution.error.message) || 'unknown error').slice(0, 2000)] }}"
+        }
+      },
+      "id": "record-alert",
+      "name": "Record alert",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO ops.pipeline_runs (run_id, agent, n8n_execution_id, finished_at, status, errors, details) VALUES (gen_random_uuid(), 'error_handler', $1, now(), 'failed', 1, $2::jsonb) RETURNING run_id;",
+        "options": {
+          "queryReplacement": "={{ [String($('On workflow error').first().json.execution.id || ''), JSON.stringify({ workflow: $('On workflow error').first().json.workflow.name })] }}"
+        }
+      },
+      "id": "record-failed-run",
+      "name": "Record failed run",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        480,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "FwPostgres000001",
+          "name": "FareWatch Postgres"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Record alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record alert": {
+      "main": [
+        [
+          {
+            "node": "Record failed run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

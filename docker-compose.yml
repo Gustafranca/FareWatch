@@ -80,6 +80,7 @@ services:
       BASE_CURRENCY: ${BASE_CURRENCY:-BRL}
       ENABLE_DUFFEL: ${ENABLE_DUFFEL:-false}
       ENABLE_AERODATABOX: ${ENABLE_AERODATABOX:-false}
+      COLLECTOR_DRY_RUN: ${COLLECTOR_DRY_RUN:-false}
     ports: ["127.0.0.1:5678:5678"]
     volumes:
       - n8n:/home/node/.n8n
@@ -150,6 +151,28 @@ services:
       - ./db:/farewatch/db:ro
     depends_on:
       timescaledb: { condition: service_healthy }
+
+  # Imports credentials (from .env) and workflows into n8n. Run by `make n8n-import`.
+  n8n-import:
+    image: n8nio/n8n:3.7.2
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: timescaledb
+      DB_POSTGRESDB_PORT: "5432"
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: ${POSTGRES_USER}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"   # also used by `make collect-dry-run`
+    entrypoint: ["/bin/sh", "/home/node/farewatch/scripts/import.sh"]
+    volumes:
+      - n8n:/home/node/.n8n
+      - ./n8n:/home/node/farewatch:ro
+    depends_on:
+      n8n: { condition: service_healthy }
 
   topics:
     image: redpandadata/redpanda:v26.3.2
