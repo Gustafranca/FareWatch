@@ -4,6 +4,8 @@ import pytest
 from conftest import skill
 from fwcheck import assert_check, check_id
 
+pytestmark = pytest.mark.integration
+
 MOD = skill("validate-db")
 
 

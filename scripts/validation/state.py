@@ -1,10 +1,15 @@
 """Row and topic counts used to prove a run left the stack as it found it.
 
-ops.pipeline_runs is excluded on purpose: runs are history and may grow.
+Excluded on purpose, because the running system writes them on its own schedule (the hourly
+Collector, dry run included) and they are history, not test residue:
+- ops.pipeline_runs: every run;
+- ops.quota_ledger rows that carry a run_id (Collector reservations; validation never sets one);
+- ops.quota_budget: the month row the Collector creates on its first reservation of a month.
 """
 from fwcheck import kafka_bootstrap, pg_connect
 
-EXCLUDED = {"ops.pipeline_runs"}
+EXCLUDED = {"ops.pipeline_runs", "ops.quota_budget"}
+FILTERED = {"ops.quota_ledger": "run_id IS NULL"}
 TOPICS = ("fares.raw", "fares.normalized", "fares.dlq", "insights.generated")
 
 
@@ -14,7 +19,8 @@ def snapshot() -> dict:
         cur.execute("SELECT schemaname||'.'||tablename FROM pg_tables WHERE schemaname IN ('raw','core','ops') ORDER BY 1")
         for (t,) in cur.fetchall():
             if t not in EXCLUDED:
-                cur.execute(f"SELECT count(*) FROM {t}")
+                where = f" WHERE {FILTERED[t]}" if t in FILTERED else ""
+                cur.execute(f"SELECT count(*) FROM {t}{where}")
                 out[f"table:{t}"] = cur.fetchone()[0]
     from confluent_kafka import Consumer, TopicPartition
     from confluent_kafka.admin import AdminClient

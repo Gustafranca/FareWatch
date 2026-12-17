@@ -81,10 +81,31 @@ def pg_host() -> str:
 
 
 def pg_port() -> int:
-    return int(env().get("POSTGRES_PORT") or 5432)
+    return int(env().get("FW_PG_PORT") or env().get("POSTGRES_PORT") or 5432)
 
 
-def pg_connect(role: str = "app", autocommit: bool = False):
+def set_target(pg_port: int | None = None, kafka: str | None = None) -> dict:
+    """Point pg_connect()/kafka_bootstrap() at another stack (e.g. the disposable one). Returns the previous values."""
+    e = env()
+    prev = {"FW_PG_PORT": e.get("FW_PG_PORT"), "FW_KAFKA_BOOTSTRAP": e.get("FW_KAFKA_BOOTSTRAP")}
+    for k, v in (("FW_PG_PORT", pg_port), ("FW_KAFKA_BOOTSTRAP", kafka)):
+        if v is None:
+            e.pop(k, None)
+        else:
+            e[k] = str(v)
+    return prev
+
+
+def restore_target(prev: dict) -> None:
+    e = env()
+    for k, v in prev.items():
+        if v is None:
+            e.pop(k, None)
+        else:
+            e[k] = v
+
+
+def pg_connect(role: str = "app", autocommit: bool = False, dbname: str | None = None):
     """role='app' uses POSTGRES_USER, role='reader' uses the dashboard login (member of farewatch_reader)."""
     import psycopg
 
@@ -95,7 +116,7 @@ def pg_connect(role: str = "app", autocommit: bool = False):
         user, pw = e.get("FW_READER_USER", "dashboard"), e.get("DASHBOARD_DB_PASSWORD", "")
     return psycopg.connect(
         host=pg_host(), port=pg_port(), user=user, password=pw,
-        dbname=e.get("POSTGRES_DB", ""), autocommit=autocommit, connect_timeout=5,
+        dbname=dbname or e.get("POSTGRES_DB", ""), autocommit=autocommit, connect_timeout=5,
     )
 
 
@@ -126,6 +147,7 @@ class Result:
     evidence: str = ""
     suite: str = ""
     seconds: float = 0.0
+    blocking: bool = True  # with Suite.stop_on_fail, a non-blocking FAIL does not stop later stages
 
     def line(self) -> str:
         ev = f"  $ {self.cmd}" if self.cmd else ""
@@ -186,7 +208,13 @@ class Suite:
                     results.append(r)
                     if not quiet:
                         print(r.line(), flush=True)
-                if self.stop_on_fail and any(r.status == "FAIL" for r in results):
+                if self.stop_on_fail and any(r.status == "FAIL" and r.blocking for r in results):
+                    for rest in self.checks[self.checks.index(fn) + 1:]:
+                        r = SKIP(getattr(rest, "check_name", rest.__name__), "previous stage failed")
+                        r.suite = self.name
+                        results.append(r)
+                        if not quiet:
+                            print(r.line(), flush=True)
                     break
         finally:
             if self.teardown:

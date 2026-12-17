@@ -13,11 +13,13 @@ import fwcheck  # noqa: E402
 import state  # noqa: E402
 
 
-def pytest_collection_modifyitems(items):
-    here = pathlib.Path(__file__).parent
-    for item in items:
-        if here in pathlib.Path(str(item.fspath)).parents:
-            item.add_marker(pytest.mark.integration)
+def pytest_ignore_collect(collection_path, config):
+    """Don't even import these modules unless integration tests were asked for, so `make test`
+    (unit + schema tests) needs neither the live stack nor the validation dependencies."""
+    expr = config.option.markexpr or ""
+    if collection_path.name.startswith("test_") and ("integration" not in expr or "not integration" in expr):
+        return True
+    return None
 
 
 @pytest.fixture(scope="session", autouse=True)
