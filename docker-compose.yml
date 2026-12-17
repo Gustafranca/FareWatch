@@ -76,7 +76,8 @@ services:
       # Expressions may read $env, so ONLY non-secret settings are passed here.
       # API keys reach n8n as credentials imported at seed time (Phase 2).
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
-      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.8-flash}
       BASE_CURRENCY: ${BASE_CURRENCY:-BRL}
       ENABLE_DUFFEL: ${ENABLE_DUFFEL:-false}
       ENABLE_AERODATABOX: ${ENABLE_AERODATABOX:-false}
@@ -90,7 +91,9 @@ services:
       migrate: { condition: service_completed_successfully }
       topics: { condition: service_completed_successfully }
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:5678/healthz >/dev/null"]
+      # 127.0.0.1, not localhost: n8n listens on 0.0.0.0 (IPv4) and busybox wget does not fall back to IPv4
+      # when localhost resolves to ::1 first, which made n8n "unhealthy" on GitHub runners.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz >/dev/null"]
       interval: 10s
       timeout: 5s
       retries: 30

@@ -16,6 +16,7 @@ ALLOWED = {
     "n8n-nodes-base.httpRequest": {4.2}, "n8n-nodes-base.errorTrigger": {1}, "n8n-nodes-base.wait": {1.1},
     "n8n-nodes-base.executeWorkflow": {1.2}, "n8n-nodes-base.executeWorkflowTrigger": {1.1},
     "@n8n/n8n-nodes-langchain.agent": {3.1}, "@n8n/n8n-nodes-langchain.lmChatAnthropic": {1.6},
+    "@n8n/n8n-nodes-langchain.lmChatGoogleGemini": {1.2},
 }
 FILES = sorted(WF_DIR.glob("*.json"))
 
@@ -49,5 +50,5 @@ def test_workflow_structure(path):
 
 def test_no_secret_values_in_workflows():
     text = "".join(f.read_text() for f in FILES).lower()
-    for marker in ("api_key=", "sk-ant-", "bearer duffel_", "x-access-token\": \""):
+    for marker in ("api_key=", "sk-ant-", "bearer duffel_", "x-access-token\": \"", "aiza"):
         assert marker not in text, marker
