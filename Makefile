@@ -2,7 +2,7 @@
 COMPOSE := docker compose
 RUN     := $(COMPOSE) run --rm -T
 
-.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test ps logs psql clean
+.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live ps logs psql clean
 
 up:      ## Build, run migrations and topic creation, start all services, wait for every healthcheck
 	@test -f .env || (echo "Missing .env: cp .env.example .env and fill it in" && exit 1)
@@ -43,6 +43,16 @@ dbt-freshness: ## Check source freshness
 test:    ## Unit + schema tests (fixtures only, never calls an API)
 	node --test tests/js/*.test.js
 	python3 -m pytest -q tests/
+
+validate: ## Run every validation skill against the running stack (make up && make seed first); summary in validation/
+	python3 .claude/skills/validate-all/check.py --json validation/results.json --summary validation/summary.md
+
+test-integration: ## pytest tests/integration against the running stack; leaves DB and topics as found
+	python3 -m pytest -m integration tests/integration
+
+test-live: ## Opt-in: tests/live calls real APIs and spends quota. Requires CONFIRM=yes. Never run in CI
+	@test "$(CONFIRM)" = "yes" || (echo "tests/live spends API quota. Re-run with: make test-live CONFIRM=yes" && exit 1)
+	FW_LIVE_CONFIRM=yes python3 -m pytest -m live tests/live
 
 ps:
 	$(COMPOSE) ps

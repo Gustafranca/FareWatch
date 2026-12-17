@@ -1,0 +1,5 @@
+# Validation skills and tests/integration (docs/PLAN.md section 7). Playwright is used from Node.
+pytest==9.2.0
+jsonschema==4.26.0
+psycopg[binary]==3.3.10
+confluent-kafka==2.16.2
