@@ -96,6 +96,8 @@ See `sql/V001__init.sql`. Tables:
 - `core.dim_airport`, `core.dim_airline`, `core.dim_route`, `core.watchlist` (destination, origins[], flexible date window, trip length), `core.date_candidate` (cheapest days from discovery), `core.fx_rate`.
 - V002 (approved 17 Dec): `departure_date` on `core.fact_price_insight` and `core.fact_price_history_point` (and in the history key), because a flexible-date watch tracks up to 2 days.
 - V003 (approved 17 Dec): `core.study_panel`, one fixed departure day per watch for the purchase-timing study. `marts.purchase_timing_effects` compares weekday and time of day of the search on that day; `staging.stg_calendar_price` exposes every day of the calendar sweeps and feeds `marts.lead_time_curve`.
+- V004 (17 Dec): `core.anac_traffic_monthly`, ANAC's 10-year traffic CSV (volumes, no prices; `make load-anac`). `marts.route_month_occupancy` shows which months fly emptiest.
+- V005 (17 Dec): `core.anac_fare_sold`, ANAC's microdata of international fares sold (month of sale, USD, no flight date; `make load-anac-fares`). Feeds `marts.fare_by_purchase_month` and `marts.fare_paid_by_year`.
 - Hypertables: `core.fact_fare_quote` (PK quote_id+fetched_at; generated departure_hour, departure_dow), `core.fact_price_insight` (Google's typical range per search), `core.fact_price_history_point` (Google's price_history series, gives free backfill on the first call per watch).
 - `core.fare_signal` (Analyst output, unique per watch_id+as_of), `core.insights` + `core.insert_insight_dedup()` (24h dedupe under an advisory lock), `core.insight_digest` (one row per ISO week, upsert).
 - `ops.dbt_job` (Analyst → dbt container job queue, at most one queued job).

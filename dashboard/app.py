@@ -20,6 +20,7 @@ pages = [
     st.Page("views/overview.py", title="Overview", icon="🏠", default=True),
     st.Page("views/best_prices.py", title="Best prices", icon="💸"),
     st.Page("views/best_times.py", title="Best times", icon="🗓️"),
+    st.Page("views/based_on_history.py", title="Based on history", icon="🕰️"),
     st.Page("views/trends.py", title="Trends", icon="📈"),
     st.Page("views/pipeline_health.py", title="Pipeline health", icon="🩺"),
 ]
