@@ -26,7 +26,8 @@ KAFKA_PORT = 29092
 N8N_PORT = 25678
 DASHBOARD_PORT = 28501
 SERVICES = ["timescaledb", "redpanda", "n8n", "dbt", "dashboard"]  # migrate + topics run as their dependencies
-API_KEYS = ["SERPAPI_API_KEY", "TRAVELPAYOUTS_TOKEN", "DUFFEL_ACCESS_TOKEN", "AERODATABOX_API_KEY", "ANTHROPIC_API_KEY"]
+API_KEYS = ["SERPAPI_API_KEY", "TRAVELPAYOUTS_TOKEN", "DUFFEL_ACCESS_TOKEN", "AERODATABOX_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]
+LLM_KEY = {"anthropic": "ANTHROPIC_API_KEY", "gemini": "GEMINI_API_KEY"}
 COLLECTOR_ID = "FwCollector00001"  # never activated or executed here
 ANALYST_ID = "FwAnalyst0000001"
 
@@ -40,9 +41,18 @@ def activation_ids() -> list[str]:
     return [i for i in ids if i != COLLECTOR_ID]
 
 
+def llm_provider() -> str:
+    from fwcheck import env
+    return (env().get("LLM_PROVIDER") or "gemini").strip().lower()  # docker-compose.yml default
+
+
+def llm_key() -> str:
+    return LLM_KEY.get(llm_provider(), "ANTHROPIC_API_KEY")
+
+
 def advisor_mode() -> str:
-    """The Advisor calls the real model only when ANTHROPIC_API_KEY is set; otherwise its fixture stand-in."""
-    return "live" if is_set("ANTHROPIC_API_KEY") else "fixture"
+    """The Advisor calls the real model only when the key for LLM_PROVIDER is set; otherwise its fixture stand-in."""
+    return "live" if is_set(llm_key()) else "fixture"
 
 OVERRIDE = f"""
 services:
@@ -55,7 +65,7 @@ services:
       - --mode=dev-container
       - --smp=1
       - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
-      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:{KAFKA_PORT}
+      - --advertise-kafka-addr=internal://redpanda:9092,external://127.0.0.1:{KAFKA_PORT}
     ports: !override ["127.0.0.1:{KAFKA_PORT}:19092"]
   n8n:
     ports: !override ["127.0.0.1:{N8N_PORT}:5678"]
@@ -114,7 +124,7 @@ class Stack:
                   + "".join(f"n8n publish:workflow --id={i}; " for i in ids))
         blank = {k: "" for k in API_KEYS}
         if advisor_mode() == "live":
-            blank.pop("ANTHROPIC_API_KEY")  # the Advisor may use the real model only when a key is set
+            blank.pop(llm_key())  # the Advisor may use the real model only when its provider's key is set
         flags = [x for k, v in blank.items() for x in ("-e", f"{k}={v}")]
         # The import is idempotent (fixed ids). It is retried because the one-off CLI container and the
         # running n8n can contend for n8n's database lock; every attempt's error is kept for the report.
@@ -135,7 +145,7 @@ class Stack:
     def run_workflow(self, wf_id: str, timeout: int = 900):
         """Execute one workflow once with the n8n CLI (one-off container on the disposable DB)."""
         assert wf_id != COLLECTOR_ID, "the Collector is never executed by validation"
-        blank = [x for k in API_KEYS if not (k == "ANTHROPIC_API_KEY" and advisor_mode() == "live")
+        blank = [x for k in API_KEYS if not (k == llm_key() and advisor_mode() == "live")
                  for x in ("-e", f"{k}=")]
         return self.compose("run", "--rm", "-T", *blank, "-e", f"ADVISOR_MODE={advisor_mode()}",
                             "-e", "COLLECTOR_DRY_RUN=true", "--entrypoint", "n8n", "n8n-import",

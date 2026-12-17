@@ -9,7 +9,7 @@ Stages, in order, each with its own timeout:
   ops.pipeline_runs per agent -> teardown (containers + volumes of the disposable project only).
 
 The main stack is never written to; a before/after row and topic count of it is part of the run.
-No third-party API is called. The Advisor stage runs only if ANTHROPIC_API_KEY is set (else SKIP).
+No third-party API is called. The Advisor uses the real model only if the key for LLM_PROVIDER is set (else its fixture stand-in, and the real-model check is SKIP).
 """
 from __future__ import annotations
 
@@ -96,13 +96,13 @@ def malformed_bodies() -> dict[str, object]:
 
 def kafka_admin():
     from confluent_kafka.admin import AdminClient
-    return AdminClient({"bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}"})
+    return AdminClient({"broker.address.family": "v4", "bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}"})
 
 
 def high_watermarks(topic: str) -> dict[int, int]:
     from confluent_kafka import Consumer, TopicPartition
     md = kafka_admin().list_topics(topic, timeout=10)
-    c = Consumer({"bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}", "group.id": f"fwv-{uuid.uuid4().hex[:6]}"})
+    c = Consumer({"broker.address.family": "v4", "bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}", "group.id": f"fwv-{uuid.uuid4().hex[:6]}"})
     try:
         return {p: c.get_watermark_offsets(TopicPartition(topic, p), timeout=10)[1] for p in md.topics[topic].partitions}
     finally:
@@ -122,7 +122,7 @@ def normalizer_lag() -> int | None:
 def consume_all(topic: str) -> list[tuple[str, dict | str]]:
     from confluent_kafka import Consumer, TopicPartition
     hw = high_watermarks(topic)
-    c = Consumer({"bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}", "group.id": f"fwv-{uuid.uuid4().hex[:6]}",
+    c = Consumer({"broker.address.family": "v4", "bootstrap.servers": f"127.0.0.1:{ephemeral.KAFKA_PORT}", "group.id": f"fwv-{uuid.uuid4().hex[:6]}",
                   "enable.auto.commit": False})
     out = []
     try:
@@ -295,7 +295,7 @@ def analyst_run():
     if "03" not in built():
         return SKIP("pipeline.analyst_run", NOT_BUILT.format(4) + ": Analyst workflow")
     # The Analyst is hourly on a schedule; run it once now (it queues dbt, computes signals, calls
-    # the Advisor and Publisher sub-workflows). ADVISOR_MODE is fixture unless ANTHROPIC_API_KEY is set.
+    # the Advisor and Publisher sub-workflows). ADVISOR_MODE is fixture unless the key for LLM_PROVIDER is set.
     t0 = time.monotonic()
     p = CTX["stack"].run_workflow(ephemeral.ANALYST_ID, timeout=T_DBT + T_INSIGHTS)
     return check("pipeline.analyst_run", p.returncode == 0,
@@ -344,8 +344,10 @@ def insights():
     if not {"04", "05"} <= set(built()):
         return SKIP("pipeline.insights", NOT_BUILT.format(4) + ": Advisor/Publisher workflows")
     mode = ephemeral.advisor_mode()
-    model_line = (PASS("pipeline.advisor.real_model", "ADVISOR_MODE=live", f"Claude model from LLM_MODEL") if mode == "live" else
-                  SKIP("pipeline.advisor.real_model", "ANTHROPIC_API_KEY not set: the Advisor ran its fixture stand-in "
+    prov, key = ephemeral.llm_provider(), ephemeral.llm_key()
+    model_line = (PASS("pipeline.advisor.real_model", f"ADVISOR_MODE=live LLM_PROVIDER={prov}", f"real {prov} model from LLM_MODEL")
+                  if mode == "live" else
+                  SKIP("pipeline.advisor.real_model", f"{key} not set (LLM_PROVIDER={prov}): the Advisor ran its fixture stand-in "
                        "(ADVISOR_MODE=fixture), so the real model was not exercised"))
     import jsonschema
     schema = json.loads((REPO / "schemas" / "advisor_output.schema.json").read_text())

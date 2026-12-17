@@ -26,7 +26,7 @@ VALIDATION_PREFIX = "fw.validation."
 
 
 def admin() -> AdminClient:
-    return AdminClient({"bootstrap.servers": kafka_bootstrap(), "socket.timeout.ms": 10000})
+    return AdminClient({"broker.address.family": "v4", "bootstrap.servers": kafka_bootstrap(), "socket.timeout.ms": 10000})
 
 
 @named("kafka.broker")
@@ -67,13 +67,13 @@ def roundtrip():
     a.create_topics([NewTopic(topic, num_partitions=1, replication_factor=1)])[topic].result(timeout=15)
     try:
         payload = f"fw-validation-{uuid.uuid4()}".encode()
-        p = Producer({"bootstrap.servers": kafka_bootstrap(), "acks": "all"})
+        p = Producer({"broker.address.family": "v4", "bootstrap.servers": kafka_bootstrap(), "acks": "all"})
         delivered = {}
         p.produce(topic, key=b"fw-validation", value=payload, on_delivery=lambda err, msg: delivered.update(err=err, off=msg.offset()))
         p.flush(15)
         if delivered.get("err") or "off" not in delivered:
             return FAIL("kafka.roundtrip", f"produce to {topic}", f"delivery failed: {delivered.get('err')}")
-        c = Consumer({"bootstrap.servers": kafka_bootstrap(), "group.id": f"fw-validation-{uuid.uuid4().hex[:8]}",
+        c = Consumer({"broker.address.family": "v4", "bootstrap.servers": kafka_bootstrap(), "group.id": f"fw-validation-{uuid.uuid4().hex[:8]}",
                       "auto.offset.reset": "earliest", "enable.auto.commit": False})
         try:
             c.assign([TopicPartition(topic, 0, 0)])

@@ -26,9 +26,9 @@ def snapshot() -> dict:
     from confluent_kafka import Consumer, TopicPartition
     from confluent_kafka.admin import AdminClient
 
-    md = AdminClient({"bootstrap.servers": kafka_bootstrap()}).list_topics(timeout=10)
+    md = AdminClient({"broker.address.family": "v4", "bootstrap.servers": kafka_bootstrap()}).list_topics(timeout=10)
     out["topics"] = sorted(t for t in md.topics if not t.startswith("_"))
-    c = Consumer({"bootstrap.servers": kafka_bootstrap(), "group.id": "fw-validation-state"})
+    c = Consumer({"broker.address.family": "v4", "bootstrap.servers": kafka_bootstrap(), "group.id": "fw-validation-state"})
     try:
         for t in TOPICS:
             if t in md.topics:

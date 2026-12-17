@@ -22,10 +22,10 @@ Stages, in order (a blocking FAIL skips the rest, and teardown always runs):
 | `pipeline.dlq.<fixture>` | each `tests/fixtures/malformed/*` lands in `fares.dlq` with the expected `stage`/`error_code` | 120 s |
 | `pipeline.dlq.only_malformed`, `.original_key` | no good fixture in the DLQ; DLQ keeps the original Kafka key (PLAN §2), non-blocking | |
 | `pipeline.replay_idempotent` | replaying again adds zero rows to raw and core fact tables | 300 s |
-| `pipeline.analyst_run` | runs the Analyst once with `n8n execute` (it is hourly on a schedule). It queues dbt, computes signals and calls the Advisor and Publisher. `ADVISOR_MODE=fixture` unless `ANTHROPIC_API_KEY` is set | 15 min |
+| `pipeline.analyst_run` | runs the Analyst once with `n8n execute` (it is hourly on a schedule). It queues dbt, computes signals and calls the Advisor and Publisher. `ADVISOR_MODE=fixture` unless the key for `LLM_PROVIDER` (`GEMINI_API_KEY` or `ANTHROPIC_API_KEY`) is set | 15 min |
 | `pipeline.dbt_job` | the Analyst's `ops.dbt_job` reaches `success`. Without an Analyst the check enqueues a job itself | 300 s |
 | `pipeline.fare_signal` | `core.fare_signal` has rows | 300 s |
-| `pipeline.advisor.real_model` | PASS only when the real Claude model ran. SKIP when `ANTHROPIC_API_KEY` is unset (the fixture stand-in ran) | |
+| `pipeline.advisor.real_model` | PASS only when the real LLM ran. SKIP when the key for `LLM_PROVIDER` is unset (the fixture stand-in ran) | |
 | `pipeline.insights`, `pipeline.insight.<id>.*` | insights exist; each validates against `schemas/advisor_output.schema.json` and every evidence number equals its `core.fare_signal` row | 600 s |
 | `pipeline.runs.<agent>` | `ops.pipeline_runs` has runs per agent, none `failed`. The Normalizer's errors must equal the DLQ message count, because a DLQ'd message is a `partial` run | |
 | `pipeline.dashboard.*` | validate-dashboard's checks against the disposable dashboard (port 28501), now that it has fares and insights. This proves the path from raw fare to insight card. Non-blocking | |
