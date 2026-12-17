@@ -28,6 +28,7 @@ CRED = {
     "duffel": {"id": "FwDuffel00000001", "name": "Duffel (Bearer, test mode)"},
 }
 CRED["anthropic"] = {"id": "FwAnthropic00001", "name": "Anthropic"}
+CRED["gemini"] = {"id": "FwGemini00000001", "name": "Google Gemini"}
 WF_IDS = {"collector": "FwCollector00001", "normalizer": "FwNormalizer0001", "analyst": "FwAnalyst0000001",
           "advisor": "FwAdvisor0000001", "publisher": "FwPublisher00001", "error": "FwErrorHandler01"}
 
@@ -370,7 +371,8 @@ return $('Signals in').all().map((i) => i.json).filter((s) => s.signal_id)
 // ---- n8n entry: pair each Agent reply with the signal it answered (same order as the prompts) ----
 const prompts = $('Build prompts').all();
 return $input.all().map((item, i) => ({ json: {
-  signal: prompts[i].json.signal, text: item.json.output, model: String($env.LLM_MODEL || 'unknown') } }));
+  signal: prompts[i].json.signal, text: item.json.output,
+  model: String($env.LLM_PROVIDER || 'gemini') + ':' + String($env.LLM_MODEL || 'unknown') } }));
 """
     validate_js = f"const ADVISOR_SCHEMA = {schema};\n" + lib + """
 // ---- n8n entry: strict validation. Anything that is not valid JSON matching the schema and the
@@ -382,12 +384,17 @@ return $input.all().map((item) => {
                       : { ok: false, reason: r.reason, detail: r.detail, raw: String(text || '').slice(0, 10000), signal, model } };
 });
 """
-    agent = node("AI Agent", "@n8n/n8n-nodes-langchain.agent", 3.1, [880, 260], {
-        "promptType": "define", "text": "={{ $json.prompt }}", "hasOutputParser": False,
-        "options": {"systemMessage": _advisor_system_prompt()}})
-    model = node("Anthropic Chat Model", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, [880, 460], {
+    def agent(name, pos):
+        return node(name, "@n8n/n8n-nodes-langchain.agent", 3.1, pos, {
+            "promptType": "define", "text": "={{ $json.prompt }}", "hasOutputParser": False,
+            "options": {"systemMessage": _advisor_system_prompt()}})
+    # Gemini (default, free tier): https://ai.google.dev/gemini-api/docs/models
+    gemini_model = node("Gemini Chat Model", "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", 1.2, [1100, 300], {
+        "modelName": "={{ 'models/' + String($env.LLM_MODEL || 'gemini-3.8-flash').replace(/^models\\//, '') }}",
+        "options": {"maxOutputTokens": 4096, "temperature": 0}}, {"googlePalmApi": CRED["gemini"]})
+    # Claude: Opus 5.5 rejects sampling params and disabled thinking, so adaptive thinking at low effort.
+    claude_model = node("Anthropic Chat Model", "@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.6, [1100, 620], {
         "model": {"__rl": True, "mode": "id", "value": "={{ $env.LLM_MODEL }}"},
-        # Opus 5.5 rejects sampling params and disabled thinking: adaptive thinking at low effort.
         "options": {"maxTokensToSample": 4096, "thinkingMode": "adaptive", "effort": "low"}}, {"anthropicApi": CRED["anthropic"]})
     nodes = [
         sub_trigger("Signals in", [0, 200]),
@@ -395,8 +402,10 @@ return $input.all().map((item) => {
         if_node("Fixture mode?", [440, 120], cond("={{ String($env.ADVISOR_MODE || 'fixture').toLowerCase() }}", "string", "equals", "fixture")),
         code("Fixture replies", [660, 40], fixture_js),
         code("Build prompts", [660, 260], prompts_js),
-        agent, model,
-        code("Pair replies", [1100, 260], pair_js),
+        if_node("Provider?", [880, 260], cond("={{ String($env.LLM_PROVIDER || 'gemini').toLowerCase() }}", "string", "equals", "gemini")),
+        agent("AI Agent (Gemini)", [1100, 160]), gemini_model,
+        agent("AI Agent (Claude)", [1100, 460]), claude_model,
+        code("Pair replies", [1320, 260], pair_js),
         code("Parse & validate", [1320, 120], validate_js),
         if_node("Valid?", [1540, 120], cond("={{ $json.ok }}", "boolean", "true")),
         exec_wf("Publisher", [1760, 40], "publisher"),
@@ -416,12 +425,14 @@ return $input.all().map((item) => {
         ("Signals in", "Start run"),
         ("Start run", "Fixture mode?"), ("Start run", "Finish run"),
         ("Fixture mode?", "Fixture replies", 0), ("Fixture mode?", "Build prompts", 1),
-        ("Build prompts", "AI Agent"), ("AI Agent", "Pair replies"),
+        ("Build prompts", "Provider?"), ("Provider?", "AI Agent (Gemini)", 0), ("Provider?", "AI Agent (Claude)", 1),
+        ("AI Agent (Gemini)", "Pair replies"), ("AI Agent (Claude)", "Pair replies"),
         ("Fixture replies", "Parse & validate"), ("Pair replies", "Parse & validate"),
         ("Parse & validate", "Valid?"), ("Valid?", "Publisher", 0), ("Valid?", "Log reject", 1),
     )
-    connections["Anthropic Chat Model"] = {"ai_languageModel": [[{"node": "AI Agent", "type": "ai_languageModel", "index": 0}]]}
-    return workflow("advisor", "FareWatch 04 · Advisor (Claude, strict JSON)", nodes, connections)
+    connections["Gemini Chat Model"] = {"ai_languageModel": [[{"node": "AI Agent (Gemini)", "type": "ai_languageModel", "index": 0}]]}
+    connections["Anthropic Chat Model"] = {"ai_languageModel": [[{"node": "AI Agent (Claude)", "type": "ai_languageModel", "index": 0}]]}
+    return workflow("advisor", "FareWatch 04 · Advisor (LLM, strict JSON)", nodes, connections)
 
 
 def _advisor_system_prompt():
