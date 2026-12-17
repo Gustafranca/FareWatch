@@ -40,18 +40,15 @@ The stack needs about **3 GB of RAM** at rest (Redpanda is capped at 1 GB in the
 
 | Option | Cost | Notes |
 |---|---|---|
-| **Oracle Cloud Always Free, Ampere A1 (recommended)** | $0 | ARM server, up to 2 OCPU + 12 GB RAM in total (Oracle cut this from 4/24 in June 2026). Has a **São Paulo** region, close to you and your users. Sign-up needs a credit card for identity checks; free resources are not charged. A1 capacity is sometimes "out of capacity" in a region: retry later or at another time of day. |
-| Any VPS with ≥ 4 GB RAM (fallback) | about US$6–25 / month | Hetzner's cheapest CX/CAX plans (from €5.99/month incl. IPv4) are EU-only and have been showing "currently unavailable" since September 2026. DigitalOcean, Vultr, Linode, Contabo and Magalu Cloud all work the same way: pick Ubuntu 24.04 and ≥ 4 GB RAM. |
+| **Contabo Cloud VPS 10 (recommended)** | about €4.50–5.40 / month (≈ R$30–35) | 4 vCPU, **8 GB RAM**, 75 GB NVMe, x86. International sign-up as an individual (no CNPJ), paid by credit card in euros (your bank adds IOF). Monthly billing, cancel any time. No Brazil region: pick **US East**, which is fine for a dashboard. |
+| Hostinger KVM 2 (if you prefer paying in reais) | R$43.99 / month on a 24-month plan, paid up front (≈ R$1,056); renews at R$77.99 | 2 vCPU, 8 GB RAM, 100 GB NVMe. Pix, boleto or card in up to 12 instalments; has a Brazil location. The 4 GB KVM 1 (R$29.99, 1 vCPU) also runs the stack, with less headroom. |
+| Oracle Cloud Always Free | $0 | Since about November 2026 the Brazil sign-up only offers the **Corporate** customer type, which requires a CNPJ; a CPF is rejected. Only an option if you have a CNPJ or Oracle brings back individual sign-ups. Its free ARM server (2 OCPU, 12 GB) would run FareWatch. |
 
-**Oracle idle rule.** Oracle may reclaim an Always Free instance that is idle for 7 days, meaning all
-three of: 95th-percentile CPU < 20 %, network < 20 % and (A1 only) memory < 20 %. FareWatch's memory use
-keeps it above the memory line if the instance is not oversized, so create it with **2 OCPU and 8 GB**,
-not 12 GB (20 % of 8 GB is 1.6 GB; the stack uses more than that). Check with `free -h` after a day.
+Hetzner's cheapest plans would also fit but have shown "currently unavailable" since September 2026.
+Any other provider works the same way: Ubuntu 24.04, at least 4 GB RAM (8 GB is comfortable), your SSH key.
 
-All images used are published for both `amd64` and `arm64` (Caddy's official image lists `arm64v8`;
-TimescaleDB, Redpanda, Redpanda Console and n8n publish multi-arch images; the dashboard and dbt images are
-built locally from `python:3.12-slim`). If `make prod-up` ever fails with `no matching manifest for
-linux/arm64`, use an x86 (amd64) server instead.
+All images used are published for `amd64` (Contabo, Hostinger) and `arm64` (Oracle A1). The dashboard and
+dbt images are built locally from `python:3.12-slim`.
 
 ## Choosing a domain (HTTPS needs one)
 
@@ -75,28 +72,29 @@ and redirects `http://` to `https://`. Nothing to install or schedule.
 Everything below is done by you: creating accounts, servers and domains, and anything that costs money.
 Commands marked **(server)** run on the server over SSH; **(laptop)** on your computer.
 
-### 1. Create the server (Oracle Cloud)
+### 1. Create the server (Contabo)
 
-1. Sign up at <https://www.oracle.com/cloud/free/>. Choose **Brazil East (São Paulo)** as the home
-   region; it cannot be changed later, and Always Free resources only exist in the home region.
-2. Console → **Compute → Instances → Create instance**.
-   - **Image:** Canonical Ubuntu 24.04.
-   - **Shape:** Ampere → `VM.Standard.A1.Flex`, **2 OCPU, 8 GB** memory.
-   - **Networking:** keep "Create new virtual cloud network" and **Assign a public IPv4 address**.
-   - **SSH keys:** upload your public key (`~/.ssh/id_ed25519.pub`; create one with
-     `ssh-keygen -t ed25519` if you have none).
-   - **Boot volume:** 50 GB is fine.
-3. Click **Create**. If it says *Out of capacity*, try again later; it usually clears within hours to days.
-4. Open the cloud firewall: instance page → **Primary VNIC → Subnet → Security list → Add ingress rules**:
-   - Source `0.0.0.0/0`, TCP, destination port `80`
-   - Source `0.0.0.0/0`, TCP, destination port `443`
-   - (optional, for HTTP/3) Source `0.0.0.0/0`, UDP, destination port `443`
+1. If you have no SSH key yet, create one on your laptop: `ssh-keygen -t ed25519` (press Enter for the
+   defaults). The public key is `~/.ssh/id_ed25519.pub`.
+2. Go to <https://contabo.com/en/vps/> and choose **Cloud VPS 10**.
+   - **Term:** 1 month (no commitment) or 12 months (a bit cheaper).
+   - **Region:** United States (East).
+   - **Storage:** NVMe.
+   - **Image:** Ubuntu 24.04.
+   - **Login:** paste your public key (the content of `id_ed25519.pub`) under SSH key, and set a root
+     password you keep in a password manager.
+   - Leave add-ons (backup space, extra IPs, private networking, panels) off.
+3. Create the account as an individual, pay, and wait for the "your VPS is ready" email (minutes to a
+   few hours). It contains the server's **public IP address**.
+4. Contabo has no firewall panel to configure by default; `deploy/bootstrap-server.sh` (step 4) turns on
+   the server's own firewall with only ports 22, 80 and 443 open.
 
-   Do **not** add 5678, 8080, 5432 or 19092.
-5. Copy the instance's **public IP address**.
+*Hostinger:* buy the KVM plan, choose Ubuntu 24.04 and the Brazil location in the setup wizard, add your
+SSH key, and note the IP. If Hostinger's panel has a firewall, allow 22, 80 and 443 only.
 
-*Other provider:* create an Ubuntu 24.04 server with ≥ 4 GB RAM and your SSH key, open ports 22, 80 and
-443 in its firewall panel if it has one, and note the public IP.
+*Oracle (only with a CNPJ):* create a `VM.Standard.A1.Flex` instance with Ubuntu 24.04, 2 OCPU and 8 GB
+(8 rather than 12 so normal memory use stays above Oracle's 20 % idle-reclaim line), then add ingress
+rules for TCP 80 and 443 in the subnet's security list. Do **not** open 5678, 8080, 5432 or 19092.
 
 ### 2. Point the domain at the server
 
@@ -112,7 +110,7 @@ nslookup farewatch.duckdns.org      # must print the server's IP
 
 ```bash
 # (laptop)
-ssh ubuntu@<server-ip>              # Oracle's user is "ubuntu"; most VPS use "root"
+ssh root@<server-ip>                # Contabo and Hostinger log in as root; Oracle uses "ubuntu"
 
 # (server)
 git clone https://github.com/Gustafranca/FareWatch.git
@@ -127,7 +125,7 @@ If the repository is private, create a read-only deploy key or a fine-grained to
 # (server)
 sudo bash deploy/bootstrap-server.sh
 exit                                 # log out and back in so docker works without sudo
-ssh ubuntu@<server-ip>
+ssh root@<server-ip>
 cd FareWatch && docker compose version
 ```
 
@@ -197,15 +195,14 @@ crontab -e                           # add this line:
 ```
 
 Backups are kept 14 days. Copy them off the server now and then, e.g.
-`scp -r ubuntu@<server-ip>:farewatch-backups ./` from your laptop. Restore one with:
+`scp -r root@<server-ip>:farewatch-backups ./` from your laptop. Restore one with:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T timescaledb \
   sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < ~/farewatch-backups/farewatch-<stamp>.dump
 ```
 
-On Oracle you can also schedule boot-volume backups (5 are free) under the instance's **Boot volume →
-Backup policies**.
+Contabo also sells snapshots and automatic backups as paid add-ons, if you want a whole-server copy.
 
 ### 9. Reach n8n and the Redpanda Console privately
 
@@ -213,7 +210,7 @@ They are never exposed. Open an SSH tunnel from your laptop and use them as if t
 
 ```bash
 # (laptop)
-ssh -N -L 5678:127.0.0.1:5678 -L 8080:127.0.0.1:8080 ubuntu@<server-ip>
+ssh -N -L 5678:127.0.0.1:5678 -L 8080:127.0.0.1:8080 root@<server-ip>
 ```
 
 Then open <http://localhost:5678> (n8n) and <http://localhost:8080> (Redpanda Console). Close them with
@@ -260,4 +257,3 @@ FareWatch does not have today.
 | `make prod-up` says `set FAREWATCH_DOMAIN in .env` | Fill in `FAREWATCH_DOMAIN` and `ACME_EMAIL` (step 5). |
 | Dashboard loads but stays "Connecting" | A proxy in front (e.g. Cloudflare orange cloud) is blocking websockets. Switch the record to DNS only, or enable WebSockets in Cloudflare. |
 | Server is slow or services restart | `free -h` and `docker stats`; a 4 GB server needs the swap file from step 4. |
-| Instance disappeared on Oracle | It was reclaimed as idle or over the free limits; see "Oracle idle rule" above and restore from backup. |
