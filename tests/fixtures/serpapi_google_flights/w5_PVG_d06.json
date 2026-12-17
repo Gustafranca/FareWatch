@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675005006f1e/675005006f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675005006f1e/675005006f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.98
+   "total_time_taken": 3.78
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-15 17:25"
       },
       "duration": 755,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -80,7 +80,7 @@
        "time": "2027-09-16 15:35"
       },
       "duration": 640,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -100,7 +100,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 5810,
+    "price": 5910,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
     "booking_token": "WyJDalJJ562",
@@ -150,7 +150,7 @@
        "time": "2027-09-15 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A350-900",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -169,7 +169,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6110,
+    "price": 6080,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
     "booking_token": "WyJDalJJ560",
@@ -197,7 +197,7 @@
        "time": "2027-09-14 22:55"
       },
       "duration": 870,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 787-9",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -221,7 +221,7 @@
        "time": "2027-09-15 16:00"
       },
       "duration": 520,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Emirates",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
       "travel_class": "Economy",
@@ -240,7 +240,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6480,
+    "price": 6370,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
     "booking_token": "WyJDalJJ561",
@@ -291,7 +291,7 @@
        "time": "2027-09-16 17:10"
       },
       "duration": 620,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -310,7 +310,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6600,
+    "price": 6460,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
     "booking_token": "WyJDalJJ565",
@@ -337,7 +337,7 @@
        "time": "2027-09-14 11:25"
       },
       "duration": 75,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A330neo",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -361,7 +361,7 @@
        "time": "2027-09-15 21:35"
       },
       "duration": 840,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -385,7 +385,7 @@
        "time": "2027-09-16 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -404,7 +404,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6980,
+    "price": 6920,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ564",
@@ -436,7 +436,7 @@
        "time": "2027-09-15 09:45"
       },
       "duration": 690,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -461,7 +461,7 @@
        "time": "2027-09-16 07:35"
       },
       "duration": 715,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -481,7 +481,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 7830,
+    "price": 7880,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
     "booking_token": "WyJDalJJ563",
@@ -495,7 +495,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 5810,
+   "lowest_price": 5910,
    "price_level": "low",
    "typical_price_range": [
     5940,
@@ -744,7 +744,7 @@
     ],
     [
      1796601600,
-     5810
+     5910
     ]
    ]
   },

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fare_daily_min
+    description: Cheapest fare per route (origin-destination), departure day and fetch day.
+    columns:
+      - name: fare_daily_min_id
+        tests: [unique, not_null]
+      - name: route
+        tests: [not_null]
+      - name: departure_date
+        tests: [not_null]
+      - name: fetched_date
+        tests: [not_null]
+      - name: min_price
+        tests: [not_null]
+      - name: cheapest_source
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['serpapi_google_flights', 'travelpayouts', 'duffel']
+
+  - name: lead_time_curve
+    description: Price vs days before departure per watch; in_best_window marks the cheapest lead-time bucket.
+    columns:
+      - name: lead_time_curve_id
+        tests: [unique, not_null]
+      - name: watch_id
+        tests: [not_null]
+      - name: days_to_departure
+        tests: [not_null]
+      - name: avg_price_index
+        tests: [not_null]
+
+  - name: dow_and_time_of_day_effects
+    description: Weekday x departure-hour price index per watch (1.0 = that day's median).
+    columns:
+      - name: effect_id
+        tests: [unique, not_null]
+      - name: departure_dow
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
+                quote: false
+      - name: time_of_day
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['night', 'morning', 'afternoon', 'evening']
+
+  - name: price_drop_events
+    description: Day-over-day and 7-day price drops beyond the thresholds in dbt_project.yml vars.
+    columns:
+      - name: drop_event_id
+        tests: [unique, not_null]
+      - name: drop_window
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['24h', '7d']
+      - name: drop_pct
+        tests: [not_null]
+
+  - name: below_typical_range
+    description: Daily minimum vs Google's typical price range for the same departure day.
+    columns:
+      - name: below_typical_id
+        tests: [unique, not_null]
+      - name: is_below_typical
+        tests: [not_null]

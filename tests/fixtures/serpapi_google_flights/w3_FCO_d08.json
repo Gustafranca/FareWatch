@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675003008f1e/675003008f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675003008f1e/675003008f1e2d3c4b5a6.prettify",
-   "total_time_taken": 4.23
+   "total_time_taken": 2.24
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-09 15:20"
       },
       "duration": 700,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 787-9",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4020,
+    "price": 3990,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ381"
@@ -94,7 +94,7 @@
        "time": "2027-09-09 11:15"
       },
       "duration": 580,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -119,7 +119,7 @@
        "time": "2027-09-10 16:15"
       },
       "duration": 190,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A350-900",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4100,
+    "price": 4070,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ384",
@@ -167,7 +167,7 @@
        "time": "2027-09-09 15:10"
       },
       "duration": 655,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -211,7 +211,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4190,
+    "price": 4240,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ382",
@@ -238,7 +238,7 @@
        "time": "2027-09-09 08:30"
       },
       "duration": 590,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -263,7 +263,7 @@
        "time": "2027-09-09 16:15"
       },
       "duration": 190,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -282,7 +282,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4530,
+    "price": 4460,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ383",
@@ -308,7 +308,7 @@
        "time": "2027-09-09 10:40"
       },
       "duration": 705,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "ITA Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
       "travel_class": "Economy",
@@ -328,14 +328,14 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4550,
+    "price": 4540,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
     "booking_token": "WyJDalJJ380"
    }
   ],
   "price_insights": {
-   "lowest_price": 4020,
+   "lowest_price": 3990,
    "price_level": "typical",
    "typical_price_range": [
     3960,
@@ -584,7 +584,7 @@
     ],
     [
      1796774400,
-     4020
+     3990
     ]
    ]
   },

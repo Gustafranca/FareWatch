@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 5,
+  "http_status": 200,
+  "fetched_at": "2026-12-01T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "PVG",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 5910,
+    "airline": "QR",
+    "flight_number": "774",
+    "departure_at": "2027-09-11T01:35:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 1660,
+    "duration_to": 1660,
+    "duration_back": 0,
+    "link": "/search/GRU1109PVG1?t=QR1820637300"
+   },
+   {
+    "origin": "SAO",
+    "destination": "SHA",
+    "origin_airport": "GRU",
+    "destination_airport": "PVG",
+    "price": 6300,
+    "airline": "TK",
+    "flight_number": "16",
+    "departure_at": "2027-09-13T18:55:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 2115,
+    "duration_to": 2115,
+    "duration_back": 0,
+    "link": "/search/GRU1309PVG1?t=TK1820872500"
+   }
+  ],
+  "currency": "brl"
+ }
+}

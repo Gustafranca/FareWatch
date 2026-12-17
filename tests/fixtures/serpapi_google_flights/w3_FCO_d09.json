@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675003009f1e/675003009f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675003009f1e/675003009f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.15
+   "total_time_taken": 3.14
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-09 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A321neo",
+      "airplane": "Boeing 787-9",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -80,7 +80,7 @@
        "time": "2027-09-10 16:15"
       },
       "duration": 190,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -99,7 +99,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3970,
+    "price": 4070,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ394",
@@ -126,7 +126,7 @@
        "time": "2027-09-09 15:20"
       },
       "duration": 700,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -146,7 +146,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4000,
+    "price": 4090,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ391"
@@ -167,7 +167,7 @@
        "time": "2027-09-09 15:10"
       },
       "duration": 655,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -192,7 +192,7 @@
        "time": "2027-09-10 15:50"
       },
       "duration": 125,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Air France",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
       "travel_class": "Economy",
@@ -211,7 +211,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4180,
+    "price": 4250,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ392",
@@ -221,76 +221,6 @@
       "name": "Paris Charles de Gaulle Airport",
       "id": "CDG",
       "overnight": true
-     }
-    ]
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "Belo Horizonte International Airport",
-       "id": "CNF",
-       "time": "2027-09-08 18:40"
-      },
-      "arrival_airport": {
-       "name": "Humberto Delgado Airport",
-       "id": "LIS",
-       "time": "2027-09-09 08:30"
-      },
-      "duration": 590,
-      "airplane": "Airbus A350-900",
-      "airline": "TAP Air Portugal",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-      "travel_class": "Economy",
-      "flight_number": "TP 102",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     },
-     {
-      "departure_airport": {
-       "name": "Humberto Delgado Airport",
-       "id": "LIS",
-       "time": "2027-09-09 12:05"
-      },
-      "arrival_airport": {
-       "name": "Leonardo da Vinci International Airport",
-       "id": "FCO",
-       "time": "2027-09-09 16:15"
-      },
-      "duration": 190,
-      "airplane": "Airbus A321neo",
-      "airline": "TAP Air Portugal",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-      "travel_class": "Economy",
-      "flight_number": "TP 838",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ]
-     }
-    ],
-    "total_duration": 995,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4460,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
-    "booking_token": "WyJDalJJ393",
-    "layovers": [
-     {
-      "duration": 215,
-      "name": "Humberto Delgado Airport",
-      "id": "LIS"
      }
     ]
    },
@@ -328,14 +258,84 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4590,
+    "price": 4550,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
     "booking_token": "WyJDalJJ390"
+   },
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "Belo Horizonte International Airport",
+       "id": "CNF",
+       "time": "2027-09-08 18:40"
+      },
+      "arrival_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-09 08:30"
+      },
+      "duration": 590,
+      "airplane": "Boeing 777-300ER",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 102",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     },
+     {
+      "departure_airport": {
+       "name": "Humberto Delgado Airport",
+       "id": "LIS",
+       "time": "2027-09-09 12:05"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-09 16:15"
+      },
+      "duration": 190,
+      "airplane": "Airbus A330neo",
+      "airline": "TAP Air Portugal",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+      "travel_class": "Economy",
+      "flight_number": "TP 838",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 995,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4550,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
+    "booking_token": "WyJDalJJ393",
+    "layovers": [
+     {
+      "duration": 215,
+      "name": "Humberto Delgado Airport",
+      "id": "LIS"
+     }
+    ]
    }
   ],
   "price_insights": {
-   "lowest_price": 3970,
+   "lowest_price": 4070,
    "price_level": "typical",
    "typical_price_range": [
     3960,
@@ -584,7 +584,7 @@
     ],
     [
      1796860800,
-     3970
+     4070
     ]
    ]
   },

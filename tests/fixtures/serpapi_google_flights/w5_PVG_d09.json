@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675005009f1e/675005009f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675005009f1e/675005009f1e2d3c4b5a6.prettify",
-   "total_time_taken": 2.27
+   "total_time_taken": 3.17
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -55,7 +55,7 @@
        "time": "2027-09-15 17:25"
       },
       "duration": 755,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A321neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -80,7 +80,7 @@
        "time": "2027-09-16 15:35"
       },
       "duration": 640,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "Ethiopian",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
       "travel_class": "Economy",
@@ -100,7 +100,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6260,
+    "price": 6180,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/ET.png",
     "booking_token": "WyJDalJJ592",
@@ -126,7 +126,7 @@
        "time": "2027-09-14 21:35"
       },
       "duration": 840,
-      "airplane": "Boeing 787-9",
+      "airplane": "Boeing 777-300ER",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -169,7 +169,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6590,
+    "price": 6470,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
     "booking_token": "WyJDalJJ590",
@@ -183,6 +183,75 @@
    }
   ],
   "other_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-14 01:25"
+      },
+      "arrival_airport": {
+       "name": "Dubai International Airport",
+       "id": "DXB",
+       "time": "2027-09-14 22:55"
+      },
+      "duration": 870,
+      "airplane": "Airbus A321neo",
+      "airline": "Emirates",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+      "travel_class": "Economy",
+      "flight_number": "EK 262",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     },
+     {
+      "departure_airport": {
+       "name": "Dubai International Airport",
+       "id": "DXB",
+       "time": "2027-09-15 03:20"
+      },
+      "arrival_airport": {
+       "name": "Shanghai Pudong International Airport",
+       "id": "PVG",
+       "time": "2027-09-15 16:00"
+      },
+      "duration": 520,
+      "airplane": "Boeing 787-9",
+      "airline": "Emirates",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+      "travel_class": "Economy",
+      "flight_number": "EK 304",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ]
+     }
+    ],
+    "total_duration": 1655,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 6830,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
+    "booking_token": "WyJDalJJ591",
+    "layovers": [
+     {
+      "duration": 265,
+      "name": "Dubai International Airport",
+      "id": "DXB"
+     }
+    ]
+   },
    {
     "flights": [
      {
@@ -222,7 +291,7 @@
        "time": "2027-09-16 17:10"
       },
       "duration": 620,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Airbus A330neo",
       "airline": "Turkish Airlines",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
       "travel_class": "Economy",
@@ -241,7 +310,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 6810,
+    "price": 6890,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
     "booking_token": "WyJDalJJ595",
@@ -251,75 +320,6 @@
       "name": "Istanbul Airport",
       "id": "IST",
       "overnight": true
-     }
-    ]
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-09-14 01:25"
-      },
-      "arrival_airport": {
-       "name": "Dubai International Airport",
-       "id": "DXB",
-       "time": "2027-09-14 22:55"
-      },
-      "duration": 870,
-      "airplane": "Airbus A350-900",
-      "airline": "Emirates",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
-      "travel_class": "Economy",
-      "flight_number": "EK 262",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ]
-     },
-     {
-      "departure_airport": {
-       "name": "Dubai International Airport",
-       "id": "DXB",
-       "time": "2027-09-15 03:20"
-      },
-      "arrival_airport": {
-       "name": "Shanghai Pudong International Airport",
-       "id": "PVG",
-       "time": "2027-09-15 16:00"
-      },
-      "duration": 520,
-      "airplane": "Airbus A321neo",
-      "airline": "Emirates",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
-      "travel_class": "Economy",
-      "flight_number": "EK 304",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ]
-     }
-    ],
-    "total_duration": 1655,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 6860,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/EK.png",
-    "booking_token": "WyJDalJJ591",
-    "layovers": [
-     {
-      "duration": 265,
-      "name": "Dubai International Airport",
-      "id": "DXB"
      }
     ]
    },
@@ -337,7 +337,7 @@
        "time": "2027-09-14 11:25"
       },
       "duration": 75,
-      "airplane": "Boeing 777-300ER",
+      "airplane": "Boeing 787-9",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -385,7 +385,7 @@
        "time": "2027-09-16 16:15"
       },
       "duration": 545,
-      "airplane": "Airbus A321neo",
+      "airplane": "Airbus A330neo",
       "airline": "Qatar Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/QR.png",
       "travel_class": "Economy",
@@ -404,7 +404,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 7580,
+    "price": 7410,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ594",
@@ -436,7 +436,7 @@
        "time": "2027-09-15 09:45"
       },
       "duration": 690,
-      "airplane": "Boeing 787-9",
+      "airplane": "Airbus A321neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -461,7 +461,7 @@
        "time": "2027-09-16 07:35"
       },
       "duration": 715,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A321neo",
       "airline": "Lufthansa",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
       "travel_class": "Economy",
@@ -481,7 +481,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 8530,
+    "price": 8360,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LH.png",
     "booking_token": "WyJDalJJ593",
@@ -495,7 +495,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 6260,
+   "lowest_price": 6180,
    "price_level": "typical",
    "typical_price_range": [
     5940,
@@ -744,7 +744,7 @@
     ],
     [
      1796860800,
-     6260
+     6180
     ]
    ]
   },

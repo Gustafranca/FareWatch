@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 3,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GIG",
+   "destination": "FCO",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "RIO",
+    "destination": "ROM",
+    "origin_airport": "GIG",
+    "destination_airport": "FCO",
+    "price": 3900,
+    "airline": "TP",
+    "flight_number": "74",
+    "departure_at": "2027-09-14T21:35:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 2260,
+    "duration_to": 2260,
+    "duration_back": 0,
+    "link": "/search/GIG1409FCO1?t=TP1820968500"
+   },
+   {
+    "origin": "RIO",
+    "destination": "ROM",
+    "origin_airport": "GIG",
+    "destination_airport": "FCO",
+    "price": 4510,
+    "airline": "TP",
+    "flight_number": "74",
+    "departure_at": "2027-09-12T21:35:00-03:00",
+    "return_at": "",
+    "transfers": 1,
+    "return_transfers": 0,
+    "duration": 2260,
+    "duration_to": 2260,
+    "duration_back": 0,
+    "link": "/search/GIG1209FCO1?t=TP1820795700"
+   }
+  ],
+  "currency": "brl"
+ }
+}

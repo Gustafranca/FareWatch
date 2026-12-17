@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675001009f1e/675001009f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675001009f1e/675001009f1e2d3c4b5a6.prettify",
-   "total_time_taken": 4.35
+   "total_time_taken": 4.61
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -75,7 +75,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3110,
+    "price": 3700,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ191"
@@ -94,7 +94,7 @@
        "time": "2027-08-18 07:05"
       },
       "duration": 65,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "LATAM",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
       "travel_class": "Economy",
@@ -138,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3160,
+    "price": 3820,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
     "booking_token": "WyJDalJJ195",
@@ -167,7 +167,7 @@
        "time": "2027-08-19 11:15"
       },
       "duration": 580,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -187,7 +187,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3400,
+    "price": 3950,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ192"
@@ -206,7 +206,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A350-900",
+      "airplane": "Airbus A330neo",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -226,7 +226,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3420,
+    "price": 4100,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ190"
@@ -245,7 +245,7 @@
        "time": "2027-08-18 11:25"
       },
       "duration": 75,
-      "airplane": "Airbus A330neo",
+      "airplane": "Airbus A350-900",
       "airline": "Azul",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
       "travel_class": "Economy",
@@ -269,7 +269,7 @@
        "time": "2027-08-19 06:15"
       },
       "duration": 610,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 777-300ER",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -289,7 +289,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3480,
+    "price": 4180,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AD.png",
     "booking_token": "WyJDalJJ194",
@@ -335,15 +335,15 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 3810,
+    "price": 4570,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ193"
    }
   ],
   "price_insights": {
-   "lowest_price": 3110,
-   "price_level": "low",
+   "lowest_price": 3700,
+   "price_level": "typical",
    "typical_price_range": [
     3510,
     4370
@@ -579,19 +579,19 @@
     ],
     [
      1796601600,
-     3460
+     4080
     ],
     [
      1796688000,
-     3440
+     4060
     ],
     [
      1796774400,
-     3420
+     4030
     ],
     [
      1796860800,
-     3110
+     3700
     ]
    ]
   },

@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: core
+    schema: core
+    description: Typed tables written by the n8n Normalizer (see db/migrations).
+    loaded_at_field: fetched_at
+    freshness:
+      # The Collector runs hourly; Travelpayouts every 6 h at most, SerpApi at least every 3 days per watch.
+      warn_after: {count: 26, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: fact_fare_quote
+        description: One row per fare offer seen in one API response.
+        columns:
+          - name: quote_id
+            tests: [not_null]
+          - name: price_base
+            tests: [not_null]
+      - name: fact_price_insight
+        description: Google's price_insights block, one row per SerpApi search.
+      - name: fact_price_history_point
+        description: Google's price_history series per watch and departure day.
+        loaded_at_field: observed_at
+        freshness: null
+      - name: watchlist
+        loaded_at_field: created_at
+        freshness: null
+      - name: dim_route
+        freshness: null
+      - name: dim_airport
+        freshness: null
+      - name: dim_airline
+        freshness: null
+      - name: date_candidate
+        loaded_at_field: discovered_at
+        freshness:
+          warn_after: {count: 8, period: day}
+          error_after: {count: 15, period: day}

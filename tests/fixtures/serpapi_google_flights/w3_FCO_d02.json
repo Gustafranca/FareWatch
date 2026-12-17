@@ -28,7 +28,7 @@
    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=br&curr=BRL",
    "raw_html_file": "https://serpapi.com/searches/675003002f1e/675003002f1e2d3c4b5a6.html",
    "prettify_html_file": "https://serpapi.com/searches/675003002f1e/675003002f1e2d3c4b5a6.prettify",
-   "total_time_taken": 3.36
+   "total_time_taken": 4.71
   },
   "search_parameters": {
    "engine": "google_flights",
@@ -41,6 +41,45 @@
    "currency": "BRL"
   },
   "best_flights": [
+   {
+    "flights": [
+     {
+      "departure_airport": {
+       "name": "São Paulo/Guarulhos International Airport",
+       "id": "GRU",
+       "time": "2027-09-08 22:40"
+      },
+      "arrival_airport": {
+       "name": "Leonardo da Vinci International Airport",
+       "id": "FCO",
+       "time": "2027-09-09 15:20"
+      },
+      "duration": 700,
+      "airplane": "Airbus A350-900",
+      "airline": "LATAM",
+      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+      "travel_class": "Economy",
+      "flight_number": "LA 8072",
+      "legroom": "31 in",
+      "extensions": [
+       "Average legroom (31 in)",
+       "In-seat USB outlet",
+       "Carbon emissions estimate: 512 kg"
+      ],
+      "overnight": true
+     }
+    ],
+    "total_duration": 700,
+    "carbon_emissions": {
+     "this_flight": 512000,
+     "typical_for_this_route": 540000,
+     "difference_percent": -5
+    },
+    "price": 4000,
+    "type": "One way",
+    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
+    "booking_token": "WyJDalJJ321"
+   },
    {
     "flights": [
      {
@@ -80,7 +119,7 @@
        "time": "2027-09-10 16:15"
       },
       "duration": 190,
-      "airplane": "Airbus A330neo",
+      "airplane": "Boeing 777-300ER",
       "airline": "TAP Air Portugal",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
       "travel_class": "Economy",
@@ -99,7 +138,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4030,
+    "price": 4070,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ324",
@@ -111,45 +150,6 @@
       "overnight": true
      }
     ]
-   },
-   {
-    "flights": [
-     {
-      "departure_airport": {
-       "name": "São Paulo/Guarulhos International Airport",
-       "id": "GRU",
-       "time": "2027-09-08 22:40"
-      },
-      "arrival_airport": {
-       "name": "Leonardo da Vinci International Airport",
-       "id": "FCO",
-       "time": "2027-09-09 15:20"
-      },
-      "duration": 700,
-      "airplane": "Boeing 777-300ER",
-      "airline": "LATAM",
-      "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
-      "travel_class": "Economy",
-      "flight_number": "LA 8072",
-      "legroom": "31 in",
-      "extensions": [
-       "Average legroom (31 in)",
-       "In-seat USB outlet",
-       "Carbon emissions estimate: 512 kg"
-      ],
-      "overnight": true
-     }
-    ],
-    "total_duration": 700,
-    "carbon_emissions": {
-     "this_flight": 512000,
-     "typical_for_this_route": 540000,
-     "difference_percent": -5
-    },
-    "price": 4090,
-    "type": "One way",
-    "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/LA.png",
-    "booking_token": "WyJDalJJ321"
    }
   ],
   "other_flights": [
@@ -211,7 +211,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4280,
+    "price": 4160,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AF.png",
     "booking_token": "WyJDalJJ322",
@@ -282,7 +282,7 @@
      "typical_for_this_route": 540000,
      "difference_percent": -5
     },
-    "price": 4460,
+    "price": 4510,
     "type": "One way",
     "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/TP.png",
     "booking_token": "WyJDalJJ323",
@@ -308,7 +308,7 @@
        "time": "2027-09-09 10:40"
       },
       "duration": 705,
-      "airplane": "Airbus A350-900",
+      "airplane": "Boeing 787-9",
       "airline": "ITA Airways",
       "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AZ.png",
       "travel_class": "Economy",
@@ -335,7 +335,7 @@
    }
   ],
   "price_insights": {
-   "lowest_price": 4030,
+   "lowest_price": 4000,
    "price_level": "typical",
    "typical_price_range": [
     3960,
@@ -584,7 +584,7 @@
     ],
     [
      1796256000,
-     4030
+     4000
     ]
    ]
   },

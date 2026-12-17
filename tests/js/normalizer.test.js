@@ -13,7 +13,7 @@ const schemas = {
   normalized: JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas/fares.normalized.schema.json'))),
 };
 const ctx = { baseCurrency: 'BRL', fx: { USD: 5.4, EUR: 6.1 }, schemas, workflow: 'test', runId: '00000000-0000-4000-8000-000000000009' };
-const lines = execFileSync('python3', [path.join(ROOT, 'scripts/replay_fixtures.py'), '--print'], { encoding: 'utf8' })
+const lines = execFileSync('python3', [path.join(ROOT, 'scripts/replay_fixtures.py'), '--print'], { encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024 })
   .trim().split('\n');
 
 test('sha256 matches known vectors', () => {
@@ -46,7 +46,7 @@ test('good fixtures normalize, malformed ones go to the DLQ at the expected stag
   }
   assert.deepStrictEqual(stages.sort(), ['currency', 'json_parse', 'payload_shape', 'schema_validation']);
   console.log({ events: lines.length, quotes, insights, history, candidates });
-  assert.ok(quotes > 300 && insights === 50 && candidates > 0);
+  assert.ok(quotes > 1000 && insights === 150 && candidates > 0);
 });
 
 test('USD Duffel offer converts to BRL with the fx table', () => {

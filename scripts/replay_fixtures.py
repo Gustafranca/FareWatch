@@ -8,6 +8,11 @@ the Normalizer must dedupe them.
   python3 scripts/replay_fixtures.py --print          # write the events as JSON lines to stdout
   python3 scripts/replay_fixtures.py --produce        # publish to Redpanda via `docker compose exec redpanda rpk`
   python3 scripts/replay_fixtures.py --produce --only malformed
+  python3 scripts/replay_fixtures.py --produce --rebase    # shift fixture time so the newest fetch is today
+
+--rebase moves every fetched_at (and Google price_history timestamps) forward by whole days so the
+latest fixture fetch lands on today's date. Prices and departure dates are unchanged. Replaying on
+the same day yields the same hashes, so it stays idempotent.
 """
 from __future__ import annotations
 
@@ -17,7 +22,7 @@ import json
 import subprocess
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,14 +41,24 @@ def request_hash(source: str, endpoint: str, params: dict, fetched_at: str) -> s
     return hashlib.sha256("|".join([source, endpoint, canonical_json(params), slot]).encode()).hexdigest()
 
 
-def build_event(path: Path) -> tuple[str, str]:
+def rebase_days(files) -> int:
+    latest = max(datetime.fromisoformat(json.loads(p.read_text())["meta"]["fetched_at"])
+                 for p in files if p.suffix == ".json")
+    return (datetime.now(timezone.utc).date() - latest.astimezone(timezone.utc).date()).days
+
+
+def build_event(path: Path, shift_days: int = 0) -> tuple[str, str]:
     """Return (kafka_key, message_text) for one fixture file."""
     rel = path.relative_to(FIXTURES).as_posix()
     if path.suffix == ".raw":  # malformed fixtures are published byte-for-byte
         return rel, path.read_text().strip()
     fx = json.loads(path.read_text())
     meta, payload = fx["meta"], fx["payload"]
-    fetched_at = datetime.fromisoformat(meta["fetched_at"]).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    shifted = datetime.fromisoformat(meta["fetched_at"]).astimezone(timezone.utc) + timedelta(days=shift_days)
+    fetched_at = shifted.isoformat().replace("+00:00", "Z")
+    if shift_days and isinstance(payload, dict) and isinstance(payload.get("price_insights"), dict):
+        payload["price_insights"]["price_history"] = [
+            [ts + shift_days * 86400, price] for ts, price in payload["price_insights"].get("price_history", [])]
     rh = request_hash(meta["source"], meta["endpoint"], meta["params"], fetched_at)
     event = {
         "schema_version": "fares.raw.v1",
@@ -75,8 +90,11 @@ def main():
     ap.add_argument("--produce", action="store_true")
     ap.add_argument("--only", help="fixture subfolder, e.g. malformed or serpapi_google_flights")
     ap.add_argument("--topic", default="fares.raw")
+    ap.add_argument("--rebase", action="store_true", help="shift fixture time so the newest fetch is today")
     args = ap.parse_args()
-    events = [build_event(p) for p in fixture_files(args.only)]
+    files = fixture_files(args.only)
+    shift = rebase_days(fixture_files(None)) if args.rebase else 0
+    events = [build_event(p, shift) for p in files]
     lines = "".join(f"{k}\t{v}\n" for k, v in events)
     if args.print:
         sys.stdout.write("".join(v + "\n" for _, v in events))

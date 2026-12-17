@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "source": "travelpayouts",
+  "watch_id": 3,
+  "http_status": 200,
+  "fetched_at": "2026-12-29T12:05:00+00:00",
+  "endpoint": "/aviasales/v3/prices_for_dates",
+  "params": {
+   "origin": "GRU",
+   "destination": "FCO",
+   "departure_at": "2027-09",
+   "one_way": "true",
+   "sorting": "price",
+   "currency": "brl",
+   "market": "br",
+   "limit": 30
+  }
+ },
+ "payload": {
+  "success": true,
+  "data": [
+   {
+    "origin": "SAO",
+    "destination": "ROM",
+    "origin_airport": "GRU",
+    "destination_airport": "FCO",
+    "price": 4070,
+    "airline": "LA",
+    "flight_number": "8072",
+    "departure_at": "2027-09-08T22:40:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 700,
+    "duration_to": 700,
+    "duration_back": 0,
+    "link": "/search/GRU0809FCO1?t=LA1820454000"
+   },
+   {
+    "origin": "SAO",
+    "destination": "ROM",
+    "origin_airport": "GRU",
+    "destination_airport": "FCO",
+    "price": 4300,
+    "airline": "LA",
+    "flight_number": "8072",
+    "departure_at": "2027-09-13T22:40:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 700,
+    "duration_to": 700,
+    "duration_back": 0,
+    "link": "/search/GRU1309FCO1?t=LA1820886000"
+   },
+   {
+    "origin": "SAO",
+    "destination": "ROM",
+    "origin_airport": "GRU",
+    "destination_airport": "FCO",
+    "price": 5250,
+    "airline": "AZ",
+    "flight_number": "675",
+    "departure_at": "2027-09-10T17:55:00-03:00",
+    "return_at": "",
+    "transfers": 0,
+    "return_transfers": 0,
+    "duration": 705,
+    "duration_to": 705,
+    "duration_back": 0,
+    "link": "/search/GRU1009FCO1?t=AZ1820609700"
+   }
+  ],
+  "currency": "brl"
+ }
+}
