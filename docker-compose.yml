@@ -76,7 +76,8 @@ services:
       # Expressions may read $env, so ONLY non-secret settings are passed here.
       # API keys reach n8n as credentials imported at seed time (Phase 2).
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
-      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.8-flash}
       BASE_CURRENCY: ${BASE_CURRENCY:-BRL}
       ENABLE_DUFFEL: ${ENABLE_DUFFEL:-false}
       ENABLE_AERODATABOX: ${ENABLE_AERODATABOX:-false}

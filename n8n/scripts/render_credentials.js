@@ -14,5 +14,8 @@ const creds = [
     data: { name: 'Authorization', value: env.DUFFEL_ACCESS_TOKEN ? `Bearer ${env.DUFFEL_ACCESS_TOKEN}` : '' } },
   { id: 'FwAnthropic00001', name: 'Anthropic', type: 'anthropicApi',
     data: { apiKey: env.ANTHROPIC_API_KEY || '' } },
+  // Google AI Studio key (free tier available). https://ai.google.dev/gemini-api/docs/api-key
+  { id: 'FwGemini00000001', name: 'Google Gemini', type: 'googlePalmApi',
+    data: { host: 'https://generativelanguage.googleapis.com', apiKey: env.GEMINI_API_KEY || '' } },
 ];
 process.stdout.write(JSON.stringify(creds));

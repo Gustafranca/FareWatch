@@ -1,6 +1,6 @@
 {
   "id": "FwAdvisor0000001",
-  "name": "FareWatch 04 · Advisor (Claude, strict JSON)",
+  "name": "FareWatch 04 · Advisor (LLM, strict JSON)",
   "nodes": [
     {
       "parameters": {
@@ -100,6 +100,39 @@
     },
     {
       "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "StringenvLLM",
+              "leftValue": "={{ String($env.LLM_PROVIDER || 'gemini').toLowerCase() }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "gemini"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "provider-",
+      "name": "Provider?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        260
+      ]
+    },
+    {
+      "parameters": {
         "promptType": "define",
         "text": "={{ $json.prompt }}",
         "hasOutputParser": false,
@@ -107,13 +140,54 @@
           "systemMessage": "You are FareWatch's flight-fare advisor. You receive ONE JSON object of signals that were\ncomputed in SQL for one route and departure date. Decide whether the traveller should BUY now, WAIT, or WATCH.\n\nRules:\n- Never compute, round, estimate or invent a number. Every number you mention must be copied exactly from the signals.\n- \"evidence\" maps signal names to the exact values you were given. Only these names are allowed:\n  current_min_price, typical_low, typical_high, pctile_vs_history, z_vs_typical, drop_pct_24h, drop_pct_7d, days_to_departure, best_window_days_min, best_window_days_max, n_observations.\n- \"route\" and \"dates\" must be copied from the signals (\"route\", \"departure_date\", and return_date null for one-way).\n- BUY: the price is low for this route and date (for example below_typical is true, a low pctile_vs_history, or a recent drop).\n- WAIT: the price is high versus its history or typical range and there is time left before the best buying window.\n- WATCH: the evidence is mixed or thin.\n- confidence is your confidence from 0 to 1. Give 1 to 4 short reasons (max 280 characters each) in plain English.\n\nReply with ONLY this JSON object, no prose and no code fences:\n{\"route\": \"GRU-LIS\", \"dates\": {\"departure_date\": \"YYYY-MM-DD\", \"return_date\": null},\n \"recommendation\": \"BUY|WAIT|WATCH\", \"confidence\": 0.0, \"reasons\": [\"...\"], \"evidence\": {\"current_min_price\": 0}}"
         }
       },
-      "id": "ai-agent",
-      "name": "AI Agent",
+      "id": "ai-agent--gemini-",
+      "name": "AI Agent (Gemini)",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        880,
-        260
+        1100,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "={{ 'models/' + String($env.LLM_MODEL || 'gemini-3.8-flash').replace(/^models\\//, '') }}",
+        "options": {
+          "maxOutputTokens": 4096,
+          "temperature": 0
+        }
+      },
+      "id": "gemini-chat-model",
+      "name": "Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        300
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "FwGemini00000001",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "hasOutputParser": false,
+        "options": {
+          "systemMessage": "You are FareWatch's flight-fare advisor. You receive ONE JSON object of signals that were\ncomputed in SQL for one route and departure date. Decide whether the traveller should BUY now, WAIT, or WATCH.\n\nRules:\n- Never compute, round, estimate or invent a number. Every number you mention must be copied exactly from the signals.\n- \"evidence\" maps signal names to the exact values you were given. Only these names are allowed:\n  current_min_price, typical_low, typical_high, pctile_vs_history, z_vs_typical, drop_pct_24h, drop_pct_7d, days_to_departure, best_window_days_min, best_window_days_max, n_observations.\n- \"route\" and \"dates\" must be copied from the signals (\"route\", \"departure_date\", and return_date null for one-way).\n- BUY: the price is low for this route and date (for example below_typical is true, a low pctile_vs_history, or a recent drop).\n- WAIT: the price is high versus its history or typical range and there is time left before the best buying window.\n- WATCH: the evidence is mixed or thin.\n- confidence is your confidence from 0 to 1. Give 1 to 4 short reasons (max 280 characters each) in plain English.\n\nReply with ONLY this JSON object, no prose and no code fences:\n{\"route\": \"GRU-LIS\", \"dates\": {\"departure_date\": \"YYYY-MM-DD\", \"return_date\": null},\n \"recommendation\": \"BUY|WAIT|WATCH\", \"confidence\": 0.0, \"reasons\": [\"...\"], \"evidence\": {\"current_min_price\": 0}}"
+        }
+      },
+      "id": "ai-agent--claude-",
+      "name": "AI Agent (Claude)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1100,
+        460
       ]
     },
     {
@@ -134,8 +208,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.6,
       "position": [
-        880,
-        460
+        1100,
+        620
       ],
       "credentials": {
         "anthropicApi": {
@@ -146,14 +220,14 @@
     },
     {
       "parameters": {
-        "jsCode": "\n// ---- n8n entry: pair each Agent reply with the signal it answered (same order as the prompts) ----\nconst prompts = $('Build prompts').all();\nreturn $input.all().map((item, i) => ({ json: {\n  signal: prompts[i].json.signal, text: item.json.output, model: String($env.LLM_MODEL || 'unknown') } }));\n"
+        "jsCode": "\n// ---- n8n entry: pair each Agent reply with the signal it answered (same order as the prompts) ----\nconst prompts = $('Build prompts').all();\nreturn $input.all().map((item, i) => ({ json: {\n  signal: prompts[i].json.signal, text: item.json.output,\n  model: String($env.LLM_PROVIDER || 'gemini') + ':' + String($env.LLM_MODEL || 'unknown') } }));\n"
       },
       "id": "pair-replies",
       "name": "Pair replies",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1100,
+        1320,
         260
       ]
     },
@@ -323,14 +397,43 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "Provider?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "AI Agent": {
+    "Provider?": {
+      "main": [
+        [
+          {
+            "node": "AI Agent (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent (Claude)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "Pair replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent (Claude)": {
       "main": [
         [
           {
@@ -392,11 +495,22 @@
         ]
       ]
     },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent (Gemini)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Anthropic Chat Model": {
       "ai_languageModel": [
         [
           {
-            "node": "AI Agent",
+            "node": "AI Agent (Claude)",
             "type": "ai_languageModel",
             "index": 0
           }
