@@ -1,0 +1,29 @@
+# Public entry point for FareWatch. Only the Streamlit dashboard is exposed.
+# Caddy gets and renews a Let's Encrypt certificate for {$FAREWATCH_DOMAIN} on its own,
+# and redirects HTTP to HTTPS. n8n, Redpanda Console and Postgres are not routed here:
+# they stay on 127.0.0.1 on the server and are reached over an SSH tunnel (docs/DEPLOY.md).
+{
+	email {$ACME_EMAIL}
+	# Admin API only inside the container (used by the healthcheck); never published.
+	admin 127.0.0.1:2019
+}
+
+{$FAREWATCH_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Streamlit uses a websocket at /_stcore/stream; reverse_proxy upgrades it automatically.
+	reverse_proxy dashboard:8501
+
+	log {
+		output stdout
+		format console
+	}
+}

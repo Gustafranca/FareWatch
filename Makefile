@@ -2,7 +2,7 @@
 COMPOSE := docker compose
 RUN     := $(COMPOSE) run --rm -T
 
-.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live ps logs psql clean
+.PHONY: up down seed migrate topics n8n-import workflows replay collect-dry-run dbt-build dbt-freshness test validate test-integration test-live ps logs psql clean prod-up prod-down prod-ps prod-logs prod-seed backup
 
 up:      ## Build, run migrations and topic creation, start all services, wait for every healthcheck
 	@test -f .env || (echo "Missing .env: cp .env.example .env and fill it in" && exit 1)
@@ -65,3 +65,28 @@ psql:    ## Open psql as the admin user
 
 clean:   ## Stop services AND delete all data volumes
 	$(COMPOSE) --profile tools down -v
+
+# ---- production (one public server, docs/DEPLOY.md) ----
+PROD := docker compose -f docker-compose.yml -f docker-compose.prod.yml
+
+prod-up: ## Production: start everything plus Caddy (HTTPS for the dashboard only); needs FAREWATCH_DOMAIN in .env
+	@test -f .env || (echo "Missing .env: cp .env.example .env and fill it in" && exit 1)
+	$(PROD) up -d --build --wait
+
+prod-seed: ## Production: load reference data + watchlist, import n8n credentials and workflows
+	$(PROD) run --rm -T migrate
+	$(PROD) run --rm -T topics
+	$(PROD) run --rm -T seed
+	$(PROD) run --rm -T n8n-import
+
+prod-down: ## Production: stop services (data volumes and certificates are kept)
+	$(PROD) --profile tools down
+
+prod-ps:
+	$(PROD) ps
+
+prod-logs:
+	$(PROD) logs -f --tail=100
+
+backup:  ## Production: pg_dump both databases to ~/farewatch-backups (kept 14 days)
+	bash deploy/backup.sh
