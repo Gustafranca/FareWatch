@@ -96,3 +96,15 @@ prod-logs:
 
 backup:  ## Production: pg_dump both databases to ~/farewatch-backups (kept 14 days)
 	bash deploy/backup.sh
+
+# ---- browser scraper (scraper/README.md) ----
+.PHONY: scrape-run scrape-status scrape-test
+
+scrape-run: ## Search the flight sites once and store the fares (ARGS="--headed --max-searches 3")
+	python3 -m scraper run $(ARGS)
+
+scrape-status: ## Last scraper runs, rows per site and last errors
+	python3 -m scraper status
+
+scrape-test: ## Scraper tests; the database ones are skipped when the stack is down
+	python3 -m pytest -q scraper/tests
